@@ -1,0 +1,17 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  cpu:
+    # GitHub-hosted runners have no NVIDIA GPU: CUDA/Triton tests are SKIPPED here (reason printed),
+    # GPU validation runs on Amarel via scripts/slurm (see docs/amarel-setup.md).
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -e ".[dev]" pytest-timeout
+      - run: ruff check src tests
+      - run: pytest -q -m "not slow"
+      - run: python -m build --version >/dev/null 2>&1 || pip install build; python -m build --sdist --wheel
