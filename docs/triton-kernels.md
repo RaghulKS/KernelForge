@@ -48,14 +48,14 @@ One config per kernel, static instruction counts of the generated code (loop bod
 loop-body copy, not dynamic). Full numbers: `benchmarks/traces/triton_ir/summary.json`; PTX + TTGIR kept for
 `matmul_fp16`, `matmul_fp32_ieee`, `attention_fp16_d64_causal`.
 
-| kernel (config) | PTX `mma.sync` | SASS | other | regs / spill bytes / smem |
+| kernel (config) | PTX `mma.sync` | SASS | other | regs / spills (`n_spills` as reported by Triton) / smem |
 |---|---|---|---|---|
 | matmul fp16 (128x128x32, 4 warps) | 64 x `m16n8k16...f32.f16.f16.f32` | 64 HMMA, 0 FFMA | 16 ldmatrix, 32 cp.async | 252 / 0 / 32 KB |
 | matmul bf16 (same) | 64 x `m16n8k16...f32.bf16.bf16.f32` | 64 HMMA, 0 FFMA | 16 ldmatrix, 32 cp.async | 252 / 0 / 32 KB |
 | matmul fp32 `ieee` (64x64x32, 4 warps) | **0** | **0 HMMA**, 1024 FFMA | 1024 `fma.rn.f32`, 42 cp.async | 96 / 2 / 48 KB |
 | attention fp16 causal, D=64 (64x64) | 128 (two loop bodies: unmasked + diagonal) | 128 HMMA, 36 FFMA | 68 `ex2.approx` = 68 MUFU.EX2 | 168 / 0 / 24 KB |
 | attention bf16, D=64 | 64 | 64 HMMA | 34 `ex2.approx` | 156 / 0 / 24 KB |
-| attention fp32 `ieee`, D=64 | **0** | **0 HMMA**, 4104 FFMA | 40 MUFU.EX2 | 255 / 214 B / 64 KB |
+| attention fp32 `ieee`, D=64 | **0** | **0 HMMA**, 4104 FFMA | 40 MUFU.EX2 | 255 / 214 / 64 KB |
 | probe: fp32 dot, `tf32` (positive control) | 32 x `m16n8k8...tf32` | 32 HMMA | | |
 | probe: fp32 dot, `ieee` | **0** | 0 HMMA, 1024 FFMA | | |
 
