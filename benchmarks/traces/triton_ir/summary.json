@@ -1,0 +1,189 @@
+{
+  "triton": "3.6.0",
+  "torch": "2.11.0+cu128",
+  "device": "NVIDIA L40S",
+  "capability": [
+    8,
+    9
+  ],
+  "kernels": {
+    "matmul_fp16": {
+      "ptx": {
+        "mma_sync_total": 64,
+        "mma_sync_by_op": {
+          "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32": 64
+        },
+        "ldmatrix": 16,
+        "cp_async": 32,
+        "fma_f32": 0,
+        "ex2_approx": 0
+      },
+      "n_regs": 252,
+      "n_spills": 0,
+      "shared_bytes": 32768,
+      "num_warps": 4,
+      "num_stages": 3,
+      "sass": {
+        "HMMA": 64,
+        "FFMA": 0,
+        "LDGSTS": 24,
+        "MUFU_EX2": 0
+      }
+    },
+    "matmul_bf16": {
+      "ptx": {
+        "mma_sync_total": 64,
+        "mma_sync_by_op": {
+          "mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32": 64
+        },
+        "ldmatrix": 16,
+        "cp_async": 32,
+        "fma_f32": 0,
+        "ex2_approx": 0
+      },
+      "n_regs": 252,
+      "n_spills": 0,
+      "shared_bytes": 32768,
+      "num_warps": 4,
+      "num_stages": 3,
+      "sass": {
+        "HMMA": 64,
+        "FFMA": 0,
+        "LDGSTS": 24,
+        "MUFU_EX2": 0
+      }
+    },
+    "matmul_fp32_ieee": {
+      "ptx": {
+        "mma_sync_total": 0,
+        "mma_sync_by_op": {},
+        "ldmatrix": 0,
+        "cp_async": 42,
+        "fma_f32": 1024,
+        "ex2_approx": 0
+      },
+      "n_regs": 96,
+      "n_spills": 2,
+      "shared_bytes": 49152,
+      "num_warps": 4,
+      "num_stages": 4,
+      "sass": {
+        "HMMA": 0,
+        "FFMA": 1024,
+        "LDGSTS": 32,
+        "MUFU_EX2": 0
+      }
+    },
+    "attention_fp16_d64_causal": {
+      "ptx": {
+        "mma_sync_total": 128,
+        "mma_sync_by_op": {
+          "mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32": 128
+        },
+        "ldmatrix": 76,
+        "cp_async": 44,
+        "fma_f32": 36,
+        "ex2_approx": 68
+      },
+      "n_regs": 168,
+      "n_spills": 0,
+      "shared_bytes": 24576,
+      "num_warps": 4,
+      "num_stages": 2,
+      "sass": {
+        "HMMA": 128,
+        "FFMA": 36,
+        "LDGSTS": 32,
+        "MUFU_EX2": 68
+      }
+    },
+    "attention_bf16_d64": {
+      "ptx": {
+        "mma_sync_total": 64,
+        "mma_sync_by_op": {
+          "mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32": 64
+        },
+        "ldmatrix": 40,
+        "cp_async": 22,
+        "fma_f32": 2,
+        "ex2_approx": 34
+      },
+      "n_regs": 156,
+      "n_spills": 0,
+      "shared_bytes": 24576,
+      "num_warps": 4,
+      "num_stages": 2,
+      "sass": {
+        "HMMA": 64,
+        "FFMA": 2,
+        "LDGSTS": 16,
+        "MUFU_EX2": 34
+      }
+    },
+    "attention_fp32_ieee_d64": {
+      "ptx": {
+        "mma_sync_total": 0,
+        "mma_sync_by_op": {},
+        "ldmatrix": 0,
+        "cp_async": 38,
+        "fma_f32": 4104,
+        "ex2_approx": 40
+      },
+      "n_regs": 255,
+      "n_spills": 214,
+      "shared_bytes": 65536,
+      "num_warps": 4,
+      "num_stages": 2,
+      "sass": {
+        "HMMA": 0,
+        "FFMA": 4104,
+        "LDGSTS": 32,
+        "MUFU_EX2": 40
+      }
+    },
+    "probe_dot_fp32_tf32": {
+      "ptx": {
+        "mma_sync_total": 32,
+        "mma_sync_by_op": {
+          "mma.sync.aligned.m16n8k8.row.col.f32.tf32.tf32.f32": 32
+        },
+        "ldmatrix": 8,
+        "cp_async": 0,
+        "fma_f32": 0,
+        "ex2_approx": 0
+      },
+      "n_regs": 80,
+      "n_spills": 0,
+      "shared_bytes": 16384,
+      "num_warps": 4,
+      "num_stages": 3,
+      "sass": {
+        "HMMA": 32,
+        "FFMA": 0,
+        "LDGSTS": 0,
+        "MUFU_EX2": 0
+      }
+    },
+    "probe_dot_fp32_ieee": {
+      "ptx": {
+        "mma_sync_total": 0,
+        "mma_sync_by_op": {},
+        "ldmatrix": 0,
+        "cp_async": 0,
+        "fma_f32": 1024,
+        "ex2_approx": 0
+      },
+      "n_regs": 188,
+      "n_spills": 0,
+      "shared_bytes": 16384,
+      "num_warps": 4,
+      "num_stages": 3,
+      "sass": {
+        "HMMA": 0,
+        "FFMA": 1024,
+        "LDGSTS": 0,
+        "MUFU_EX2": 0
+      }
+    }
+  }
+}
