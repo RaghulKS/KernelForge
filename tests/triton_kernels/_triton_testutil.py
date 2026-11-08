@@ -1,4 +1,4 @@
-"""Helpers shared by the Triton tests (imported by file name: tests/triton has no __init__.py)."""
+"""Helpers shared by the Triton tests (imported by file name: tests/triton_kernels has no __init__.py)."""
 
 import pytest
 import torch

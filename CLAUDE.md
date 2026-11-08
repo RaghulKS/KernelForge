@@ -10,7 +10,7 @@ CUDA C++ / Triton kernel library + performance lab. Package in `src/kernelforge`
 - Forward-only ops call `check_no_grad`. Ops with backward: `rms_norm` (cuda, triton), `matmul` (cuda, triton).
 - Validation: `kernelforge.validation.assert_close(out, ref, op, backend, k=K)`; reference = `ops.reference.<op>(..., upcast=True)`. Do NOT loosen tolerances in `validation.py` to pass.
 - CUDA kernels: launch on `at::cuda::getCurrentCUDAStream()`, `OptionalCUDAGuard`, `KF_LAUNCH_CHECK()`. Declare host fns in `csrc/ops.h`, bind in `csrc/bindings.cpp`.
-- Tests: `tests/unit` (CPU), `tests/cuda` (`pytestmark = pytest.mark.cuda`), `tests/triton` (`pytest.mark.triton`).
+- Tests: `tests/unit` (CPU), `tests/cuda` (`pytestmark = pytest.mark.cuda`), `tests/triton_kernels` (`pytest.mark.triton`).
 
 ## Running on Amarel (from WSL Ubuntu, SSH ControlMaster socket ~/.ssh/cm-amarel)
 - `scripts/amarel/remote.sh gpu "<cmd>" [sbatch args]` — rsync + run on 1 GPU via `sbatch --wait`, prints log tail.

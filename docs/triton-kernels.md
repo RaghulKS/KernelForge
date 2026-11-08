@@ -2,7 +2,7 @@
 
 Real `@triton.jit` kernels (triton 3.6.0, torch 2.11.0+cu128, validated on an NVIDIA L40S, sm_89) behind
 `kernelforge.<op>(..., backend="triton")`. Code: `src/kernelforge/ops/triton/` (`matmul.py`, `softmax.py`,
-`norm.py`, `attention.py`, shared validation in `_common.py`); tests: `tests/triton/`; IR dump:
+`norm.py`, `attention.py`, shared validation in `_common.py`); tests: `tests/triton_kernels/`; IR dump:
 `scripts/profiling/dump_triton_ir.py`. Importing the package without `triton` raises `ImportError`; CPU tensors raise
 `UnsupportedError`. Every wrapper checks GPU / contiguous / dtype (fp32, fp16, bf16) / same device+dtype / shapes
 before launch and launches on the current torch stream under `torch.cuda.device(x.device)`.
@@ -65,12 +65,12 @@ does lower to `mma...tf32` -- confirming that `input_precision="ieee"` is what k
 
 ## Validation (real GPU, L40S, jobs on Amarel)
 
-Final run (job 64916923, L40S, torch 2.11.0+cu128, triton 3.6.0): `pytest tests/triton` -> **581 passed, 1 skipped**
+Final run (job 64916923, L40S, torch 2.11.0+cu128, triton 3.6.0): `pytest tests/triton_kernels` -> **581 passed, 1 skipped**
 (the skip is the 2-GPU `test_runs_on_non_current_device`; the node has one GPU); `tests/unit` 11 passed.
 History: first full run on a cold Triton cache (job 64916788, 7m36s) gave 576 passed / 3 failed (below); the affected
 subset after the fixes passed 209/209 (job 64916904).
 
-Coverage (`tests/triton/`, `pytest.mark.triton`): every op x fp32/fp16/bf16 on shapes 1x1x1, odd, non-power-of-two,
+Coverage (`tests/triton_kernels/`, `pytest.mark.triton`): every op x fp32/fp16/bf16 on shapes 1x1x1, odd, non-power-of-two,
 K=4096, batched matmul, softmax rows up to 16384 (single block) and 16385 / 50000 (looped), norm rows up to 16384 and
 33001 (looped); all 8 `matmul_configs()` x 3 dtypes on a 127x255x129 problem (boundary masking; every config fits for every dtype on L40S,
 none skipped); softmax with +-1e4, wide range, all -inf rows and +inf elements in both paths (looped path also forced on short rows);
