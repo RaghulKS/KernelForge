@@ -9,7 +9,15 @@ from pathlib import Path
 
 import torch
 
-from .._validate import check, check_contiguous, check_dtype, check_gpu, check_no_grad, check_same
+from .._validate import (
+    check,
+    check_capability,
+    check_contiguous,
+    check_dtype,
+    check_gpu,
+    check_no_grad,
+    check_same,
+)
 
 CSRC = Path(__file__).resolve().parents[3] / "csrc"
 EXCLUDE_DIRS = {"microbench"}  # standalone executables built by CMake, not part of the extension
@@ -43,24 +51,72 @@ def ext(verbose: bool = False):
     )
 
 
-def _common(op: str, *ts, dtypes=None):
+def _common(op: str, *ts, dtypes=None, grad: bool = False):
+    """Shared validation: CUDA device, contiguity, dtype, identical dtype/device across tensors.
+    ``grad=True`` is for ops with a custom backward; every other op refuses tensors that require grad."""
     named = {f"arg{i}": t for i, t in enumerate(ts) if t is not None}
     for name, t in named.items():
         check_gpu(t, name, "cuda")
         check_contiguous(t, name, "cuda")
-        if dtypes:
-            check_dtype(t, name, dtypes)
-        else:
-            check_dtype(t, name)
+        check_dtype(t, name, dtypes) if dtypes else check_dtype(t, name)
     check_same(named)
-    check_no_grad("cuda", op, *ts)
+    if not grad:
+        check_no_grad("cuda", op, *ts)
+
+
+def _wants_grad(*ts) -> bool:
+    return torch.is_grad_enabled() and any(t is not None and t.requires_grad for t in ts)
 
 
 # ---------------------------------------------------------------- matmul
-MATMUL_VARIANTS = ("naive",)
+MATMUL_VARIANTS = ("naive", "tiled", "tiled16", "regblock", "wmma")
+
+
+def _matmul_call(a, b, variant: str):
+    e = ext()
+    if variant == "tiled":
+        return e.matmul_tiled(a, b, 32)
+    if variant == "tiled16":
+        return e.matmul_tiled(a, b, 16)
+    return getattr(e, f"matmul_{variant}")(a, b)
+
+
+class _MatmulFn(torch.autograd.Function):
+    """C = A @ B whose backward uses the *same* hand-written kernel: dA = dC @ B^T, dB = A^T @ dC."""
+
+    @staticmethod
+    def forward(ctx, a, b, variant):
+        ctx.save_for_backward(a, b)
+        ctx.variant = variant
+        return _matmul_call(a, b, variant)
+
+    @staticmethod
+    @torch.autograd.function.once_differentiable
+    def backward(ctx, dc):
+        a, b = ctx.saved_tensors
+        dc = dc.contiguous()
+        da = db = None
+        if ctx.needs_input_grad[0]:
+            da = _matmul_call(dc, b.transpose(-1, -2).contiguous(), ctx.variant)
+        if ctx.needs_input_grad[1]:
+            db = _matmul_call(a.transpose(-1, -2).contiguous(), dc, ctx.variant)
+        return da, db, None
 
 
 def matmul(a, b, variant: str = "naive"):
+    """(M,K)@(K,N) or batched (B,M,K)@(B,K,N). Differentiable (same variant used in backward)."""
     check(variant in MATMUL_VARIANTS, f"cuda matmul variant '{variant}' unknown; choose from {MATMUL_VARIANTS}")
-    _common("matmul", a, b)
-    return getattr(ext(), f"matmul_{variant}")(a, b)
+    _common("matmul", a, b, grad=True)
+    check(a.dim() in (2, 3) and b.dim() == a.dim(),
+          f"matmul expects 2D or 3D (batched) inputs, got {a.dim()}D/{b.dim()}D")
+    check(a.shape[-1] == b.shape[-2], f"matmul inner dims differ: {tuple(a.shape)} @ {tuple(b.shape)}")
+    check(a.dim() == 2 or a.shape[0] == b.shape[0], f"matmul batch dims differ: {a.shape[0]} vs {b.shape[0]}")
+    if variant == "wmma":
+        check(a.dtype in (torch.float16, torch.bfloat16),
+              f"cuda matmul variant 'wmma' supports fp16/bf16 only (Tensor Core path), got {a.dtype}")
+        check_capability(a, 7, 0, "wmma matmul")
+        if a.dtype == torch.bfloat16:
+            check_capability(a, 8, 0, "bf16 wmma matmul")
+    if _wants_grad(a, b):
+        return _MatmulFn.apply(a, b, variant)
+    return _matmul_call(a, b, variant)

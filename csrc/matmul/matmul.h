@@ -30,6 +30,17 @@ inline GemmArgs matmul_prepare(const at::Tensor& a, const at::Tensor& b) {
   return {A, B, C, (int)batch, (int)M, (int)N, (int)K};
 }
 
+// Empty output -> nothing to launch (a grid dimension of 0 is an invalid launch); K == 0 -> C = 0.
+// Returns true when the result is already complete and the caller must not launch.
+inline bool matmul_degenerate(GemmArgs& g) {
+  if (g.C.numel() == 0) return true;
+  if (g.K == 0) {
+    g.C.zero_();
+    return true;
+  }
+  return false;
+}
+
 inline std::vector<int64_t> matmul_out_shape(const at::Tensor& a, const at::Tensor& b) {
   if (a.dim() == 2) return {a.size(0), b.size(1)};
   return {a.size(0), a.size(1), b.size(2)};

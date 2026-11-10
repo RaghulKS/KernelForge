@@ -28,6 +28,7 @@ __global__ void matmul_naive_kernel(const T* __restrict__ a, const T* __restrict
 at::Tensor matmul_naive(const at::Tensor& a, const at::Tensor& b) {
   const c10::cuda::OptionalCUDAGuard guard(a.device());
   auto g = kf::matmul_prepare(a, b);
+  if (kf::matmul_degenerate(g)) return g.C.view(kf::matmul_out_shape(a, b));
   dim3 block(32, 8);
   dim3 grid(kf::ceil_div(g.N, 32), kf::ceil_div(g.M, 8), g.batch);
   auto stream = at::cuda::getCurrentCUDAStream();

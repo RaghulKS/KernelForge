@@ -6,4 +6,8 @@
 PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
   m.doc() = "KernelForge native CUDA kernels";
   m.def("matmul_naive", &matmul_naive, "naive GEMM (one thread per output)");
+  m.def("matmul_tiled", &matmul_tiled, "shared-memory tiled GEMM (tile 16 or 32)", py::arg("a"), py::arg("b"),
+        py::arg("tile") = 32);
+  m.def("matmul_regblock", &matmul_regblock, "register-blocked GEMM (128x128x8 block, 8x8 thread tile)");
+  m.def("matmul_wmma", &matmul_wmma, "Tensor Core (wmma) GEMM, fp16/bf16 in, fp32 accumulate");
 }
