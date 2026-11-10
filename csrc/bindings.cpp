@@ -10,4 +10,6 @@ PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
         py::arg("tile") = 32);
   m.def("matmul_regblock", &matmul_regblock, "register-blocked GEMM (128x128x8 block, 8x8 thread tile)");
   m.def("matmul_wmma", &matmul_wmma, "Tensor Core (wmma) GEMM, fp16/bf16 in, fp32 accumulate");
+
+  m.def("softmax", &softmax, "last-dim softmax (warp-per-row for N<=1024, block-per-row otherwise)");
 }

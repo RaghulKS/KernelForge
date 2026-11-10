@@ -10,3 +10,6 @@ at::Tensor matmul_naive(const at::Tensor& a, const at::Tensor& b);
 at::Tensor matmul_tiled(const at::Tensor& a, const at::Tensor& b, int64_t tile);  // tile in {16, 32}
 at::Tensor matmul_regblock(const at::Tensor& a, const at::Tensor& b);
 at::Tensor matmul_wmma(const at::Tensor& a, const at::Tensor& b);  // fp16/bf16 only (bf16: sm_80+)
+
+// normalization/  -- reduce over the last dim of a contiguous (..., N) tensor; fp32 statistics
+at::Tensor softmax(const at::Tensor& x);

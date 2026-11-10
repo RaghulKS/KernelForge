@@ -64,6 +64,15 @@ def _common(op: str, *ts, dtypes=None, grad: bool = False):
         check_no_grad("cuda", op, *ts)
 
 
+def _check_rows(op: str, x, **affine):
+    """x is (..., N) with N >= 1; optional weight/bias must have shape (N,)."""
+    check(x.dim() >= 1 and x.numel() > 0, f"{op}: expected a non-empty tensor with >= 1 dim, got {tuple(x.shape)}")
+    for name, t in affine.items():
+        if t is not None:
+            check(tuple(t.shape) == (x.shape[-1],),
+                  f"{op}: {name} must have shape ({x.shape[-1]},) (the last dim of x), got {tuple(t.shape)}")
+
+
 def _wants_grad(*ts) -> bool:
     return torch.is_grad_enabled() and any(t is not None and t.requires_grad for t in ts)
 
@@ -120,3 +129,11 @@ def matmul(a, b, variant: str = "naive"):
     if _wants_grad(a, b):
         return _MatmulFn.apply(a, b, variant)
     return _matmul_call(a, b, variant)
+
+
+# ---------------------------------------------------------------- softmax / normalization
+def softmax(x):
+    """Last-dim softmax; one warp per row for N <= 1024, one block per row above."""
+    _common("softmax", x)
+    _check_rows("softmax", x)
+    return ext().softmax(x)
