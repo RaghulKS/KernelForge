@@ -13,3 +13,9 @@ at::Tensor matmul_wmma(const at::Tensor& a, const at::Tensor& b);  // fp16/bf16 
 
 // normalization/  -- reduce over the last dim of a contiguous (..., N) tensor; fp32 statistics
 at::Tensor softmax(const at::Tensor& x);
+at::Tensor layer_norm(const at::Tensor& x, const c10::optional<at::Tensor>& weight,
+                      const c10::optional<at::Tensor>& bias, double eps);
+// returns (layer_norm(h), h) with h = x + residual stored in the input dtype
+std::tuple<at::Tensor, at::Tensor> add_layer_norm(const at::Tensor& x, const at::Tensor& residual,
+                                                  const c10::optional<at::Tensor>& weight,
+                                                  const c10::optional<at::Tensor>& bias, double eps);

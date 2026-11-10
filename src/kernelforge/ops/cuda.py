@@ -137,3 +137,18 @@ def softmax(x):
     _common("softmax", x)
     _check_rows("softmax", x)
     return ext().softmax(x)
+
+
+def layer_norm(x, weight=None, bias=None, eps: float = 1e-5):
+    _common("layer_norm", x, weight, bias)
+    _check_rows("layer_norm", x, weight=weight, bias=bias)
+    return ext().layer_norm(x, weight, bias, float(eps))
+
+
+def add_layer_norm(x, residual, weight=None, bias=None, eps: float = 1e-5):
+    """Returns (layer_norm(x + residual), x + residual); h is stored in the input dtype."""
+    _common("add_layer_norm", x, residual, weight, bias)
+    check(x.shape == residual.shape,
+          f"add_layer_norm: residual shape {tuple(residual.shape)} != x shape {tuple(x.shape)}")
+    _check_rows("add_layer_norm", x, weight=weight, bias=bias)
+    return ext().add_layer_norm(x, residual, weight, bias, float(eps))
