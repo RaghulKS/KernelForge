@@ -19,3 +19,12 @@ at::Tensor layer_norm(const at::Tensor& x, const c10::optional<at::Tensor>& weig
 std::tuple<at::Tensor, at::Tensor> add_layer_norm(const at::Tensor& x, const at::Tensor& residual,
                                                   const c10::optional<at::Tensor>& weight,
                                                   const c10::optional<at::Tensor>& bias, double eps);
+// returns (y, rstd) with rstd fp32 of shape x.shape[:-1]
+std::tuple<at::Tensor, at::Tensor> rms_norm(const at::Tensor& x, const c10::optional<at::Tensor>& weight, double eps);
+// returns (rms_norm(h), h) with h = x + residual stored in the input dtype
+std::tuple<at::Tensor, at::Tensor> add_rms_norm(const at::Tensor& x, const at::Tensor& residual,
+                                                const c10::optional<at::Tensor>& weight, double eps);
+// returns (dx, dw); dw is None when weight is None. dw is reduced over rows in fp32 (no atomics).
+std::tuple<at::Tensor, c10::optional<at::Tensor>> rms_norm_backward(const at::Tensor& dy, const at::Tensor& x,
+                                                                    const c10::optional<at::Tensor>& weight,
+                                                                    const at::Tensor& rstd);

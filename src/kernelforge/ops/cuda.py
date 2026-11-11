@@ -152,3 +152,36 @@ def add_layer_norm(x, residual, weight=None, bias=None, eps: float = 1e-5):
           f"add_layer_norm: residual shape {tuple(residual.shape)} != x shape {tuple(x.shape)}")
     _check_rows("add_layer_norm", x, weight=weight, bias=bias)
     return ext().add_layer_norm(x, residual, weight, bias, float(eps))
+
+
+class _RMSNormFn(torch.autograd.Function):
+    @staticmethod
+    def forward(ctx, x, weight, eps):
+        y, rstd = ext().rms_norm(x, weight, eps)
+        ctx.save_for_backward(x, weight, rstd)
+        return y
+
+    @staticmethod
+    @torch.autograd.function.once_differentiable
+    def backward(ctx, dy):
+        x, weight, rstd = ctx.saved_tensors
+        dx, dw = ext().rms_norm_backward(dy.contiguous(), x, weight, rstd)
+        return dx, dw, None
+
+
+def rms_norm(x, weight=None, eps: float = 1e-6):
+    """RMSNorm over the last dim. Differentiable w.r.t. x and weight (custom CUDA backward)."""
+    _common("rms_norm", x, weight, grad=True)
+    _check_rows("rms_norm", x, weight=weight)
+    if _wants_grad(x, weight):
+        return _RMSNormFn.apply(x, weight, float(eps))
+    return ext().rms_norm(x, weight, float(eps))[0]
+
+
+def add_rms_norm(x, residual, weight=None, eps: float = 1e-6):
+    """Returns (rms_norm(x + residual), x + residual); h is stored in the input dtype."""
+    _common("add_rms_norm", x, residual, weight)
+    check(x.shape == residual.shape,
+          f"add_rms_norm: residual shape {tuple(residual.shape)} != x shape {tuple(x.shape)}")
+    _check_rows("add_rms_norm", x, weight=weight)
+    return ext().add_rms_norm(x, residual, weight, float(eps))

@@ -16,4 +16,10 @@ PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
         py::arg("bias") = py::none(), py::arg("eps") = 1e-5);
   m.def("add_layer_norm", &add_layer_norm, "fused (x + residual) -> LayerNorm; returns (y, h)", py::arg("x"),
         py::arg("residual"), py::arg("weight") = py::none(), py::arg("bias") = py::none(), py::arg("eps") = 1e-5);
+  m.def("rms_norm", &rms_norm, "RMSNorm over the last dim; returns (y, rstd)", py::arg("x"),
+        py::arg("weight") = py::none(), py::arg("eps") = 1e-6);
+  m.def("add_rms_norm", &add_rms_norm, "fused (x + residual) -> RMSNorm; returns (y, h)", py::arg("x"),
+        py::arg("residual"), py::arg("weight") = py::none(), py::arg("eps") = 1e-6);
+  m.def("rms_norm_backward", &rms_norm_backward, "RMSNorm backward; returns (dx, dw), dw reduced in fp32",
+        py::arg("dy"), py::arg("x"), py::arg("weight"), py::arg("rstd"));
 }
