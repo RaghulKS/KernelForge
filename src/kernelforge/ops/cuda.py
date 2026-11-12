@@ -206,3 +206,63 @@ def attention(q, k, v, causal: bool = False, scale: float | None = None, variant
     check(q.shape[0] * q.shape[1] <= 65535, f"attention: B*H = {q.shape[0] * q.shape[1]} exceeds 65535")
     scale = 1.0 / math.sqrt(q.shape[-1]) if scale is None else float(scale)
     return ext().attention(q, k, v, bool(causal), scale)
+
+
+# ---------------------------------------------------------------- capability table
+_FP = ("float32", "float16", "bfloat16")
+OPS_INFO = {
+    "matmul": {
+        "variants": MATMUL_VARIANTS,
+        "dtypes": _FP,
+        "min_cc": (7, 0),
+        "has_backward": True,
+        "notes": "2D or batched 3D; fp32 accumulate in every variant. wmma: fp16/bf16 only (bf16 needs sm_80+, "
+                 "fp32 rejected). Backward reuses the forward variant (dA = dC B^T, dB = A^T dC). tiled=32x32 tiles, "
+                 "tiled16=16x16; regblock=128x128x8 block / 8x8 thread tile, float4 loads for aligned fp32.",
+    },
+    "softmax": {
+        "variants": ("warp", "block"),
+        "dtypes": _FP,
+        "min_cc": (7, 0),
+        "has_backward": False,
+        "notes": "last dim; warp-per-row N<=1024 (auto), block-per-row above; all -inf row -> NaN, +inf -> NaN "
+                 "(identical to ops.reference.softmax).",
+    },
+    "layer_norm": {
+        "variants": ("default",),
+        "dtypes": _FP,
+        "min_cc": (7, 0),
+        "has_backward": False,
+        "notes": "corrected two-pass fp32 statistics; optional weight/bias of shape (N,).",
+    },
+    "add_layer_norm": {
+        "variants": ("default",),
+        "dtypes": _FP,
+        "min_cc": (7, 0),
+        "has_backward": False,
+        "notes": "returns (y, h=x+residual); h stored in the input dtype and normalized after rounding.",
+    },
+    "rms_norm": {
+        "variants": ("default",),
+        "dtypes": _FP,
+        "min_cc": (7, 0),
+        "has_backward": True,
+        "notes": "grads for x and weight; dw reduced in fp32 via per-block partials + second kernel (no atomics).",
+    },
+    "add_rms_norm": {
+        "variants": ("default",),
+        "dtypes": _FP,
+        "min_cc": (7, 0),
+        "has_backward": False,
+        "notes": "returns (y, h=x+residual); h stored in the input dtype and normalized after rounding.",
+    },
+    "attention": {
+        "variants": ATTENTION_VARIANTS,
+        "dtypes": _FP,
+        "min_cc": (7, 0),
+        "has_backward": False,
+        "notes": "(B,H,N,D) with D in {32,64,128}, causal/non-causal, any N; forward only. Tiled online-softmax on "
+                 "CUDA cores (narrow-scope version of the Dao et al. 2022 tiling), fp32 accumulators. "
+                 "Validated on sm_89 only.",
+    },
+}
