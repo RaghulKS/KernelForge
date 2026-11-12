@@ -4,6 +4,7 @@ Python-side validation (device, dtype, contiguity, capability) before calling th
 from __future__ import annotations
 
 import functools
+import math
 import os
 from pathlib import Path
 
@@ -185,3 +186,23 @@ def add_rms_norm(x, residual, weight=None, eps: float = 1e-6):
           f"add_rms_norm: residual shape {tuple(residual.shape)} != x shape {tuple(x.shape)}")
     _check_rows("add_rms_norm", x, weight=weight)
     return ext().add_rms_norm(x, residual, weight, float(eps))
+
+
+# ---------------------------------------------------------------- attention
+ATTENTION_VARIANTS = ("tiled",)
+ATTENTION_HEAD_DIMS = (32, 64, 128)
+
+
+def attention(q, k, v, causal: bool = False, scale: float | None = None, variant: str = "tiled"):
+    """Scaled dot-product attention on (B, H, N, D) q/k/v; tiled online-softmax forward (CUDA cores)."""
+    check(variant in ATTENTION_VARIANTS,
+          f"cuda attention variant '{variant}' unknown; choose from {ATTENTION_VARIANTS}")
+    _common("attention", q, k, v)
+    check(q.dim() == 4 and k.shape == q.shape and v.shape == q.shape,
+          f"attention expects equal (B,H,N,D) q/k/v, got {tuple(q.shape)} {tuple(k.shape)} {tuple(v.shape)}")
+    check(q.shape[-1] in ATTENTION_HEAD_DIMS,
+          f"attention: head dim {q.shape[-1]} unsupported (supported: {ATTENTION_HEAD_DIMS})")
+    check(q.numel() > 0, "attention: empty tensors are not supported")
+    check(q.shape[0] * q.shape[1] <= 65535, f"attention: B*H = {q.shape[0] * q.shape[1]} exceeds 65535")
+    scale = 1.0 / math.sqrt(q.shape[-1]) if scale is None else float(scale)
+    return ext().attention(q, k, v, bool(causal), scale)

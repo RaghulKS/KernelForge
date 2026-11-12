@@ -22,4 +22,7 @@ PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
         py::arg("residual"), py::arg("weight") = py::none(), py::arg("eps") = 1e-6);
   m.def("rms_norm_backward", &rms_norm_backward, "RMSNorm backward; returns (dx, dw), dw reduced in fp32",
         py::arg("dy"), py::arg("x"), py::arg("weight"), py::arg("rstd"));
+
+  m.def("attention", &attention, "tiled online-softmax attention forward (CUDA cores)", py::arg("q"), py::arg("k"),
+        py::arg("v"), py::arg("causal"), py::arg("scale"));
 }

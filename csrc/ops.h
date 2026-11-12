@@ -28,3 +28,6 @@ std::tuple<at::Tensor, at::Tensor> add_rms_norm(const at::Tensor& x, const at::T
 std::tuple<at::Tensor, c10::optional<at::Tensor>> rms_norm_backward(const at::Tensor& dy, const at::Tensor& x,
                                                                     const c10::optional<at::Tensor>& weight,
                                                                     const at::Tensor& rstd);
+
+// attention/  -- q,k,v:(B,H,N,D) contiguous, D in {32,64,128}; tiled online-softmax forward on CUDA cores
+at::Tensor attention(const at::Tensor& q, const at::Tensor& k, const at::Tensor& v, bool causal, double scale);
