@@ -25,4 +25,6 @@ PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
 
   m.def("attention", &attention, "tiled online-softmax attention forward (CUDA cores)", py::arg("q"), py::arg("k"),
         py::arg("v"), py::arg("causal"), py::arg("scale"));
+  m.def("attention_wmma", &attention_wmma, "Tensor Core attention forward (fp16/bf16)", py::arg("q"), py::arg("k"),
+        py::arg("v"), py::arg("causal"), py::arg("scale"));
 }

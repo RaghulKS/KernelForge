@@ -54,9 +54,11 @@ def test_softmax_and_norms_use_current_stream():
     assert torch.equal(h.cpu(), rh)
 
 
-def test_attention_uses_current_stream():
+@pytest.mark.parametrize("variant", C.ATTENTION_VARIANTS)
+def test_attention_uses_current_stream(variant):
     q, k, v = (rand(1, 2, 150, 64, dtype=torch.float16) for _ in range(3))
-    out = _on_side_stream(lambda a, b, c: kf.attention(a, b, c, causal=True, backend="cuda"), [q, k, v])
+    out = _on_side_stream(lambda a, b, c: kf.attention(a, b, c, causal=True, backend="cuda", variant=variant),
+                          [q, k, v])
     assert_close(out, cpu_ref(R.attention, q, k, v, causal=True), "attention")
 
 

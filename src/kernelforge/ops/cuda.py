@@ -189,7 +189,7 @@ def add_rms_norm(x, residual, weight=None, eps: float = 1e-6):
 
 
 # ---------------------------------------------------------------- attention
-ATTENTION_VARIANTS = ("tiled",)
+ATTENTION_VARIANTS = ("tiled", "wmma")
 ATTENTION_HEAD_DIMS = (32, 64, 128)
 
 
@@ -205,6 +205,13 @@ def attention(q, k, v, causal: bool = False, scale: float | None = None, variant
     check(q.numel() > 0, "attention: empty tensors are not supported")
     check(q.shape[0] * q.shape[1] <= 65535, f"attention: B*H = {q.shape[0] * q.shape[1]} exceeds 65535")
     scale = 1.0 / math.sqrt(q.shape[-1]) if scale is None else float(scale)
+    if variant == "wmma":
+        check(q.dtype in (torch.float16, torch.bfloat16),
+              f"cuda attention variant 'wmma' supports fp16/bf16 only (Tensor Core path), got {q.dtype}")
+        check_capability(q, 7, 0, "wmma attention")
+        if q.dtype == torch.bfloat16:
+            check_capability(q, 8, 0, "bf16 wmma attention")
+        return ext().attention_wmma(q, k, v, bool(causal), scale)
     return ext().attention(q, k, v, bool(causal), scale)
 
 
@@ -261,8 +268,9 @@ OPS_INFO = {
         "dtypes": _FP,
         "min_cc": (7, 0),
         "has_backward": False,
-        "notes": "(B,H,N,D) with D in {32,64,128}, causal/non-causal, any N; forward only. Tiled online-softmax on "
-                 "CUDA cores (narrow-scope version of the Dao et al. 2022 tiling), fp32 accumulators. "
+        "notes": "(B,H,N,D) with D in {32,64,128}, causal/non-causal, any N; forward only. 'tiled': online-softmax "
+                 "on CUDA cores (narrow-scope version of the Dao et al. 2022 tiling), fp32 accumulators. 'wmma': "
+                 "QK^T and PV on Tensor Cores, fp16/bf16 only (bf16 needs sm_80+, fp32 rejected). "
                  "Validated on sm_89 only.",
     },
 }
