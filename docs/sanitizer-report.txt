@@ -1,0 +1,16 @@
+compute-sanitizer 2025.1.0.0 (build 35583870), CUDA 12.8.1, NVIDIA L40S (sm_89, driver 580.126.09)
+job 64916965 (Amarel gpu partition), PYTORCH_NO_CUDA_MEMORY_CACHING=1
+command: compute-sanitizer --tool <tool> --error-exitcode 99 python scripts/profiling/sanitize_cuda.py
+workload: every kernel once (matmul naive/tiled/tiled16/regblock/wmma incl. batched + backward, softmax warp + block
+paths incl. all -inf row, layer_norm / add_layer_norm, rms_norm / add_rms_norm / rms_norm_backward, attention
+tiled + wmma, fp32/fp16/bf16, odd and non-tile-divisible sizes), exit code 0 for all three tools
+
+## memcheck
+sanitize_cuda: all kernels executed
+========= ERROR SUMMARY: 0 errors
+## racecheck
+sanitize_cuda: all kernels executed
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+## synccheck
+sanitize_cuda: all kernels executed
+========= ERROR SUMMARY: 0 errors
