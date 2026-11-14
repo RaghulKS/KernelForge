@@ -1,0 +1,85 @@
+# Source: KF_PTXAS_VERBOSE=1 python -c "import kernelforge.ops.cuda as c; c.ext()"  (job 64916965, L40S sm_89, CUDA 12.8.1)
+# Columns: registers per thread, STATIC shared memory per block (attention_wmma uses dynamic shared memory:
+# 73728 B for D=128, 54272 B for D=64, 41984 B for D=32 -- see wmma_smem_bytes in attention_wmma.cu),
+# stack frame, spill stores / loads (bytes). Names are demangled; fp16 = __half, bf16 = __nv_bfloat16.
+# Template flags: matmul_regblock / matmul_wmma <T, VA, VB> = vectorized A / B loads enabled.
+# ptxas -v summary (77 kernels, sm_89), flags -O3 -lineinfo -std=c++17
+kernel                                                      regs   smem_B  stack_B  spill_st  spill_ld
+attention_fwd_kernel<bf16, 128>                              130    32768        0         0         0
+attention_fwd_kernel<bf16, 32>                               134    16384        0         0         0
+attention_fwd_kernel<bf16, 64>                               130    32768        0         0         0
+attention_fwd_kernel<float, 128>                             130    32768        0         0         0
+attention_fwd_kernel<float, 32>                              128    16384        0         0         0
+attention_fwd_kernel<float, 64>                              164    32768        0         0         0
+attention_fwd_kernel<fp16, 128>                              130    32768        0         0         0
+attention_fwd_kernel<fp16, 32>                               134    16384        0         0         0
+attention_fwd_kernel<fp16, 64>                               130    32768        0         0         0
+attention_wmma_kernel<bf16, 128>                             128        0        0         0         0
+attention_wmma_kernel<bf16, 32>                              128        0        0         0         0
+attention_wmma_kernel<bf16, 64>                              150        0        0         0         0
+attention_wmma_kernel<fp16, 128>                             128        0        0         0         0
+attention_wmma_kernel<fp16, 32>                              114        0        0         0         0
+attention_wmma_kernel<fp16, 64>                              128        0        0         0         0
+layernorm_kernel<bf16, false>                                 21      128        0         0         0
+layernorm_kernel<bf16, true>                                  21      128        0         0         0
+layernorm_kernel<float, false>                                34      128        0         0         0
+layernorm_kernel<float, true>                                 28      128        0         0         0
+layernorm_kernel<fp16, false>                                 21      128        0         0         0
+layernorm_kernel<fp16, true>                                  21      128        0         0         0
+matmul_naive_kernel<bf16>                                     40        0        0         0         0
+matmul_naive_kernel<float>                                    40        0        0         0         0
+matmul_naive_kernel<fp16>                                     40        0        0         0         0
+matmul_regblock_kernel<bf16, false, false>                   127    16384        0         0         0
+matmul_regblock_kernel<float, false, false>                  127    16384        0         0         0
+matmul_regblock_kernel<float, false, true>                   128    16384        0         0         0
+matmul_regblock_kernel<float, true, false>                   128    16384        0         0         0
+matmul_regblock_kernel<float, true, true>                    128    16384        0         0         0
+matmul_regblock_kernel<fp16, false, false>                   127    16384        0         0         0
+matmul_tiled_kernel<bf16, 16>                                 38     2176        0         0         0
+matmul_tiled_kernel<bf16, 32>                                 39     8448        0         0         0
+matmul_tiled_kernel<float, 16>                                38     2176        0         0         0
+matmul_tiled_kernel<float, 32>                                38     8448        0         0         0
+matmul_tiled_kernel<fp16, 16>                                 38     2176        0         0         0
+matmul_tiled_kernel<fp16, 32>                                 38     8448        0         0         0
+matmul_wmma_kernel<bf16, false, false>                       152    29184        0         0         0
+matmul_wmma_kernel<bf16, false, true>                        152    29184        0         0         0
+matmul_wmma_kernel<bf16, true, false>                        152    29184        0         0         0
+matmul_wmma_kernel<bf16, true, true>                         152    29184        0         0         0
+matmul_wmma_kernel<fp16, false, false>                       152    29184        0         0         0
+matmul_wmma_kernel<fp16, false, true>                        152    29184        0         0         0
+matmul_wmma_kernel<fp16, true, false>                        152    29184        0         0         0
+matmul_wmma_kernel<fp16, true, true>                         152    29184        0         0         0
+rmsnorm_bwd_kernel<bf16>                                      28      128        0         0         0
+rmsnorm_bwd_kernel<float>                                     40      128        0         0         0
+rmsnorm_bwd_kernel<fp16>                                      30      128        0         0         0
+rmsnorm_dw_reduce_kernel<bf16>                                35        0        0         0         0
+rmsnorm_dw_reduce_kernel<float>                               35        0        0         0         0
+rmsnorm_dw_reduce_kernel<fp16>                                35        0        0         0         0
+rmsnorm_kernel<bf16, false>                                   19      128        0         0         0
+rmsnorm_kernel<bf16, true>                                    19      128        0         0         0
+rmsnorm_kernel<float, false>                                  32      128        0         0         0
+rmsnorm_kernel<float, true>                                   34      128        0         0         0
+rmsnorm_kernel<fp16, false>                                   19      128        0         0         0
+rmsnorm_kernel<fp16, true>                                    19      128        0         0         0
+softmax_block_kernel<bf16>                                    20      128        0         0         0
+softmax_block_kernel<float>                                   20      128        0         0         0
+softmax_block_kernel<fp16>                                    20      128        0         0         0
+softmax_warp_kernel<bf16, 16>                                 40        0        0         0         0
+softmax_warp_kernel<bf16, 1>                                  18        0        0         0         0
+softmax_warp_kernel<bf16, 2>                                  19        0        0         0         0
+softmax_warp_kernel<bf16, 32>                                 48        0        0         0         0
+softmax_warp_kernel<bf16, 4>                                  21        0        0         0         0
+softmax_warp_kernel<bf16, 8>                                  27        0        0         0         0
+softmax_warp_kernel<float, 16>                                40        0        0         0         0
+softmax_warp_kernel<float, 1>                                 18        0        0         0         0
+softmax_warp_kernel<float, 2>                                 19        0        0         0         0
+softmax_warp_kernel<float, 32>                                48        0        0         0         0
+softmax_warp_kernel<float, 4>                                 21        0        0         0         0
+softmax_warp_kernel<float, 8>                                 28        0        0         0         0
+softmax_warp_kernel<fp16, 16>                                 40        0        0         0         0
+softmax_warp_kernel<fp16, 1>                                  18        0        0         0         0
+softmax_warp_kernel<fp16, 2>                                  19        0        0         0         0
+softmax_warp_kernel<fp16, 32>                                 48        0        0         0         0
+softmax_warp_kernel<fp16, 4>                                  21        0        0         0         0
+softmax_warp_kernel<fp16, 8>                                  27        0        0         0         0
+# max regs 164, kernels with spills: 0

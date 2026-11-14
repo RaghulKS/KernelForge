@@ -6,4 +6,25 @@
 PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
   m.doc() = "KernelForge native CUDA kernels";
   m.def("matmul_naive", &matmul_naive, "naive GEMM (one thread per output)");
+  m.def("matmul_tiled", &matmul_tiled, "shared-memory tiled GEMM (tile 16 or 32)", py::arg("a"), py::arg("b"),
+        py::arg("tile") = 32);
+  m.def("matmul_regblock", &matmul_regblock, "register-blocked GEMM (128x128x8 block, 8x8 thread tile)");
+  m.def("matmul_wmma", &matmul_wmma, "Tensor Core (wmma) GEMM, fp16/bf16 in, fp32 accumulate");
+
+  m.def("softmax", &softmax, "last-dim softmax (warp-per-row for N<=1024, block-per-row otherwise)");
+  m.def("layer_norm", &layer_norm, "LayerNorm over the last dim", py::arg("x"), py::arg("weight") = py::none(),
+        py::arg("bias") = py::none(), py::arg("eps") = 1e-5);
+  m.def("add_layer_norm", &add_layer_norm, "fused (x + residual) -> LayerNorm; returns (y, h)", py::arg("x"),
+        py::arg("residual"), py::arg("weight") = py::none(), py::arg("bias") = py::none(), py::arg("eps") = 1e-5);
+  m.def("rms_norm", &rms_norm, "RMSNorm over the last dim; returns (y, rstd)", py::arg("x"),
+        py::arg("weight") = py::none(), py::arg("eps") = 1e-6);
+  m.def("add_rms_norm", &add_rms_norm, "fused (x + residual) -> RMSNorm; returns (y, h)", py::arg("x"),
+        py::arg("residual"), py::arg("weight") = py::none(), py::arg("eps") = 1e-6);
+  m.def("rms_norm_backward", &rms_norm_backward, "RMSNorm backward; returns (dx, dw), dw reduced in fp32",
+        py::arg("dy"), py::arg("x"), py::arg("weight"), py::arg("rstd"));
+
+  m.def("attention", &attention, "tiled online-softmax attention forward (CUDA cores)", py::arg("q"), py::arg("k"),
+        py::arg("v"), py::arg("causal"), py::arg("scale"));
+  m.def("attention_wmma", &attention_wmma, "Tensor Core attention forward (fp16/bf16)", py::arg("q"), py::arg("k"),
+        py::arg("v"), py::arg("causal"), py::arg("scale"));
 }
