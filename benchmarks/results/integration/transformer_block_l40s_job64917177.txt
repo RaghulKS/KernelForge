@@ -1,0 +1,11 @@
+# examples/transformer_block.py, defaults: tokens=2048 d=1024 heads=16 (causal), L40S, SLURM job 64917177
+# timing: synchronized wall clock, 3 warmup + 20 iters, mean per block forward; TF32 disabled
+# cuda backend uses matmul variant wmma (bf16) / regblock (fp32); GELU is torch in both paths
+inference block  torch 0.326 ms | kernelforge[cuda] 1.475 ms | rel-L2 err 2.26e-03   (bf16)
+MLP train grads  max rel-L2 err vs torch autograd: 1.64e-03                           (bf16, cuda)
+inference block  torch 0.328 ms | kernelforge[triton] 0.765 ms | rel-L2 err 2.28e-03 (bf16)
+MLP train grads  max rel-L2 err vs torch autograd: 8.66e-04                           (bf16, triton)
+inference block  torch 1.778 ms | kernelforge[cuda] 2.481 ms | rel-L2 err 8.27e-07   (fp32)
+MLP train grads  max rel-L2 err vs torch autograd: 1.61e-06                           (fp32, cuda)
+inference block  torch 1.879 ms | kernelforge[triton] 2.327 ms | rel-L2 err 8.27e-07 (fp32)
+MLP train grads  max rel-L2 err vs torch autograd: 1.61e-06                           (fp32, triton)
