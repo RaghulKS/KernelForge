@@ -104,7 +104,8 @@ class Bench:
                 torch.cuda.synchronize()
             first_ms, out = time_first_call(fn, self.cuda)
             row["first_call_ms"] = first_ms
-            row["resolved_backend"] = last_backend()
+            if base.get("backend") in ("cuda", "triton", "reference"):  # torch-native rows never touch the dispatcher
+                row["resolved_backend"] = last_backend()
             if self.cuda:  # peak memory on a warm second call (excludes compile/autotune scratch)
                 torch.cuda.synchronize()
                 torch.cuda.reset_peak_memory_stats()
