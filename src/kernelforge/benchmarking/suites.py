@@ -13,6 +13,7 @@ from __future__ import annotations
 import gc
 import time
 import traceback
+import warnings
 from collections.abc import Callable, Iterable
 
 from .. import hardware as hw
@@ -406,7 +407,8 @@ def _sdpa(q, k, v, causal, name):
     be = getattr(SDPBackend, name)
 
     def fn():
-        with sdpa_kernel(be):
+        with warnings.catch_warnings(), sdpa_kernel(be):
+            warnings.simplefilter("ignore")  # forced backends warn why they were skipped; status rows record it
             return Fn.scaled_dot_product_attention(q, k, v, is_causal=causal)
 
     return fn

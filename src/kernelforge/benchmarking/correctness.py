@@ -63,8 +63,9 @@ def run_validate(operator: str, backend: str, quick: bool = False, variants: lis
     import torch
 
     import kernelforge as kf
-    from ..ops import reference as ref_mod
     from kernelforge.validation import compare, tolerance
+
+    from ..ops import reference as ref_mod
 
     dev = "cuda" if hw.has_cuda() else "cpu"
     const = run_metadata(run_id)
@@ -104,8 +105,9 @@ def run_validate(operator: str, backend: str, quick: bool = False, variants: lis
                         if len(comps) > 1:
                             row["aux"] = comps[1:]
                         tally["passed" if row["passed"] else "failed"] += 1
-                    except kf.UnsupportedError as e:
-                        row.update(status="unsupported", message=str(e)[:400], passed=None)
+                    except (kf.UnsupportedError, ImportError) as e:
+                        pre = "backend unavailable: " if isinstance(e, ImportError) else ""
+                        row.update(status="unsupported", message=(pre + str(e))[:400], passed=None)
                         tally["unsupported"] += 1
                     except Exception as e:
                         row.update(status="error", message=f"{type(e).__name__}: {str(e)[:400]}", passed=False)

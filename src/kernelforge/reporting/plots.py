@@ -149,11 +149,13 @@ def cuda_progression(D: Data):
     k, g = _best(rows, lambda r: (r["shape_str"], r["dtype"]), lambda g: g[0]["flops"])
     if not g:
         return None
-    g = sorted(g, key=lambda r: CUDA_ORDER.index(r["variant"]) if r.get("variant") in CUDA_ORDER else 99)
+    for r in g:
+        r["_v"] = r["impl"].split(":", 1)[1]
+    g = sorted(g, key=lambda r: CUDA_ORDER.index(r["_v"]) if r["_v"] in CUDA_ORDER else 99)
     cub = [r for r in D.ok("matmul", gpu) if r["impl"] == "torch:cublas" and (r["shape_str"], r["dtype"]) == k]
     fig, ax = plt.subplots(figsize=(7, 4.2), dpi=110)
     cols = plt.cm.Oranges([0.35 + 0.6 * i / max(len(g) - 1, 1) for i in range(len(g))])
-    ax.bar([r["variant"] for r in g], [r["tflops"] for r in g], color=cols, width=0.6)
+    ax.bar([r["_v"] for r in g], [r["tflops"] for r in g], color=cols, width=0.6)
     for i, r in enumerate(g):
         ax.text(i, r["tflops"], f"{r['tflops']:.2f}", ha="center", va="bottom", fontsize=7)
     if cub:
