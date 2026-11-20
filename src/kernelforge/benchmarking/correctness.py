@@ -63,10 +63,9 @@ def run_validate(operator: str, backend: str, quick: bool = False, variants: lis
     import torch
 
     import kernelforge as kf
-    from kernelforge import ops
+    from ..ops import reference as ref_mod
     from kernelforge.validation import compare, tolerance
 
-    ref_mod = ops.reference
     dev = "cuda" if hw.has_cuda() else "cpu"
     const = run_metadata(run_id)
     w = ResultWriter("correctness", const["gpu_slug"], const["run_id"], out_root)
