@@ -12,3 +12,8 @@ if [ -n "${KF_ENVSETUP:-}" ]; then eval "$KF_ENVSETUP"; else source "${KF_REMOTE
 source scripts/slurm/common.sh
 kf profile --operator matmul --backend cuda --variant naive --tool nsight-compute --shape 1024 --dtype fp32 --kernel-regex matmul --launch-skip 1 --launch-count 1
 python scripts/profiling/torch_profile.py --backends reference,torch,cuda,triton
+python - <<PY
+from kernelforge.profiling import ncu
+d = ncu.discover()
+print("ncu", d["version"], "sections:", len(d["sections"]), d["sections"][:12], "metrics:", len(d["metrics"] or []))
+PY

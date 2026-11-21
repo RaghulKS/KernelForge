@@ -54,7 +54,10 @@ def profile_callable(fn, tag: str, out_dir: Path, iters: int, warmup: int = 2) -
         if a.key.startswith(("kf:", "torch:")):
             tot = getattr(a, "device_time_total", None)
             tot = getattr(a, "cuda_time_total", 0) if tot is None else tot
-            regions[a.key] = {"calls": a.count, "cuda_time_total_us": tot, "cpu_time_total_us": a.cpu_time_total}
+            # a record_function range yields a CPU-side and a device-side entry with the same key: keep the larger
+            prev = regions.get(a.key, {"cuda_time_total_us": 0, "cpu_time_total_us": 0})
+            regions[a.key] = {"calls": a.count, "cuda_time_total_us": max(tot, prev["cuda_time_total_us"]),
+                              "cpu_time_total_us": max(a.cpu_time_total, prev["cpu_time_total_us"])}
     res.update(status="ok", iters=iters, regions=regions, trace=f"{tag}.trace.json.gz",
                peak_mem_bytes=torch.cuda.max_memory_allocated())
     return res

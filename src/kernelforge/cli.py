@@ -140,18 +140,26 @@ def cmd_profile(a) -> int:
         from .benchmarking import microbench
         from .profiling import nsys
 
+        runs = []  # (name, command): one nsys profile per pipeline mode so each timeline stands alone
         if a.target == "torch":
-            target = [py, "-m", "kernelforge.cli", "benchmark", "--suite", "transfers", "--quick"]
-            name = "transfers-torch"
+            runs.append(("transfers-torch", [py, "-m", "kernelforge.cli", "benchmark", "--suite", "transfers",
+                                             "--quick"]))
         else:
             bdir, err = microbench.build()
             if bdir is None:
                 print(f"cannot build pipeline binary: {err}", file=sys.stderr)
                 return 1
-            target, name = [str(bdir / "pipeline"), "--mode", "all", *shlex.split(a.args or "")], "pipeline"
-        res = nsys.run_profile(target, tr / "nsys", name)
-        print(json.dumps({k: v for k, v in res.items() if k != "csv"}, indent=2))
-        return 0 if res["status"] in ("ok", "partial") else 1
+            if a.args:
+                runs.append(("pipeline", [str(bdir / "pipeline"), *shlex.split(a.args)]))
+            else:
+                for mode in ("sync_pageable", "sync_pinned", "async_single_stream", "multi_stream", "cuda_graph"):
+                    runs.append((f"pipeline-{mode}", [str(bdir / "pipeline"), "--mode", mode, "--streams", "3"]))
+        rc = 0
+        for name, target in runs:
+            res = nsys.run_profile(target, tr / "nsys", name)
+            print(name, json.dumps({k: v for k, v in res.items() if k not in ("csv", "stats_errors")}))
+            rc |= res["status"] not in ("ok", "partial")
+        return int(rc)
     if not a.operator:
         print("profile: give --operator X or --suite transfers", file=sys.stderr)
         return 2
