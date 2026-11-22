@@ -1,0 +1,8 @@
+{
+  "tag": "torch-matmul-reference",
+  "status": "ok",
+  "iters": 3,
+  "regions": {},
+  "trace": "torch-matmul-reference.trace.json.gz",
+  "peak_mem_bytes": 14811136
+}
