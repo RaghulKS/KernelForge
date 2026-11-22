@@ -1,7 +1,8 @@
 #!/usr/bin/env python
 """Transformer-block-like PyTorch workload with NVTX ranges, meant to run under Nsight Systems:
 
-    nsys profile --trace=cuda,nvtx,osrt --cuda-memory-usage=true -o raw \n        python scripts/profiling/workload.py --backend torch
+    nsys profile --trace=cuda,nvtx,osrt --cuda-memory-usage=true -o raw \
+        python scripts/profiling/workload.py --backend torch
 
 Backends: reference | torch (native PyTorch) | cuda | triton | auto. A backend that cannot run an op fails loudly;
 nothing is substituted. This is a profiling target, not a latency benchmark.
