@@ -56,3 +56,16 @@ def test_transfers_pipeline_verifies_and_overlaps(tmp_path):
     assert all(r["verified"] for r in pipe.values())
     assert pipe["multi_stream-2"]["wall_ms"] < pipe["sync_pinned"]["wall_ms"]  # overlapping copies and compute wins
     assert pipe["multi_stream-2"]["overlap"] > 0.1
+
+
+def test_oom_is_recorded_and_suite_continues(tmp_path):
+    import torch
+
+    from kernelforge.benchmarking.suites import Bench
+
+    b = Bench("matmul", quick=True, out_root=tmp_path, reps=2, log=lambda *_: None)
+    base = {"op": "x", "impl": "oom-probe", "backend": "torch", "dtype": "fp32", "shape": {}, "shape_str": "huge"}
+    r = b.measure(base, lambda: torch.empty(2**42, dtype=torch.float32, device="cuda"))
+    ok = b.measure({**base, "impl": "after"}, lambda: torch.ones(8, device="cuda"))
+    b.close()
+    assert r["status"] == "oom" and r["message"] and ok["status"] == "ok"

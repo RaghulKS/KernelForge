@@ -90,11 +90,13 @@ def kernel_latency(D: Data):
                 xerr=[[0] * len(rows), [max(r["p95_ms"] - r["median_ms"], 0) for r in rows]],
                 error_kw={"ecolor": INK2, "lw": 0.8, "capsize": 2})
         ax.set_yticks(list(y), [r["impl"] for r in rows], fontsize=7)
-        _ax(ax, _title(D, gpu, f"{suite}: " + " ".join(str(v) for v in k)), "median latency (ms), whisker = p95",
-            logx=False)
-        ax.set_xscale("log")
+        label = " ".join("causal" if v is True else "noncausal" if v is False else str(v) for v in k)
+        _ax(ax, _title(D, gpu, f"{suite}: {label}"), "median latency (ms), whisker = p95 (linear axis)")
+        top = max(r["p95_ms"] for r in rows)
+        ax.set_xlim(0, top * 1.15)
         for i, r in enumerate(rows):
-            ax.text(r["median_ms"], i, f" {r['median_ms']:.3g}", va="center", fontsize=7, color=INK)
+            ax.text(max(r["p95_ms"], r["median_ms"]) + top * 0.01, i, f"{r['median_ms']:.3g}", va="center", fontsize=7,
+                    color=INK)
     fig.tight_layout()
     return fig
 
@@ -316,7 +318,7 @@ def numerics_by_dtype(D: Data):
     fig, ax = plt.subplots(figsize=(max(8, 0.55 * len(impls) + 3), 4.6), dpi=110)
     w = 0.8 / len(dts)
     for j, dt in enumerate(dts):
-        ax.bar([i + j * w for i in range(len(impls))], [max(worst.get((i, dt), 0), 1e-12) for i in impls], w * 0.9,
+        ax.bar([i + j * w for i in range(len(impls))], [worst.get((i, dt), float("nan")) for i in impls], w * 0.9,
                color=DTYPE_COLORS[dt], label=dt)
     ax.set_yscale("log")
     ax.set_xticks([i + w * (len(dts) - 1) / 2 for i in range(len(impls))], impls, rotation=45, ha="right", fontsize=6)
@@ -443,15 +445,15 @@ def roofline(D: Data):
     fig, ax = plt.subplots(figsize=(9, 5.6), dpi=110)
     bw = spec.dram_gbs
     xs = [2 ** (i / 4) for i in range(-8, 56)]
-    seen = set()
+    ceilings: dict[float, list] = defaultdict(lambda: ["", False])
     for _, p in pts.values():
-        key = (p["ceiling_label"], p["ceiling_tflops"])
-        if key in seen:
-            continue
-        seen.add(key)
-        ax.plot(xs, [min(p["ceiling_tflops"], x * bw / 1e3) for x in xs], color="#999999", lw=1.2)
-        ax.text(xs[-1], p["ceiling_tflops"], f"{p['ceiling_label']} {p['ceiling_tflops']:g} TFLOPS", fontsize=6.5,
-                color=INK2, ha="right", va="bottom")
+        c = ceilings[p["ceiling_tflops"]]
+        c[0] = p["ceiling_label"].split(" (proxy")[0]
+        c[1] = c[1] or "(proxy" in p["ceiling_label"]
+    for peak, (lab, proxy) in ceilings.items():
+        ax.plot(xs, [min(peak, x * bw / 1e3) for x in xs], color="#999999", lw=1.2)
+        ax.text(xs[-1], peak, f"{lab}{' (also proxy for non-tensor fp16/bf16)' if proxy else ''} {peak:g} TFLOPS",
+                fontsize=6.5, color=INK2, ha="right", va="bottom")
     ax.plot([], [], color="#999999", lw=1.2, label=f"memory roof: DRAM {bw:g} GB/s (datasheet)")
     marks = {"matmul": "o", "attention": "s", "softmax": "^"}
     for (op, impl, _), (_, p) in pts.items():
