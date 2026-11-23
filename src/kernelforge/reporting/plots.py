@@ -104,7 +104,7 @@ def kernel_latency(D: Data):
 # ------------------------------------------------------------------ 2. matmul TFLOPS
 def matmul_by_shape(D: Data):
     gpu = D.primary_gpu("matmul")
-    rows = [r for r in D.ok("matmul", gpu) if r.get("shape_class") == "square" and r.get("tflops")]
+    rows = [r for r in D.ok("matmul", gpu) if str(r.get("shape_class")).startswith("square") and r.get("tflops")]
     dts = [d for d in ("fp32", "fp16", "bf16") if any(r["dtype"] == d for r in rows)]
     if not rows:
         return None
@@ -124,7 +124,7 @@ def matmul_by_shape(D: Data):
 
 def matmul_by_dtype(D: Data):
     gpu = D.primary_gpu("matmul")
-    rows = [r for r in D.ok("matmul", gpu) if r.get("shape_class") == "square" and r.get("tflops")]
+    rows = [r for r in D.ok("matmul", gpu) if str(r.get("shape_class")).startswith("square") and r.get("tflops")]
     if not rows:
         return None
     m = max(r["shape"]["M"] for r in rows)

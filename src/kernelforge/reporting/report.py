@@ -246,7 +246,7 @@ def _table_html(tid: str, tbl: Table) -> str:
 
 def _headlines(D: Data) -> list[str]:
     out = []
-    mm = [r for r in D.ok("matmul") if r.get("shape_class") == "square" and r.get("tflops")]
+    mm = [r for r in D.ok("matmul") if str(r.get("shape_class")).startswith("square") and r.get("tflops")]
     if mm:
         m = max(r["shape"]["M"] for r in mm)
         for dt in ("fp32", "fp16", "bf16"):

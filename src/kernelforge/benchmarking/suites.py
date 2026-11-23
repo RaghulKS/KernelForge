@@ -207,8 +207,9 @@ SWEEP_SHAPES = ((1024, 1024, 1024), (4096, 4096, 4096))
 def matmul_shapes(quick: bool):
     if quick:
         return [("square", (n, n, n)) for n in (256, 1024, 2048)] + [("odd", ODD[0])]
-    return ([("square", (n, n, n)) for n in SQUARE] + [("rect", s) for s in RECT]
-            + [("transformer", s) for s in TRANSFORMER] + [("odd", s) for s in ODD])
+    sq = [("square+transformer" if (n, n, n) in TRANSFORMER else "square", (n, n, n)) for n in SQUARE]
+    return (sq + [("rect", s) for s in RECT] + [("transformer", s) for s in TRANSFORMER if s[0] != s[1] or s[1] != s[2]]
+            + [("odd", s) for s in ODD])
 
 
 def _triton_configs():
