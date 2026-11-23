@@ -3,11 +3,19 @@
 from __future__ import annotations
 
 import os
+import re
 import subprocess
 import time
 from pathlib import Path
 
 from .. import hardware as hw
+
+_PATH = re.compile(r"(?:[A-Za-z]:)?(?:[\\/][\w.\-+@]+){2,}")
+
+
+def scrub(text: str) -> str:
+    """Replace absolute filesystem paths (which can embed user names / cluster layout) by <path>/basename."""
+    return _PATH.sub(lambda m: "<path>/" + re.split(r"[\\/]", m.group(0))[-1], text)
 
 
 def repo_root() -> Path:

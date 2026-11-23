@@ -6,7 +6,7 @@ import json
 from collections.abc import Iterator
 from pathlib import Path
 
-from .metadata import results_root
+from .metadata import results_root, scrub
 
 
 class ResultWriter:
@@ -17,6 +17,12 @@ class ResultWriter:
         self.n = 0
 
     def write(self, row: dict) -> None:
+        for k in ("message", "traceback_tail"):  # messages may embed absolute paths (user names, cluster layout)
+            v = row.get(k)
+            if isinstance(v, str):
+                row[k] = scrub(v)
+            elif isinstance(v, list):
+                row[k] = [scrub(x) if isinstance(x, str) else x for x in v]
         self._f.write(json.dumps(row, default=_default) + "\n")
         self._f.flush()
         self.n += 1

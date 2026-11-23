@@ -17,7 +17,7 @@ import shutil
 from pathlib import Path
 
 from .. import hardware as hw
-from ..benchmarking.metadata import repo_root, run_metadata
+from ..benchmarking.metadata import repo_root, run_metadata, scrub
 from .workload import Block
 
 
@@ -39,7 +39,7 @@ def profile_callable(fn, tag: str, out_dir: Path, iters: int, warmup: int = 2) -
                     fn()
                 torch.cuda.synchronize()
     except Exception as e:
-        res.update(status="error", message=f"{type(e).__name__}: {str(e)[:400]}")
+        res.update(status="error", message=scrub(f"{type(e).__name__}: {str(e)[:400]}"))
         return res
     raw = out_dir / f"{tag}.trace.json"
     prof.export_chrome_trace(str(raw))
