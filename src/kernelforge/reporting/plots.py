@@ -474,21 +474,33 @@ def roofline(D: Data):
 
 # ------------------------------------------------------------------ 14. hardware comparison
 def hardware_comparison(D: Data):
-    gpus = D.gpus()
-    rows = []
-    for g in gpus:
-        mm = [r["tflops"] for r in D.ok("matmul", g) if r["impl"] == "torch:cublas" and r["dtype"] == "fp16"]
-        bw = [r["gbps"] for r in D.ok("microbench", g) if r.get("bench") == "copy" and r.get("bytes_over_4x_l2")
-              and r.get("gbps")]
-        rows.append((g, max(mm) if mm else None, max(bw) if bw else None))
-    rows = [r for r in rows if r[1] is not None or r[2] is not None]
-    if len(rows) < 2:
+    """Same-shape cuBLAS fp16 matmul and best >4x-L2 copy bandwidth per GPU; needs data from >= 2 GPUs."""
+    mm: dict[str, dict[int, float]] = {}
+    bw: dict[str, float] = {}
+    for g in D.gpus():
+        for r in D.ok("matmul", g):
+            sq = r["shape"]["M"] == r["shape"]["N"] == r["shape"]["K"]
+            if r["impl"] == "torch:cublas" and r["dtype"] == "fp16" and r.get("tflops") and sq:
+                mm.setdefault(g, {})[r["shape"]["M"]] = r["tflops"]
+        v = [r["gbps"] for r in D.ok("microbench", g) if r.get("bench") == "copy" and r.get("bytes_over_4x_l2")
+             and r.get("gbps")]
+        if v:
+            bw[g] = max(v)
+    common = set.intersection(*(set(v) for v in mm.values())) if len(mm) >= 2 else set()
+    panels = []
+    if common:
+        m = max(common)
+        panels.append((f"cuBLAS fp16 matmul, M=N=K={m}", "TFLOPS", {g: v[m] for g, v in mm.items()}))
+    if len(bw) >= 2:
+        panels.append(("best measured copy bandwidth (> 4x L2)", "GB/s", bw))
+    if not panels:
         return None
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4), dpi=110)
-    a1.bar([r[0] for r in rows], [r[1] or 0 for r in rows], color=FAMILY_COLORS["torch"], width=0.6)
-    _ax(a1, "best cuBLAS fp16 matmul", "", "TFLOPS")
-    a2.bar([r[0] for r in rows], [r[2] or 0 for r in rows], color=FAMILY_COLORS["cuda"], width=0.6)
-    _ax(a2, "best measured copy bandwidth (> 4x L2)", "", "GB/s")
+    fig, axes = plt.subplots(1, len(panels), figsize=(5 * len(panels), 4), dpi=110, squeeze=False)
+    for ax, (title, unit, vals) in zip(axes[0], panels, strict=True):
+        ax.bar(list(vals), list(vals.values()), color=FAMILY_COLORS["torch"], width=0.6)
+        for i, v in enumerate(vals.values()):
+            ax.text(i, v, f"{v:.1f}", ha="center", va="bottom", fontsize=7)
+        ax.tick_params(axis="x", rotation=15, labelsize=7)
+        _ax(ax, title, "", unit)
     fig.tight_layout()
     return fig
-
