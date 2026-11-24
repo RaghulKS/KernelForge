@@ -1,6 +1,6 @@
 # KernelForge benchmark summary
 
-Generated from 692 measured result rows (GPUs: l40s).
+Generated from 721 measured result rows (GPUs: a100-pcie-40gb, l40s).
 All numbers come from `benchmarks/results`; sections without data are marked PENDING.
 
 ## Headlines
@@ -36,4 +36,4 @@ All numbers come from `benchmarks/results`; sections without data are marked PEN
 | Microbenchmarks: logical bandwidth | measured |
 | Occupancy and registers (Nsight Compute) | PENDING — no measured data |
 | Roofline | measured |
-| Hardware comparison | PENDING — no measured data |
+| Hardware comparison | measured |
