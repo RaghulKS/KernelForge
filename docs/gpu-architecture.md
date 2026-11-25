@@ -28,3 +28,26 @@ Measured device facts below come from the `devinfo` microbenchmark / `kernelforg
   (`docs/memory-and-streams.md`).
 - **Other architectures on Amarel** (`--constraint ampere|volta|adalovelace`): A100 (sm_80), V100 (sm_70, no BF16, no TF32), L40S (sm_89).
   Peaks for each are tabulated in `src/kernelforge/hardware.py`.
+
+## Execution hierarchy
+
+```mermaid
+flowchart LR
+  G["grid (kernel launch)"] --> B1["thread block 0<br/>(runs on one SM)"]
+  G --> B2["thread block 1"]
+  G --> Bn["…"]
+  B1 --> W1["warp 0: threads 0-31<br/>(SIMT, one instruction / cycle / scheduler)"]
+  B1 --> W2["warp 1: threads 32-63"]
+  W1 --> T["thread: registers,<br/>threadIdx/blockIdx"]
+  SM["SM: 4 warp schedulers,<br/>64K regs, ≤100 KiB smem (L40S)"] -.hosts.-> B1
+```
+
+## Memory hierarchy (latency ↑, capacity ↑ going down)
+
+```mermaid
+flowchart TB
+  R["registers (per thread, ~1 cycle)"] --> S["shared memory / L1 (per SM, 32 banks × 4 B)"]
+  S --> L2["L2 cache (96 MiB on L40S, shared by all SMs)"]
+  L2 --> D["DRAM / GDDR6 (48 GB, 864 GB/s datasheet)"]
+  D --> H["host memory over PCIe Gen4 x16 (~25 GB/s pinned, measured)"]
+```

@@ -50,3 +50,22 @@ graph 0.59. The NVTX ranges `h2d`/`kernel`/`d2h` appear per chunk in the timelin
 Pin and reuse host buffers; split work into chunks of a few MiB to tens of MiB; one stream per phase with events for hand-off; do not let
 Python allocate device tensors inside the loop (caching-allocator cross-stream reuse needs `record_stream`); verify output
 after changing the schedule.
+
+## Overlap pattern (double buffering, 2 streams, 2 copy engines)
+
+```mermaid
+gantt
+  dateFormat X
+  axisFormat %s
+  section stream 0
+  H2D chunk0 :a0, 0, 2
+  compute 0  :a1, 2, 4
+  D2H chunk0 :a2, 4, 6
+  H2D chunk2 :a3, 6, 8
+  section stream 1
+  H2D chunk1 :b0, 2, 4
+  compute 1  :b1, 4, 6
+  D2H chunk1 :b2, 6, 8
+```
+Chunk *i+1*'s upload runs on the H2D copy engine while chunk *i* computes; the D2H engine drains results concurrently.
+Buffer reuse is guarded by events (`cudaStreamWaitEvent`) so a host/device buffer is never overwritten while in flight.
