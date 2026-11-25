@@ -1,0 +1,6 @@
+{
+  "name": "matmul-cuda-naive",
+  "status": "permission_denied",
+  "message": "ERR_NVGPUCTRPERM: GPU performance counters are restricted for this user/node (see https://developer.nvidia.com/ERR_NVGPUCTRPERM); no ncu metrics recorded",
+  "ncu": "Version 2025.1.1.0 (build 35528883) (public-release)"
+}

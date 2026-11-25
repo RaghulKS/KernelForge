@@ -1,0 +1,149 @@
+{
+  "note": "profiler overhead inflates timings; not a latency benchmark",
+  "config": {
+    "batch": 2,
+    "seq": 1024,
+    "d_model": 1024,
+    "heads": 16,
+    "dtype": "fp16",
+    "iters": 3
+  },
+  "meta": {
+    "run_id": "20261207T070915Z",
+    "git_sha": "282b32c",
+    "gpu": "NVIDIA L40S",
+    "versions": {
+      "python": "3.11.18",
+      "torch": "2.11.0+cu128",
+      "torch_cuda": "12.8",
+      "triton": "3.6.0",
+      "driver": "580.126.09",
+      "nvcc": "release 12.8, V12.8.93"
+    },
+    "slurm_job_id": "64917109"
+  },
+  "backends": [
+    {
+      "tag": "torch-reference",
+      "status": "ok",
+      "iters": 3,
+      "regions": {
+        "kf:rms_norm": {
+          "calls": 3,
+          "cuda_time_total_us": 437.79499999999916,
+          "cpu_time_total_us": 1982.2659999999994
+        },
+        "kf:matmul[qkv]": {
+          "calls": 3,
+          "cuda_time_total_us": 236.76999999999998,
+          "cpu_time_total_us": 357.8099999999995
+        },
+        "kf:attention": {
+          "calls": 3,
+          "cuda_time_total_us": 2935.1889999999994,
+          "cpu_time_total_us": 2085.4379999999996
+        },
+        "kf:matmul[out_proj]": {
+          "calls": 3,
+          "cuda_time_total_us": 72.09700000000021,
+          "cpu_time_total_us": 279.0199999999995
+        },
+        "kf:add_rms_norm": {
+          "calls": 3,
+          "cuda_time_total_us": 170.04899999999998,
+          "cpu_time_total_us": 528.5199999999995
+        },
+        "kf:matmul[mlp_up]": {
+          "calls": 3,
+          "cuda_time_total_us": 221.92199999999957,
+          "cpu_time_total_us": 254.5640000000003
+        },
+        "torch:gelu": {
+          "calls": 3,
+          "cuda_time_total_us": 45.40800000000036,
+          "cpu_time_total_us": 123.26599999999962
+        },
+        "kf:matmul[mlp_down]": {
+          "calls": 3,
+          "cuda_time_total_us": 173.0580000000009,
+          "cpu_time_total_us": 228.6899999999996
+        },
+        "torch:residual_add": {
+          "calls": 3,
+          "cuda_time_total_us": 11.295000000000982,
+          "cpu_time_total_us": 103.14999999999873
+        }
+      },
+      "trace": "torch-reference.trace.json.gz",
+      "peak_mem_bytes": 265555968,
+      "backend": "reference"
+    },
+    {
+      "tag": "torch-torch",
+      "status": "ok",
+      "iters": 3,
+      "regions": {
+        "kf:rms_norm": {
+          "calls": 3,
+          "cuda_time_total_us": 22.46499999999969,
+          "cpu_time_total_us": 1445.7420000000002
+        },
+        "kf:matmul[qkv]": {
+          "calls": 3,
+          "cuda_time_total_us": 235.1389999999999,
+          "cpu_time_total_us": 169.2560000000003
+        },
+        "kf:attention": {
+          "calls": 3,
+          "cuda_time_total_us": 104.63999999999987,
+          "cpu_time_total_us": 307.8170000000007
+        },
+        "kf:matmul[out_proj]": {
+          "calls": 3,
+          "cuda_time_total_us": 65.98399999999992,
+          "cpu_time_total_us": 159.18700000000035
+        },
+        "kf:add_rms_norm": {
+          "calls": 3,
+          "cuda_time_total_us": 121.82600000000002,
+          "cpu_time_total_us": 231.12599999999975
+        },
+        "kf:matmul[mlp_up]": {
+          "calls": 3,
+          "cuda_time_total_us": 230.21099999999979,
+          "cpu_time_total_us": 139.36099999999942
+        },
+        "torch:gelu": {
+          "calls": 3,
+          "cuda_time_total_us": 30.91300000000001,
+          "cpu_time_total_us": 102.56800000000021
+        },
+        "kf:matmul[mlp_down]": {
+          "calls": 3,
+          "cuda_time_total_us": 172.35399999999936,
+          "cpu_time_total_us": 125.61099999999988
+        },
+        "torch:residual_add": {
+          "calls": 3,
+          "cuda_time_total_us": 11.871999999999844,
+          "cpu_time_total_us": 93.90199999999959
+        }
+      },
+      "trace": "torch-torch.trace.json.gz",
+      "peak_mem_bytes": 111284224,
+      "backend": "torch"
+    },
+    {
+      "tag": "torch-cuda",
+      "status": "error",
+      "message": "UnsupportedError: op 'rms_norm' is not implemented for backend 'cuda'",
+      "backend": "cuda"
+    },
+    {
+      "tag": "torch-triton",
+      "status": "error",
+      "message": "ModuleNotFoundError: No module named 'kernelforge.ops.triton'",
+      "backend": "triton"
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+100.0,47921964,96,499187.1,500565.0,482373,521253,9665.5,"pipe_kernel(const float *, float *, unsigned long, int)"

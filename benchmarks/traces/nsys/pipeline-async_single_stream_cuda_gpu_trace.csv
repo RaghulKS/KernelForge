@@ -1,0 +1,289 @@
+Start (ns),Duration (ns),CorrId,GrdX,GrdY,GrdZ,BlkX,BlkY,BlkZ,Reg/Trd,StcSMem (MB),DymSMem (MB),Bytes (MB),Throughput (MB/s),SrcMemKd,DstMemKd,Device,Ctx,GreenCtx,Strm,Name
+699976559,665382,280,,,,,,,,,,16.777,25199.378,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+700725558,497348,283,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+701230618,640870,287,,,,,,,,,,16.777,26172.457,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+701880641,664934,290,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+702558599,504197,293,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+703071564,640262,297,,,,,,,,,,16.777,26189.234,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+703720786,665126,300,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+704398776,498053,303,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+704903485,640870,307,,,,,,,,,,16.777,26172.457,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+705552739,664774,310,,,,,,,,,,16.777,25232.933,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+706224585,491845,313,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+706727278,639846,317,,,,,,,,,,16.777,26206.011,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+707375444,664998,320,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+708052890,482757,323,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+708541823,640102,327,,,,,,,,,,16.777,26206.011,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+709191045,664838,330,,,,,,,,,,16.777,25232.933,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+709863883,500613,333,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+710372752,639398,337,,,,,,,,,,16.777,26222.789,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+711022998,665126,340,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+711700957,503236,343,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+712211553,640134,347,,,,,,,,,,16.777,26206.011,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+712863143,665159,350,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+713540078,491236,353,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+714042803,639974,357,,,,,,,,,,16.777,26206.011,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+714695097,664998,360,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+715367935,510053,363,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+715890116,639814,367,,,,,,,,,,16.777,26206.011,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+716543434,664934,370,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+717222416,505157,373,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+717737429,639654,377,,,,,,,,,,16.777,26222.789,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+718383803,664870,380,,,,,,,,,,16.777,25232.933,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+719055426,498980,383,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+719560166,639142,387,,,,,,,,,,16.777,26239.566,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+720207340,664743,390,,,,,,,,,,16.777,25232.933,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+720882259,520645,393,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+721415640,639142,397,,,,,,,,,,16.777,26239.566,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+722062846,664902,400,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+722738788,495877,403,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+723246601,640166,407,,,,,,,,,,16.777,26206.011,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+723894799,665094,410,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+724570709,483909,413,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+725062138,639494,417,,,,,,,,,,16.777,26222.789,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+725710368,664774,420,,,,,,,,,,16.777,25232.933,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+726383206,508197,423,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+726901291,639814,427,,,,,,,,,,16.777,26206.011,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+727549457,664902,430,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+728227448,504484,433,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+728740412,639526,437,,,,,,,,,,16.777,26222.789,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+729447011,666086,489,,,,,,,,,,16.777,25182.601,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+730122889,502213,492,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+730631726,640934,496,,,,,,,,,,16.777,26172.457,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+731279956,664774,499,,,,,,,,,,16.777,25232.933,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+731952794,490757,502,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+732455519,640038,506,,,,,,,,,,16.777,26206.011,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+733102661,665062,509,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+733779660,499492,512,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+734286448,640518,516,,,,,,,,,,16.777,26189.234,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+734934646,664583,519,,,,,,,,,,16.777,25232.933,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+735607517,502404,522,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+736118369,640230,526,,,,,,,,,,16.777,26189.234,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+736765544,665062,529,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+737438414,512677,532,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+737958547,639750,536,,,,,,,,,,16.777,26222.789,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+738605721,664614,539,,,,,,,,,,16.777,25232.933,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+739279615,492069,542,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+739781284,639750,546,,,,,,,,,,16.777,26222.789,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+740428458,665158,549,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+741100464,502565,552,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+741612181,640646,556,,,,,,,,,,16.777,26172.457,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+742260411,664902,559,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+742939425,498373,562,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+743444134,640006,566,,,,,,,,,,16.777,26206.011,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+744092364,664966,569,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+744766227,497348,572,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+745275095,639686,576,,,,,,,,,,16.777,26222.789,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+745924285,664999,579,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+746600228,490340,582,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+747097832,639782,586,,,,,,,,,,16.777,26222.789,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+747748078,665095,589,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+748427061,500645,592,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+748936954,639590,596,,,,,,,,,,16.777,26222.789,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+749588192,664806,599,,,,,,,,,,16.777,25232.933,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+750264166,495557,602,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+750767851,639110,606,,,,,,,,,,16.777,26239.566,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+751418833,664998,609,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+752096119,516517,612,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+752623068,639686,616,,,,,,,,,,16.777,26222.789,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+753274658,664903,619,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+753948521,499524,622,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+754454317,639718,626,,,,,,,,,,16.777,26222.789,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+755106611,665095,629,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+755784570,500453,632,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+756293439,639750,636,,,,,,,,,,16.777,26222.789,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+756946757,664998,639,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+757621643,495845,642,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+758124336,639398,646,,,,,,,,,,16.777,26222.789,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+758824118,666183,698,,,,,,,,,,16.777,25182.601,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+759498653,482628,701,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+759990113,640966,705,,,,,,,,,,16.777,26172.457,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+760640359,664871,708,,,,,,,,,,16.777,25232.933,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+761317294,500900,711,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+761830259,640614,715,,,,,,,,,,16.777,26189.234,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+762480505,665126,718,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+763154367,491173,721,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+763654020,640550,725,,,,,,,,,,16.777,26189.234,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+764304266,665286,728,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+764982256,490149,731,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+765477749,639942,735,,,,,,,,,,16.777,26206.011,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+766127995,665222,738,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+766800865,501093,741,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+767308710,639782,745,,,,,,,,,,16.777,26222.789,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+767959660,664902,748,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+768637938,489189,751,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+769139639,639302,755,,,,,,,,,,16.777,26239.566,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+769790909,664902,758,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+770463747,503237,761,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+770978760,640102,765,,,,,,,,,,16.777,26206.011,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+771631054,664871,768,,,,,,,,,,16.777,25232.933,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+772302869,489124,771,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+772802521,640006,775,,,,,,,,,,16.777,26206.011,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+773454815,664935,778,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+774128678,492484,781,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+774633451,640038,785,,,,,,,,,,16.777,26206.011,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+775286737,665222,788,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+775965783,496229,791,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+776472572,639654,795,,,,,,,,,,16.777,26222.789,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+777118946,664966,798,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+777790760,496709,801,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+778295309,639334,805,,,,,,,,,,16.777,26239.566,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+778942483,664870,808,,,,,,,,,,16.777,25232.933,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+779615353,495813,811,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+780118014,639014,815,,,,,,,,,,16.777,26239.566,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+780766244,665094,818,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+781439114,492389,821,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+781939759,640070,825,,,,,,,,,,16.777,26206.011,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+782589973,664902,828,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+783267963,492357,831,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+783770688,639366,835,,,,,,,,,,16.777,26239.566,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+784421958,665031,838,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+785096845,512516,841,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+785618001,639750,845,,,,,,,,,,16.777,26222.789,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+786270296,664870,848,,,,,,,,,,16.777,25232.933,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+786945182,502373,851,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+787457123,639398,855,,,,,,,,,,16.777,26222.789,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+788151689,666086,907,,,,,,,,,,16.777,25182.601,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+788825264,496644,910,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+789328980,641062,914,,,,,,,,,,16.777,26155.680,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+789984378,665095,917,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+790658241,482628,920,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+791152773,640006,924,,,,,,,,,,16.777,26206.011,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+791799595,665159,927,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+792476914,492612,930,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+792975510,640646,934,,,,,,,,,,16.777,26172.457,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+793622909,664806,937,,,,,,,,,,16.777,25232.933,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+794297603,492196,940,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+794799272,640134,944,,,,,,,,,,16.777,26206.011,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+795446446,665222,947,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+796118484,501669,950,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+796631225,639878,954,,,,,,,,,,16.777,26206.011,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+797278399,664934,957,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+797956389,494021,960,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+798462122,639366,964,,,,,,,,,,16.777,26239.566,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+799110352,665062,967,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+799786262,513029,970,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+800309435,640710,974,,,,,,,,,,16.777,26172.457,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+800958689,665255,977,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+801635624,496644,980,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+802141420,640070,984,,,,,,,,,,16.777,26206.011,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+802790610,664903,987,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+803468601,505797,990,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+803980542,639686,994,,,,,,,,,,16.777,26222.789,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+804630788,665030,997,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+805302826,498693,1000,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+805811471,639686,1004,,,,,,,,,,16.777,26222.789,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+806462741,665062,1007,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+807137659,486853,1010,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+807634208,639526,1014,,,,,,,,,,16.777,26222.789,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+808286470,664870,1017,,,,,,,,,,16.777,25232.933,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+808960396,493317,1020,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+809465105,639174,1024,,,,,,,,,,16.777,26239.566,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+810117431,665094,1027,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+810790301,491557,1030,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+811287874,639782,1034,,,,,,,,,,16.777,26222.789,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+811940872,664902,1037,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+812618159,508612,1040,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+813135187,639878,1044,,,,,,,,,,16.777,26206.011,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+813788506,664998,1047,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+814463392,503205,1050,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+814974277,639846,1054,,,,,,,,,,16.777,26206.011,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+815628651,664742,1057,,,,,,,,,,16.777,25232.933,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+816302513,501701,1060,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+816813430,639494,1064,,,,,,,,,,16.777,26222.789,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+817508572,666151,1116,,,,,,,,,,16.777,25182.601,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+818183619,492900,1119,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+818682247,640966,1123,,,,,,,,,,16.777,26172.457,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+819333518,664998,1126,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+820012500,506821,1129,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+820530585,640326,1133,,,,,,,,,,16.777,26189.234,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+821181855,665190,1136,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+821855749,500517,1139,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+822362538,640518,1143,,,,,,,,,,16.777,26189.234,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+823013808,664966,1146,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+823692822,505253,1149,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+824210875,639974,1153,,,,,,,,,,16.777,26206.011,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+824862145,665159,1156,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+825534184,492164,1159,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+826033612,639782,1163,,,,,,,,,,16.777,26222.789,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+826685906,664839,1166,,,,,,,,,,16.777,25232.933,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+827362873,496548,1169,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+827872734,640006,1173,,,,,,,,,,16.777,26206.011,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+828524996,664998,1176,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+829204010,508133,1179,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+829720047,640134,1183,,,,,,,,,,16.777,26206.011,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+830373365,665126,1186,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+831048251,482693,1189,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+831543488,640038,1193,,,,,,,,,,16.777,26206.011,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+832196806,665094,1196,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+832875084,482853,1199,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+833366513,639974,1203,,,,,,,,,,16.777,26206.011,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+834019863,664774,1206,,,,,,,,,,16.777,25232.933,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+834693758,484324,1209,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+835189282,639654,1213,,,,,,,,,,16.777,26222.789,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+835842600,665063,1216,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+836522639,485348,1219,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+837020211,639270,1223,,,,,,,,,,16.777,26239.566,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+837666361,664903,1226,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+838344352,499364,1229,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+838851141,639077,1233,,,,,,,,,,16.777,26239.566,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+839498283,665126,1236,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+840172209,497605,1239,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+840682070,640134,1243,,,,,,,,,,16.777,26206.011,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+841330236,664934,1246,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+842006178,507973,1249,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+842522183,639398,1253,,,,,,,,,,16.777,26222.789,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+843170413,664614,1256,,,,,,,,,,16.777,25232.933,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+843842227,492325,1259,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+844344952,639814,1263,,,,,,,,,,16.777,26206.011,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+844993150,664902,1266,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+845671108,502693,1269,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+846184041,639462,1273,,,,,,,,,,16.777,26222.789,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+846879664,666150,1325,,,,,,,,,,16.777,25182.601,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+847559382,483141,1328,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+848050843,641030,1332,,,,,,,,,,16.777,26155.680,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+848704129,665094,1335,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+849379047,493061,1338,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+849882796,640070,1342,,,,,,,,,,16.777,26206.011,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+850536082,664998,1345,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+851208152,496805,1348,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+851713405,640614,1352,,,,,,,,,,16.777,26189.234,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+852367747,664966,1355,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+853040938,492868,1358,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+853545646,640262,1362,,,,,,,,,,16.777,26189.234,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+854198996,665223,1365,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+854878011,515749,1368,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+855402208,639846,1372,,,,,,,,,,16.777,26206.011,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+856055494,664838,1375,,,,,,,,,,16.777,25232.933,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+856730444,488197,1378,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+857224913,639398,1382,,,,,,,,,,16.777,26222.789,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+857878263,664998,1385,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+858555197,499205,1388,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+859064066,640294,1392,,,,,,,,,,16.777,26189.234,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+859718408,665254,1395,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+860390446,488997,1398,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+860887827,639974,1402,,,,,,,,,,16.777,26206.011,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+861542169,664966,1405,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+862216032,506148,1408,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+862735140,639718,1412,,,,,,,,,,16.777,26222.789,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+863382314,664935,1415,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+864058257,498404,1418,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+864566038,639654,1422,,,,,,,,,,16.777,26222.789,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+865214268,665094,1425,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+865893282,512293,1428,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+866413063,639782,1432,,,,,,,,,,16.777,26222.789,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+867062605,664678,1435,,,,,,,,,,16.777,25232.933,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+867741619,504325,1438,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+868252184,639142,1442,,,,,,,,,,16.777,26239.566,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+868901694,664934,1445,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+869574597,508996,1448,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+870090601,639750,1452,,,,,,,,,,16.777,26222.789,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+870741871,664743,1455,,,,,,,,,,16.777,25232.933,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+871419862,506949,1458,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+871937915,639494,1462,,,,,,,,,,16.777,26222.789,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+872589153,664966,1465,,,,,,,,,,16.777,25216.156,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+873263047,487461,1468,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+873760652,639814,1472,,,,,,,,,,16.777,26206.011,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]
+874412946,664742,1475,,,,,,,,,,16.777,25232.933,Pinned,Device,NVIDIA L40S (0),1,,13,[CUDA memcpy Host-to-Device]
+875086808,492741,1478,16384,1,1,256,1,1,16,0.000,0.000,,,,,NVIDIA L40S (0),1,,13,"pipe_kernel(const float *, float *, unsigned long, int)"
+875591549,639430,1482,,,,,,,,,,16.777,26222.789,Device,Pinned,NVIDIA L40S (0),1,,13,[CUDA memcpy Device-to-Host]

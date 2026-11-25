@@ -1,0 +1,88 @@
+{
+  "cuda_available": true,
+  "device": {
+    "index": 0,
+    "name": "NVIDIA L40S",
+    "cc": "8.9",
+    "sm_count": 142,
+    "total_memory_bytes": 47665709056,
+    "warp_size": 32,
+    "l2_cache_bytes": 100663296,
+    "shared_mem_per_block": 49152,
+    "shared_mem_per_block_optin": 101376,
+    "shared_mem_per_sm": 102400,
+    "regs_per_sm": 65536,
+    "max_threads_per_sm": 1536,
+    "clock_khz": 2520000,
+    "mem_clock_khz": 9001000,
+    "mem_bus_width": 384,
+    "async_engine_count": 2,
+    "concurrent_kernels": 1,
+    "max_blocks_per_sm": 24
+  },
+  "versions": {
+    "python": "3.11.18",
+    "platform": "Linux",
+    "torch": "2.11.0+cu128",
+    "torch_cuda": "12.8",
+    "cudnn": 91900,
+    "triton": "3.6.0",
+    "numpy": "2.4.6",
+    "driver": "580.126.09",
+    "nvcc": "release 12.8, V12.8.93"
+  },
+  "tools": {
+    "nvcc": {
+      "path": "/opt/sw/packages/cuda/12.8.1/bin/nvcc",
+      "version": "release 12.8, V12.8.93"
+    },
+    "nsys": {
+      "path": "/opt/sw/packages/cuda/12.8.1/bin/nsys",
+      "version": "NVIDIA Nsight Systems version 2024.6.2.225-246235244400v0"
+    },
+    "ncu": {
+      "path": "/opt/sw/packages/cuda/12.8.1/bin/ncu",
+      "version": "Version 2025.1.1.0 (build 35528883) (public-release)"
+    },
+    "compute-sanitizer": {
+      "path": "/opt/sw/packages/cuda/12.8.1/bin/compute-sanitizer",
+      "version": "Version 2025.1.0.0 (build 35583870) (public-release)"
+    },
+    "cmake": {
+      "path": "/opt/sw/packages/gcc-11/cmake/3.26.5/bin/cmake",
+      "version": "CMake suite maintained and supported by Kitware (kitware.com/cmake)."
+    },
+    "nvidia-smi": {
+      "path": "/usr/bin/nvidia-smi",
+      "version": "CUDA Version        : 13.0"
+    }
+  },
+  "smi": {
+    "driver_version": "580.126.09",
+    "pcie.link.gen.max": 4,
+    "pcie.link.width.max": 16,
+    "clocks.max.sm": 2520,
+    "clocks.max.mem": 9001,
+    "power.limit": 350.0,
+    "memory.total": 46068
+  },
+  "snapshot": {
+    "sm_clock_mhz": 210,
+    "mem_clock_mhz": 405,
+    "power_w": 35.01,
+    "temp_c": 32,
+    "util_pct": 0,
+    "pcie_gen": 1,
+    "pcie_width": 16,
+    "throttle_reasons": "0x0000000000000001"
+  },
+  "peaks": {
+    "name": "L40S",
+    "dram_gbs": 864,
+    "fp32_tflops": 91.6,
+    "fp16_tensor_tflops": 362.05,
+    "bf16_tensor_tflops": 362.05,
+    "tf32_tensor_tflops": 183,
+    "source": "https://www.nvidia.com/en-us/data-center/l40s/"
+  }
+}
