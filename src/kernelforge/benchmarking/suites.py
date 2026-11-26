@@ -27,6 +27,13 @@ NUMERICS_MAX_ELEMS = 4_000_000  # compare on an evenly strided row sample above 
 NAIVE_MAX_MNK = 4096**3 * 2  # naive CUDA matmul is skipped above this M*N*K ("skipped: too slow")
 
 
+
+def _alloc_status(e: Exception) -> str:
+    """Only a real CUDA OOM is 'oom'; anything else (e.g. no kernel image for this arch) is 'error'."""
+    import torch
+
+    return "oom" if isinstance(e, torch.cuda.OutOfMemoryError) else "error"
+
 def _torch():
     import torch
 
@@ -279,7 +286,7 @@ def _matmul_case(b: Bench, cls: str, shp: tuple, dname: str, variants: list, tcf
     try:
         a, w = _rand(m, k, dtype=dt), _rand(k, n, dtype=dt)
     except Exception as e:
-        b.emit({**base0, "suite": "matmul", "impl": "*", "backend": None, "status": "oom",
+        b.emit({**base0, "suite": "matmul", "impl": "*", "backend": None, "status": _alloc_status(e),
                 "message": f"input allocation failed: {str(e)[:200]}"})
         b._cleanup()
         return
@@ -376,7 +383,8 @@ def run_normalization(quick: bool = False, ops: Iterable[str] | None = None, **k
                     try:
                         x, r, w, bb = _norm_inputs(op, rows, hidden, dt)
                     except Exception as e:
-                        b.emit({**base0, "suite": "normalization", "impl": "*", "backend": None, "status": "oom",
+                        b.emit({**base0, "suite": "normalization", "impl": "*", "backend": None,
+                                "status": _alloc_status(e),
                                 "message": f"input allocation failed: {str(e)[:200]}"})
                         b._cleanup()
                         continue
@@ -438,7 +446,7 @@ def _attention_case(b: Bench, n: int, d: int, causal: bool, dname: str) -> None:
     try:
         q, k, v = (_rand(bs, h, n, d, dtype=dt) for _ in range(3))
     except Exception as e:
-        b.emit({**base0, "suite": "attention", "impl": "*", "backend": None, "status": "oom",
+        b.emit({**base0, "suite": "attention", "impl": "*", "backend": None, "status": _alloc_status(e),
                 "message": f"input allocation failed: {str(e)[:200]}"})
         b._cleanup()
         return
