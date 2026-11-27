@@ -37,3 +37,9 @@ def test_attention_matches_sdpa():
 def test_upcast_returns_input_dtype():
     x = torch.randn(4, 64, dtype=torch.bfloat16)
     assert R.softmax(x, upcast=True).dtype == torch.bfloat16
+
+
+def test_chunked_attention_matches_full():
+    q, k, v = t(1, 2, 37, 16), t(1, 2, 37, 16), t(1, 2, 37, 16)
+    for causal in (False, True):
+        torch.testing.assert_close(R.attention_chunked(q, k, v, causal, chunk=8), R.attention(q, k, v, causal))

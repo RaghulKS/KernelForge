@@ -78,3 +78,20 @@ def attention(q, k, v, causal=False, scale=None, upcast=False):
         s = s.masked_fill(~mask, float("-inf"))
     p = softmax(s)
     return torch.matmul(p, v).to(dt)
+
+
+def attention_chunked(q, k, v, causal=False, scale=None, upcast=False, chunk=1024):
+    """Same math as `attention`, evaluated one query block at a time so the N x N score matrix is never
+    materialized (exact per-row softmax; used to validate long sequences). Requires equal q/k lengths."""
+    dt = q.dtype
+    q, k, v = _up(q, upcast), _up(k, upcast), _up(v, upcast)
+    scale = 1.0 / math.sqrt(q.shape[-1]) if scale is None else scale
+    n = q.shape[-2]
+    out = torch.empty_like(q)
+    for i0 in range(0, n, chunk):
+        s = torch.matmul(q[..., i0:i0 + chunk, :], k.transpose(-1, -2)) * scale
+        if causal:
+            mask = torch.ones(s.shape[-2], n, dtype=torch.bool, device=s.device).tril(diagonal=i0)
+            s = s.masked_fill(~mask, float("-inf"))
+        out[..., i0:i0 + chunk, :] = torch.matmul(softmax(s), v)
+    return out.to(dt)

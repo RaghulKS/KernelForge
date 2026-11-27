@@ -450,14 +450,13 @@ def _attention_case(b: Bench, n: int, d: int, causal: bool, dname: str) -> None:
                 "message": f"input allocation failed: {str(e)[:200]}"})
         b._cleanup()
         return
-    if n <= ATTN_REF_MAX_SEQ:
-        ref, rerr = b.reference(lambda: R.attention(q, k, v, causal, None, upcast=True))
-    else:
-        ref, rerr = None, f"skipped: N={n} > {ATTN_REF_MAX_SEQ} (fp32 NxN reference too large)"
+    ref_fn = R.attention if n <= ATTN_REF_MAX_SEQ else R.attention_chunked
+    ref, rerr = b.reference(lambda: ref_fn(q, k, v, causal, None, upcast=True))
     common = dict(ref=ref, ref_err=rerr, flops=F.attention_flops(bs, h, n, d, causal),
                   nbytes=F.attention_bytes(bs, h, n, d, dname), op_for_tol="attention")
     impls = [("reference-explicit", "reference", lambda: kf.attention(q, k, v, causal, None, backend="reference")),
-             ("cuda", "cuda", lambda: kf.attention(q, k, v, causal, None, backend="cuda")),
+             ("cuda:tiled", "cuda", lambda: kf.attention(q, k, v, causal, None, backend="cuda", variant="tiled")),
+             ("cuda:wmma", "cuda", lambda: kf.attention(q, k, v, causal, None, backend="cuda", variant="wmma")),
              ("triton", "triton", lambda: kf.attention(q, k, v, causal, None, backend="triton"))]
     impls += [(f"torch-sdpa:{s.split('_')[0].lower()}", "torch", _sdpa(q, k, v, causal, s)) for s in SDPA_BACKENDS]
     for impl, backend, fn in impls:
