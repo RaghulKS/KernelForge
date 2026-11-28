@@ -1,8 +1,8 @@
 {
-  "kernel_busy_ms": 1.67872,
-  "copy_busy_ms": 1.648002,
+  "kernel_busy_ms": 1.669869,
+  "copy_busy_ms": 1.637389,
   "overlap_ms": 0.0,
-  "span_ms": 364.705781,
+  "span_ms": 798.733737,
   "overlap_frac_of_copy": 0.0,
   "overlap_frac_of_kernel": 0.0,
   "n_kernels": 72,

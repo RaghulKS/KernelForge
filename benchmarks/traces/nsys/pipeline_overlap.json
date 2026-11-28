@@ -1,0 +1,16 @@
+{
+  "kernel_busy_ms": 138.716667,
+  "copy_busy_ms": 237.419915,
+  "overlap_ms": 138.578041,
+  "span_ms": 279.53774,
+  "overlap_frac_of_copy": 0.5836833064319815,
+  "overlap_frac_of_kernel": 0.9990006536128784,
+  "n_kernels": 288,
+  "n_copies": 576,
+  "streams": [
+    "13",
+    "14",
+    "15"
+  ],
+  "source": "nsys cuda_gpu_trace interval intersection"
+}

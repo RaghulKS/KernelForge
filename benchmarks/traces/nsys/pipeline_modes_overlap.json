@@ -1,0 +1,51 @@
+{
+ "job": 64918606,
+ "gpu": "NVIDIA L40S",
+ "note": "overlap = intersection of kernel and memcpy intervals in the nsys cuda_gpu_trace; each mode profiled separately",
+ "modes": {
+  "sync_pageable": {
+   "kernel_busy_ms": 45.714915,
+   "copy_busy_ms": 308.778436,
+   "overlap_ms": 0.0,
+   "span_ms": 384.66574,
+   "overlap_frac_of_copy": 0.0,
+   "overlap_frac_of_kernel": 0.0,
+   "n_kernels": 96,
+   "n_copies": 192,
+   "streams": [
+    "7"
+   ],
+   "source": "nsys cuda_gpu_trace interval intersection"
+  },
+  "async_single_stream": {
+   "kernel_busy_ms": 45.773086,
+   "copy_busy_ms": 125.12319,
+   "overlap_ms": 0.0,
+   "span_ms": 174.137582,
+   "overlap_frac_of_copy": 0.0,
+   "overlap_frac_of_kernel": 0.0,
+   "n_kernels": 96,
+   "n_copies": 192,
+   "streams": [
+    "13"
+   ],
+   "source": "nsys cuda_gpu_trace interval intersection"
+  },
+  "multi_stream": {
+   "kernel_busy_ms": 138.716667,
+   "copy_busy_ms": 237.419915,
+   "overlap_ms": 138.578041,
+   "span_ms": 279.53774,
+   "overlap_frac_of_copy": 0.5836833064319815,
+   "overlap_frac_of_kernel": 0.9990006536128784,
+   "n_kernels": 288,
+   "n_copies": 576,
+   "streams": [
+    "13",
+    "14",
+    "15"
+   ],
+   "source": "nsys cuda_gpu_trace interval intersection"
+  }
+ }
+}

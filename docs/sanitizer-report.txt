@@ -14,3 +14,10 @@ sanitize_cuda: all kernels executed
 ## synccheck
 sanitize_cuda: all kernels executed
 ========= ERROR SUMMARY: 0 errors
+
+# SLURM job 64918604 (L40S, compute-sanitizer from CUDA 12.8.1, PYTORCH_NO_CUDA_MEMORY_CACHING=1),
+# scripts/profiling/sanitize_cuda.py (every native kernel, small + odd shapes) and the C++ pipeline binary (all modes):
+memcheck   ops: ERROR SUMMARY: 0 errors        pipeline: 0 errors
+racecheck  ops: 0 hazards (0 errors, 0 warnings) pipeline: 0 hazards
+synccheck  ops: ERROR SUMMARY: 0 errors        pipeline: 0 errors
+initcheck  ops: ERROR SUMMARY: 0 errors        pipeline: 0 errors
