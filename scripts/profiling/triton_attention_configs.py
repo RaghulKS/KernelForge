@@ -161,7 +161,7 @@ def main():
                 "configs": rows,
                 "best": min(ok, key=lambda r: r["ms"]) if ok else None,
                 "zero_spill_best": min((r for r in ok if r["n_spills"] == 0), key=lambda r: r["ms"], default=None),
-                "tuned_current": tuned_case(at, dtype, d, b, h, args.n, False),
+                "tuned": tuned_case(at, dtype, d, b, h, args.n, False),  # production path of the code under test
             }
             dump()  # incremental: a job that hits its time limit still leaves the finished cases
     baseline = load_baseline(args.baseline) if args.baseline else None

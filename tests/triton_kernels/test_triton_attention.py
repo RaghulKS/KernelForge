@@ -1,3 +1,4 @@
+import importlib
 import itertools
 import math
 
@@ -11,10 +12,10 @@ import triton
 import kernelforge as kf
 from kernelforge.ops import reference as R
 from kernelforge.ops import triton as T
-from kernelforge.ops.triton import attention as A
 from kernelforge.validation import assert_close
 
 pytestmark = pytest.mark.triton
+A = importlib.import_module("kernelforge.ops.triton.attention")  # the package re-exports the function under this name
 NS = [1, 17, 128, 257, 1000]
 DS = [32, 64, 128]
 
@@ -130,7 +131,7 @@ def test_attention_every_config_matches_reference(dtype, d, causal):
     this space exists for: n_spills = local-memory words/thread of the compiled kernel)."""
     q, k, v = _qkv(1, 2, 257, d, dtype)
     expected = ref("attention", q, k, v, causal, None)
-    for cfg in A.attention_configs(dtype):
+    for cfg in A.attention_configs(dtype, d):
         try:
             out, kern = _launch_fixed(q, k, v, causal, cfg)
         except OutOfResources as e:
@@ -145,4 +146,4 @@ def test_attention_autotune_space_follows_dtype(dtype):
     q, k, v = _qkv(1, 2, 300, 128, dtype)
     T.attention(q, k, v, False, None)
     b = A._attn_fwd.best_config
-    assert (b.kwargs["BLOCK_M"], b.kwargs["BLOCK_N"], b.num_warps, b.num_stages) in A.attention_configs(dtype)
+    assert (b.kwargs["BLOCK_M"], b.kwargs["BLOCK_N"], b.num_warps, b.num_stages) in A.attention_configs(dtype, 128)
