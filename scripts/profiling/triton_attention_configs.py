@@ -135,12 +135,17 @@ def main():
     ap.add_argument("--no-sweep", action="store_true", help="skip the per-config sweep (tuned/compare only)")
     ap.add_argument("--narrow", action="store_true", help="sweep only the original config space (no wide grid)")
     ap.add_argument("--compare", default="", help="comma list dtype:B:H:N:D[:c] of tuned-path timings to record")
+    ap.add_argument("--merge", action="store_true", help="update an existing --out file instead of overwriting it")
     ap.add_argument("--baseline", type=Path, help="older attention.py to time as the 'before' in --compare")
     args = ap.parse_args()
     b, h = map(int, args.bh.split("x"))
     out = {"triton": triton.__version__, "torch": torch.__version__, "device": torch.cuda.get_device_name(),
            "capability": list(torch.cuda.get_device_capability()), "sweep_shape": {"B": b, "H": h, "N": args.n},
            "cases": {}, "compare": []}
+    if args.merge and args.out.exists():
+        prev = json.loads(args.out.read_text())
+        out["cases"], out["compare"] = prev.get("cases", {}), prev.get("compare", [])
+        out["sweep_shape"] = prev.get("sweep_shape", out["sweep_shape"])
     def dump():
         args.out.parent.mkdir(parents=True, exist_ok=True)
         args.out.write_text(json.dumps(out, indent=2))

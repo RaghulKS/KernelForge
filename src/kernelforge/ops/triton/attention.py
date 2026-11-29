@@ -27,9 +27,30 @@ from ._common import validate
 SUPPORTED_D = (32, 64, 128)
 LOG2E = 1.4426950408889634
 NEG_INF = tl.constexpr(float("-inf"))
-# (BLOCK_M, BLOCK_N, num_warps, num_stages); keyed on bucketed N, D, causal; dtype added by the autotuner.
-_CONFIGS = ((128, 64, 4, 3), (128, 64, 8, 2), (64, 64, 4, 3), (64, 64, 4, 2), (128, 32, 4, 3), (64, 32, 4, 3),
-            (32, 32, 2, 3))
+# (BLOCK_M, BLOCK_N, num_warps, num_stages). Two disjoint search spaces, picked per call by dtype
+# (``_prune_configs``); the autotune key is bucketed N, D, causal (+ dtype, added by the autotuner).
+# fp16/bf16: Tensor Core (mma.sync) path, big tiles are fine.
+_TC_CONFIGS = ((128, 64, 4, 3), (128, 64, 8, 2), (64, 64, 4, 3), (64, 64, 4, 2), (128, 32, 4, 3), (64, 32, 4, 3),
+               (32, 32, 2, 3))
+# fp32 ("ieee" dots lower to FFMA): Triton's FMA dot keeps both operands of each dot (K = D for QK^T) in
+# per-thread registers, so the large tiles above either overflow shared memory (fp32 tiles are 2x wider; at
+# D=128 six of the seven did not fit on sm_89's 99 KB) or compile to a multi-KB-per-thread local-memory frame
+# (thousands of LDL/STL, ~1 TFLOPS at D=128). These small-BLOCK_N tiles are the spill-free (n_spills == 0,
+# fits 99 KB smem for every D in {32, 64, 128}) members of the L40S sweep in
+# scripts/profiling/triton_attention_configs.py, ~13-14 TFLOPS at D=64 and D=128;
+# tests/triton_kernels/test_triton_attention.py re-checks "spill-free" so a Triton upgrade cannot silently regress it.
+_FP32_CONFIGS = ((64, 32, 8, 2), (64, 16, 4, 3), (64, 16, 4, 2), (32, 64, 8, 2), (32, 32, 4, 3), (32, 32, 4, 2),
+                 (16, 32, 2, 2), (128, 16, 8, 2))
+
+
+def attention_configs(dtype: torch.dtype) -> tuple:
+    """The (BLOCK_M, BLOCK_N, num_warps, num_stages) search space for ``dtype``."""
+    return _FP32_CONFIGS if dtype == torch.float32 else _TC_CONFIGS
+
+
+def _prune_configs(configs, named_args, **_):
+    allowed = attention_configs(named_args["q_ptr"].dtype)
+    return [c for c in configs if (c.kwargs["BLOCK_M"], c.kwargs["BLOCK_N"], c.num_warps, c.num_stages) in allowed]
 
 
 @triton.jit
@@ -61,8 +82,10 @@ def _attn_inner(acc, l_i, m_i, q, k_base, v_base, offs_m, offs_d, lo, hi, N, qk_
 
 
 @triton.autotune(
-    configs=[triton.Config({"BLOCK_M": bm, "BLOCK_N": bn}, num_warps=w, num_stages=s) for bm, bn, w, s in _CONFIGS],
+    configs=[triton.Config({"BLOCK_M": bm, "BLOCK_N": bn}, num_warps=w, num_stages=s)
+             for bm, bn, w, s in _TC_CONFIGS + _FP32_CONFIGS],
     key=["N_B", "D", "CAUSAL"],
+    prune_configs_by={"early_config_prune": _prune_configs},
 )
 @triton.jit(do_not_specialize=["N"])  # N only feeds loop bounds / masks: one binary for every length
 def _attn_fwd(q_ptr, k_ptr, v_ptr, o_ptr, N, N_B, qk_scale, D: tl.constexpr, CAUSAL: tl.constexpr,
