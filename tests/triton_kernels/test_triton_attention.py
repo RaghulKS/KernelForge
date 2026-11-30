@@ -1,9 +1,13 @@
+import importlib
 import itertools
 import math
 
 import pytest
 import torch
 from _triton_testutil import DTYPES, rand, ref
+from triton.runtime.errors import OutOfResources
+
+import triton
 
 import kernelforge as kf
 from kernelforge.ops import reference as R
@@ -11,6 +15,7 @@ from kernelforge.ops import triton as T
 from kernelforge.validation import assert_close
 
 pytestmark = pytest.mark.triton
+A = importlib.import_module("kernelforge.ops.triton.attention")  # the package re-exports the function under this name
 NS = [1, 17, 128, 257, 1000]
 DS = [32, 64, 128]
 
@@ -104,3 +109,41 @@ def test_default_scale_is_inverse_sqrt_d():
 
 def test_grid_is_exercised():
     assert len(list(itertools.product(NS, DS, DTYPES, [False, True]))) == 90
+
+
+def _launch_fixed(q, k, v, causal, cfg):
+    """Run one explicit (BLOCK_M, BLOCK_N, num_warps, num_stages) config, bypassing the autotuner."""
+    B, H, N, D = q.shape
+    bm, bn, w, s = cfg
+    o = torch.empty_like(q)
+    kern = A._attn_fwd.fn[(triton.cdiv(N, bm), B * H)](
+        q, k, v, o, N, 256, (1.0 / math.sqrt(D)) * A.LOG2E, D=D, CAUSAL=causal, BLOCK_M=bm, BLOCK_N=bn,
+        num_warps=w, num_stages=s)
+    return o, kern
+
+
+@pytest.mark.parametrize("causal", [False, True])
+@pytest.mark.parametrize("d", DS)
+@pytest.mark.parametrize("dtype", [torch.float32, torch.float16])  # bf16 shares the fp16 (Tensor Core) space
+def test_attention_every_config_matches_reference(dtype, d, causal):
+    """Every config of the dtype's search space (incl. BLOCK_M < BLOCK_N and BLOCK_N=16 tiles) is correct on a
+    length that is a multiple of none of the tile sizes; fp32 configs must also be spill-free (the regression
+    this space exists for: n_spills = local-memory words/thread of the compiled kernel)."""
+    q, k, v = _qkv(1, 2, 257, d, dtype)
+    expected = ref("attention", q, k, v, causal, None)
+    for cfg in A.attention_configs(dtype, d):
+        try:
+            out, kern = _launch_fixed(q, k, v, causal, cfg)
+        except OutOfResources as e:
+            pytest.skip(f"{cfg} does not fit on this GPU: {str(e)[:100]}")
+        assert_close(out, expected, "attention", "triton")
+        if dtype == torch.float32:
+            assert kern.n_spills == 0, f"fp32 D={d} config {cfg} spills: n_spills={kern.n_spills}"
+
+
+@pytest.mark.parametrize("dtype", DTYPES)
+def test_attention_autotune_space_follows_dtype(dtype):
+    q, k, v = _qkv(1, 2, 300, 128, dtype)
+    T.attention(q, k, v, False, None)
+    b = A._attn_fwd.best_config
+    assert (b.kwargs["BLOCK_M"], b.kwargs["BLOCK_N"], b.num_warps, b.num_stages) in A.attention_configs(dtype, 128)
