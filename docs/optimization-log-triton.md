@@ -70,7 +70,7 @@ regs, 0 spills and 174 TFLOPS; the two spilling configs (74 and 10 words) are no
   (a single list for all fp32 D regressed D=32 by 50%: 1.64 -> 2.48 ms, caught in job 64919116, hence the split).
 
 Selection rule: every config in an fp32 list is spill-free (`n_spills == 0`, enforced by a test for both causal modes), fits in 99 KB smem,
-and is within ~10% of the best spill-free config of the L40S sweep. No kernel-body change was needed.
+and is a good spill-free config of the L40S sweep (D=128: 11.6-14.0 TFLOPS; the slowest, BM=16, is kept for short sequences / small grids, where it wins: N=128-256). No kernel-body change was needed.
 
 ## Correctness
 

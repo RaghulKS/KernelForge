@@ -76,7 +76,7 @@ def sweep_case(name, dtype, d, b, h, n, wide):
         grid = (triton.cdiv(n, bm), b * h)
         rec = {"BLOCK_M": bm, "BLOCK_N": bn, "num_warps": nw, "num_stages": ns}
 
-        def run():
+        def run(grid=grid, cfg=cfg):
             return at._attn_fwd.fn[grid](q, k, v, o, n, 256, scale, D=d, CAUSAL=False, **cfg)
 
         try:
