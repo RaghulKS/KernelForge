@@ -17,9 +17,8 @@ accumulator and denominator are rescaled by exp(m_old - m_new). The N x N score 
 import math
 
 import torch
-import triton.language as tl
-
 import triton
+import triton.language as tl
 
 from ..._validate import check
 from ._common import validate

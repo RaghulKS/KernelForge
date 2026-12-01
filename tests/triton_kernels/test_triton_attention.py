@@ -4,10 +4,9 @@ import math
 
 import pytest
 import torch
+import triton
 from _triton_testutil import DTYPES, rand, ref
 from triton.runtime.errors import OutOfResources
-
-import triton
 
 import kernelforge as kf
 from kernelforge.ops import reference as R
