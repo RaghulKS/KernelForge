@@ -5,9 +5,15 @@
 #include <ATen/cuda/CUDAContext.h>
 #include <c10/cuda/CUDAGuard.h>
 #include <climits>
+#include <cstdint>
+#include <initializer_list>
+#include <string>
+#include <vector>
 #include <cuda_bf16.h>
 #include <cuda_fp16.h>
 #include <torch/extension.h>
+
+#include "../config.h"
 
 #define KF_CHECK_CUDA(x) TORCH_CHECK((x).is_cuda(), #x " must be a CUDA tensor")
 #define KF_CHECK_CONTIG(x) TORCH_CHECK((x).is_contiguous(), #x " must be contiguous")
@@ -92,6 +98,22 @@ __device__ __forceinline__ float block_reduce(float v, float* smem) {
   return v;
 }
 
+// Two block-wide sums in one shuffle + smem round (same per-sum arithmetic as two block_reduce<false> calls).
+// `smem` must hold >= 64 floats.
+__device__ __forceinline__ void block_sum2(float& a, float& b, float* smem) {
+  const int lane = threadIdx.x & 31, warp = threadIdx.x >> 5, nwarps = blockDim.x >> 5;
+  a = warp_sum(a);
+  b = warp_sum(b);
+  __syncthreads();
+  if (lane == 0) {
+    smem[warp] = a;
+    smem[32 + warp] = b;
+  }
+  __syncthreads();
+  a = warp_sum(lane < nwarps ? smem[lane] : 0.f);
+  b = warp_sum(lane < nwarps ? smem[32 + lane] : 0.f);
+}
+
 inline int ceil_div(int a, int b) { return (a + b - 1) / b; }
 
 inline bool aligned16(const void* p) { return (reinterpret_cast<uintptr_t>(p) & 15) == 0; }
@@ -136,6 +158,103 @@ __device__ __forceinline__ void store4<__nv_bfloat16>(__nv_bfloat16* p, float4 v
   __nv_bfloat162* q = reinterpret_cast<__nv_bfloat162*>(p);
   q[0] = __floats2bfloat162_rn(v.x, v.y);
   q[1] = __floats2bfloat162_rn(v.z, v.w);
+}
+
+// ---- 128-bit vector helpers: one uint4 = 16 / sizeof(T) elements (8 x fp16/bf16, 4 x fp32) -------------------
+template <typename T>
+inline constexpr int kVec = 16 / (int)sizeof(T);
+
+template <typename T>
+__device__ __forceinline__ void unpack16(const uint4& r, float* f);
+template <>
+__device__ __forceinline__ void unpack16<float>(const uint4& r, float* f) {
+  f[0] = __uint_as_float(r.x);
+  f[1] = __uint_as_float(r.y);
+  f[2] = __uint_as_float(r.z);
+  f[3] = __uint_as_float(r.w);
+}
+template <>
+__device__ __forceinline__ void unpack16<__half>(const uint4& r, float* f) {
+  const uint32_t w[4] = {r.x, r.y, r.z, r.w};
+#pragma unroll
+  for (int i = 0; i < 4; ++i) {
+    union { uint32_t u; __half2 h; } c;
+    c.u = w[i];
+    const float2 p = __half22float2(c.h);
+    f[2 * i] = p.x;
+    f[2 * i + 1] = p.y;
+  }
+}
+template <>
+__device__ __forceinline__ void unpack16<__nv_bfloat16>(const uint4& r, float* f) {
+  const uint32_t w[4] = {r.x, r.y, r.z, r.w};
+#pragma unroll
+  for (int i = 0; i < 4; ++i) {  // bf16 -> fp32 is exact: the 16 bits become the high half of the fp32 word
+    f[2 * i] = __uint_as_float(w[i] << 16);
+    f[2 * i + 1] = __uint_as_float(w[i] & 0xffff0000u);
+  }
+}
+
+// Round-to-nearest-even conversion of kVec<T> floats back to the storage type.
+template <typename T>
+__device__ __forceinline__ uint4 pack16(const float* f);
+template <>
+__device__ __forceinline__ uint4 pack16<float>(const float* f) {
+  return make_uint4(__float_as_uint(f[0]), __float_as_uint(f[1]), __float_as_uint(f[2]), __float_as_uint(f[3]));
+}
+template <>
+__device__ __forceinline__ uint4 pack16<__half>(const float* f) {
+  uint32_t w[4];
+#pragma unroll
+  for (int i = 0; i < 4; ++i) {
+    union { uint32_t u; __half2 h; } c;
+    c.h = __floats2half2_rn(f[2 * i], f[2 * i + 1]);
+    w[i] = c.u;
+  }
+  return make_uint4(w[0], w[1], w[2], w[3]);
+}
+template <>
+__device__ __forceinline__ uint4 pack16<__nv_bfloat16>(const float* f) {
+  uint32_t w[4];
+#pragma unroll
+  for (int i = 0; i < 4; ++i) {
+    union { uint32_t u; __nv_bfloat162 h; } c;
+    c.h = __floats2bfloat162_rn(f[2 * i], f[2 * i + 1]);
+    w[i] = c.u;
+  }
+  return make_uint4(w[0], w[1], w[2], w[3]);
+}
+
+// Block shape for a row of `nvec` 16-byte vectors cached in registers: `items` vectors per thread (1, 2, 4 or 8,
+// at least g_norm_vec_min_items) and the smallest multiple of 32 threads that covers the row with at most
+// kRowMaxThreads threads. Returns false when the row is too wide (or the vector path is disabled) -> scalar kernel.
+constexpr int kRowMaxThreads = 512;
+struct RowPlan {
+  int items, threads;
+};
+inline bool plan_row(int nvec, RowPlan& p) {
+  if (g_norm_vec_min_items <= 0) return false;
+  int first = 1;
+  while (first < g_norm_vec_min_items) first <<= 1;  // template instances exist for 1, 2, 4, 8 only
+  for (int items = first; items <= 8; items <<= 1) {
+    const int t = ceil_div(nvec, items);
+    if (t <= kRowMaxThreads) {
+      p.items = items;
+      p.threads = t < 32 ? 32 : (t + 31) / 32 * 32;
+      return true;
+    }
+  }
+  return false;
+}
+
+// Vector-path applicability for a (rows, N) kernel: N a multiple of the vector width, every non-null pointer
+// 16-byte aligned (then every row start is too), and the row fits in registers.
+template <typename T>
+inline bool vec_row_ok(int N, RowPlan& p, std::initializer_list<const void*> ptrs) {
+  if (N % kVec<T> != 0) return false;
+  for (const void* q : ptrs)
+    if (q && !aligned16(q)) return false;
+  return plan_row(N / kVec<T>, p);
 }
 
 }  // namespace kf

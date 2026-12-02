@@ -1,6 +1,7 @@
 // Python bindings for the native CUDA operators. Every op validates its inputs, installs a device
 // guard for the input's device, launches on PyTorch's *current* stream (no implicit device
 // synchronization), and checks the launch.
+#include "config.h"
 #include "ops.h"
 
 PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
@@ -23,6 +24,11 @@ PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
   m.def("rms_norm_backward", &rms_norm_backward, "RMSNorm backward; returns (dx, dw), dw reduced in fp32",
         py::arg("dy"), py::arg("x"), py::arg("weight"), py::arg("rstd"));
 
+  m.def("set_norm_vec", [](int min_items) { kf::g_norm_vec_min_items = min_items; },
+        "diagnostic: 0 = scalar softmax/norm kernels only (pre-optimization baseline), n>0 = vectorized path with at "
+        "least n 16-byte vectors per thread (default 1)",
+        py::arg("min_items"));
+  m.def("get_norm_vec", [] { return kf::g_norm_vec_min_items; });
   m.def("attention", &attention, "tiled online-softmax attention forward (CUDA cores)", py::arg("q"), py::arg("k"),
         py::arg("v"), py::arg("causal"), py::arg("scale"));
   m.def("attention_wmma", &attention_wmma, "Tensor Core attention forward (fp16/bf16)", py::arg("q"), py::arg("k"),
