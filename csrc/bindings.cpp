@@ -12,6 +12,10 @@ PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
   m.def("matmul_regblock", &matmul_regblock, "register-blocked GEMM (128x128x8 block, 8x8 thread tile)");
   m.def("matmul_wmma", &matmul_wmma, "Tensor Core (wmma) GEMM, fp16/bf16 in, fp32 accumulate");
 
+  m.def("matmul_wmma_pipe", &matmul_wmma_pipe,
+        "pipelined Tensor Core GEMM (cp.async multi-stage, sm_80+), fp16/bf16 in, fp32 accumulate", py::arg("a"),
+        py::arg("b"), py::arg("stages") = 0);
+
   m.def("softmax", &softmax, "last-dim softmax (warp-per-row for N<=1024, block-per-row otherwise)");
   m.def("layer_norm", &layer_norm, "LayerNorm over the last dim", py::arg("x"), py::arg("weight") = py::none(),
         py::arg("bias") = py::none(), py::arg("eps") = 1e-5);

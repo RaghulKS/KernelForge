@@ -84,4 +84,4 @@ def test_ops_info_is_consistent():
         assert {"variants", "dtypes", "min_cc", "has_backward", "notes"} <= set(info), op
     assert C.OPS_INFO["matmul"]["variants"] == C.MATMUL_VARIANTS
     assert {op for op, i in C.OPS_INFO.items() if i["has_backward"]} == {"matmul", "rms_norm"}
-    assert {"naive", "tiled", "tiled16", "regblock", "wmma"} == set(C.MATMUL_VARIANTS)
+    assert {"naive", "tiled", "tiled16", "regblock", "wmma", "wmma_pipe"} == set(C.MATMUL_VARIANTS)
