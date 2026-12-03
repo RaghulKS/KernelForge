@@ -19,6 +19,7 @@
 #include <type_traits>
 
 #include "../common/common.cuh"
+#include "../occupancy.h"
 #include "matmul.h"
 
 namespace {
@@ -175,3 +176,14 @@ at::Tensor matmul_regblock(const at::Tensor& a, const at::Tensor& b) {
   KF_LAUNCH_CHECK();
   return g.C.view(kf::matmul_out_shape(a, b));
 }
+
+namespace kf {
+void occupancy_matmul_regblock(OccList& out) {
+  out.push_back({"matmul:regblock", "fp32 scalar loads", (const void*)matmul_regblock_kernel<float, false, false>, NTHREADS, 0});
+  out.push_back({"matmul:regblock", "fp32 float4 B/C", (const void*)matmul_regblock_kernel<float, false, true>, NTHREADS, 0});
+  out.push_back({"matmul:regblock", "fp32 float4 A", (const void*)matmul_regblock_kernel<float, true, false>, NTHREADS, 0});
+  out.push_back({"matmul:regblock", "fp32 float4 A,B/C", (const void*)matmul_regblock_kernel<float, true, true>, NTHREADS, 0});
+  out.push_back({"matmul:regblock", "fp16", (const void*)matmul_regblock_kernel<__half, false, false>, NTHREADS, 0});
+  out.push_back({"matmul:regblock", "bf16", (const void*)matmul_regblock_kernel<__nv_bfloat16, false, false>, NTHREADS, 0});
+}
+}  // namespace kf

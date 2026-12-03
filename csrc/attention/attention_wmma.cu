@@ -21,6 +21,7 @@
 #include <type_traits>
 
 #include "../common/common.cuh"
+#include "../occupancy.h"
 
 using namespace nvcuda;
 
@@ -241,3 +242,16 @@ at::Tensor attention_wmma(const at::Tensor& q, const at::Tensor& k, const at::Te
   KF_LAUNCH_CHECK();
   return o;
 }
+
+namespace kf {
+void occupancy_attention_wmma(OccList& out) {
+#define KF_OCC_ATTW(T, TN, D)                                                                                out.push_back({"attention:wmma", TN " D=" #D, (const void*)attention_wmma_kernel<T, D>, NTHREADS,                        wmma_smem_bytes<T, D>()});
+  KF_OCC_ATTW(__half, "fp16", 32)
+  KF_OCC_ATTW(__half, "fp16", 64)
+  KF_OCC_ATTW(__half, "fp16", 128)
+  KF_OCC_ATTW(__nv_bfloat16, "bf16", 32)
+  KF_OCC_ATTW(__nv_bfloat16, "bf16", 64)
+  KF_OCC_ATTW(__nv_bfloat16, "bf16", 128)
+#undef KF_OCC_ATTW
+}
+}  // namespace kf

@@ -35,3 +35,6 @@ std::tuple<at::Tensor, c10::optional<at::Tensor>> rms_norm_backward(const at::Te
 at::Tensor attention(const at::Tensor& q, const at::Tensor& k, const at::Tensor& v, bool causal, double scale);
 // same contract, Tensor Core (wmma) QK^T and PV; fp16/bf16 only (bf16: sm_80+)
 at::Tensor attention_wmma(const at::Tensor& q, const at::Tensor& k, const at::Tensor& v, bool causal, double scale);
+
+// occupancy.cu -- theoretical occupancy (CUDA occupancy API) of every kernel instance the ops can launch
+py::list occupancy_report();
