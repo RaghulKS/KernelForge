@@ -12,6 +12,8 @@ at::Tensor matmul_regblock(const at::Tensor& a, const at::Tensor& b);
 at::Tensor matmul_wmma(const at::Tensor& a, const at::Tensor& b);  // fp16/bf16 only (bf16: sm_80+)
 // wmma + multi-stage cp.async pipeline (sm_80+, fp16/bf16). stages: 0 = default (3); 2/4 = tuning instances.
 at::Tensor matmul_wmma_pipe(const at::Tensor& a, const at::Tensor& b, int64_t stages);
+// ldmatrix + mma.sync PTX Tensor Core GEMM, swizzled padding-free smem, 3-stage cp.async, 2 blocks/SM (sm_80+, fp16/bf16)
+at::Tensor matmul_mma_pipe(const at::Tensor& a, const at::Tensor& b, int64_t stages);
 
 // normalization/  -- reduce over the last dim of a contiguous (..., N) tensor; fp32 statistics
 at::Tensor softmax(const at::Tensor& x);

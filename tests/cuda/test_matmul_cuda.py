@@ -14,7 +14,8 @@ SHAPES = [
     (1, 1, 1), (3, 5, 4), (17, 33, 9), (64, 64, 64), (127, 255, 129), (130, 131, 7), (5, 3, 130),
     (256, 512, 384), (1000, 1, 300), (33, 17, 4096), (128, 136, 4096), (129, 129, 33),
 ]
-TENSOR_CORE = ("wmma", "wmma_pipe")  # fp16 / bf16 only
+PIPES = ("wmma_pipe", "mma_pipe")  # cp.async pipelined Tensor Core variants (sm_80+)
+TENSOR_CORE = ("wmma",) + PIPES  # fp16 / bf16 only
 
 
 def _run(variant, a, b):
@@ -57,7 +58,7 @@ def test_matmul_batched(variant, dtype, bmnk):
     assert_close(out, cpu_ref(R.matmul, a, b), "matmul", k=k)
 
 
-@pytest.mark.parametrize("variant", ["regblock", "wmma", "wmma_pipe"])
+@pytest.mark.parametrize("variant", ["regblock", "wmma"] + list(PIPES))
 def test_matmul_misaligned_views(variant):
     """Contiguous views whose data pointer is not 16B-aligned must take the scalar (non-vector) path."""
     m, n, k = 40, 64, 64  # K%8 == 0 and N%8 == 0, so only the pointer alignment forces the fallback
@@ -68,10 +69,11 @@ def test_matmul_misaligned_views(variant):
     assert_close(_run(variant, a, b), cpu_ref(R.matmul, a, b), "matmul", k=k)
 
 
+@pytest.mark.parametrize("variant", PIPES)
 @pytest.mark.parametrize("dtype", [torch.float16, torch.bfloat16], ids=["fp16", "bf16"])
 @pytest.mark.parametrize("which", ["a", "b", "both", "none"])
 @pytest.mark.parametrize("mnk", [(40, 64, 64), (200, 136, 72), (130, 264, 40)])
-def test_wmma_pipe_alignment_paths(dtype, which, mnk):
+def test_pipe_alignment_paths(variant, dtype, which, mnk):
     """K % 8 == 0 and N % 8 == 0 everywhere, so each operand independently takes cp.async (aligned) or the scalar
     path (storage offset by one element inside a larger buffer): all four (VA, VB) kernel instances."""
     m, n, k = mnk
@@ -82,7 +84,7 @@ def test_wmma_pipe_alignment_paths(dtype, which, mnk):
     if which in ("b", "both"):
         b = rand(1 + k * n, dtype=dtype)[1:].view(k, n)
         assert b.data_ptr() % 16 != 0
-    assert_close(_run("wmma_pipe", a, b), cpu_ref(R.matmul, a, b), "matmul", "cuda:wmma_pipe", k=k)
+    assert_close(_run(variant, a, b), cpu_ref(R.matmul, a, b), "matmul", f"cuda:{variant}", k=k)
 
 
 # Odd and tile-boundary shapes for the pipelined kernel: K % 32 != 0 with K % 8 == 0 (cp.async zero-fill of a partial
@@ -91,12 +93,13 @@ PIPE_SHAPES = [(130, 130, 40), (257, 263, 100), (129, 1, 8), (1, 129, 8), (300, 
                (128, 128, 32), (128, 128, 96), (384, 392, 520), (17, 4104, 72), (2051, 129, 17)]
 
 
+@pytest.mark.parametrize("variant", PIPES)
 @pytest.mark.parametrize("dtype", [torch.float16, torch.bfloat16], ids=["fp16", "bf16"])
 @pytest.mark.parametrize("mnk", PIPE_SHAPES)
-def test_wmma_pipe_odd_shapes(dtype, mnk):
+def test_pipe_odd_shapes(variant, dtype, mnk):
     m, n, k = mnk
     a, b = rand(m, k, dtype=dtype), rand(k, n, dtype=dtype)
-    assert_close(_run("wmma_pipe", a, b), cpu_ref(R.matmul, a, b), "matmul", "cuda:wmma_pipe", k=k)
+    assert_close(_run(variant, a, b), cpu_ref(R.matmul, a, b), "matmul", f"cuda:{variant}", k=k)
 
 
 @pytest.mark.parametrize("dtype", [torch.float16, torch.bfloat16], ids=["fp16", "bf16"])
@@ -107,20 +110,23 @@ def test_tensor_core_large_aligned(variant, dtype):
     assert_close(_run(variant, a, b), cpu_ref(R.matmul, a, b), "matmul", f"cuda:{variant}", k=k)
 
 
+@pytest.mark.parametrize("variant", PIPES)
 @pytest.mark.parametrize("stages", [0, 2, 3, 4])
-def test_wmma_pipe_stage_instances_agree(stages):
+def test_pipe_stage_instances_agree(variant, stages):
     """The 2/3/4-stage tuning instances (aligned path only) compute the same product."""
     a, b = rand(300, 96, dtype=torch.float16), rand(96, 392, dtype=torch.float16)
-    out = C.ext().matmul_wmma_pipe(a, b, stages)
-    assert_close(out, cpu_ref(R.matmul, a, b), "matmul", "cuda:wmma_pipe", k=96)
+    out = getattr(C.ext(), f"matmul_{variant}")(a, b, stages)
+    assert_close(out, cpu_ref(R.matmul, a, b), "matmul", f"cuda:{variant}", k=96)
 
 
-def test_wmma_pipe_stage_instances_reject_unaligned():
+@pytest.mark.parametrize("variant", PIPES)
+def test_pipe_stage_instances_reject_unaligned(variant):
+    fn = getattr(C.ext(), f"matmul_{variant}")
     a, b = rand(32, 33, dtype=torch.float16), rand(33, 32, dtype=torch.float16)
     with pytest.raises(RuntimeError, match="stages"):
-        C.ext().matmul_wmma_pipe(a, b, 2)
+        fn(a, b, 2)
     with pytest.raises(RuntimeError, match="stages"):
-        C.ext().matmul_wmma_pipe(rand(32, 32, dtype=torch.float16), rand(32, 32, dtype=torch.float16), 5)
+        fn(rand(32, 32, dtype=torch.float16), rand(32, 32, dtype=torch.float16), 5)
 
 
 @pytest.mark.parametrize("variant", C.MATMUL_VARIANTS)
@@ -146,13 +152,14 @@ def test_matmul_wmma_bf16_needs_sm80():
             kf.matmul(a, b, backend="cuda", variant="wmma")
 
 
-def test_matmul_wmma_pipe_needs_sm80():
+@pytest.mark.parametrize("variant", PIPES)
+def test_matmul_pipe_variants_need_sm80(variant):
     a, b = rand(32, 32, dtype=torch.float16), rand(32, 32, dtype=torch.float16)
     if torch.cuda.get_device_capability() >= (8, 0):
-        assert kf.matmul(a, b, backend="cuda", variant="wmma_pipe").dtype == torch.float16
+        assert kf.matmul(a, b, backend="cuda", variant=variant).dtype == torch.float16
     else:
         with pytest.raises(kf.UnsupportedError, match="compute capability"):
-            kf.matmul(a, b, backend="cuda", variant="wmma_pipe")
+            kf.matmul(a, b, backend="cuda", variant=variant)
 
 
 def test_matmul_rejects_noncontiguous():

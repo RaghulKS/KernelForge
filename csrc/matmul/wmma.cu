@@ -212,25 +212,6 @@ constexpr bool kNoPipeArch = true;
 constexpr bool kNoPipeArch = false;
 #endif
 
-__device__ __forceinline__ void cp_async16(void* smem_dst, const void* gsrc, bool pred) {
-#if defined(__CUDA_ARCH__) && (__CUDA_ARCH__ >= 800)
-  const unsigned dst = (unsigned)__cvta_generic_to_shared(smem_dst);
-  const int src_bytes = pred ? 16 : 0;  // 0 -> nothing is read, all 16 destination bytes are zero-filled
-  asm volatile("cp.async.cg.shared.global [%0], [%1], 16, %2;\n" ::"r"(dst), "l"(gsrc), "r"(src_bytes) : "memory");
-#endif
-}
-__device__ __forceinline__ void cp_async_commit() {
-#if defined(__CUDA_ARCH__) && (__CUDA_ARCH__ >= 800)
-  asm volatile("cp.async.commit_group;\n" ::: "memory");
-#endif
-}
-template <int N>
-__device__ __forceinline__ void cp_async_wait() {
-#if defined(__CUDA_ARCH__) && (__CUDA_ARCH__ >= 800)
-  asm volatile("cp.async.wait_group %0;\n" ::"n"(N) : "memory");
-#endif
-}
-
 // Issue the copies of K tile `k0` (A: 128x32, B: 32x128) into one pipeline stage.
 template <typename T, bool VA, bool VB>
 __device__ __forceinline__ void pipe_load_stage(T* As, T* Bs, const T* __restrict__ a, const T* __restrict__ b, int M,
@@ -242,7 +223,7 @@ __device__ __forceinline__ void pipe_load_stage(T* As, T* Bs, const T* __restric
       const int q = tid + n * PTHREADS, r = q >> 2, c = (q & 3) * 8;
       const int gr = bm0 + r, gc = k0 + c;
       const bool ok = gr < M && gc < K;  // K % 8 == 0: the chunk is entirely in or entirely out
-      cp_async16(As + r * PLDA + c, ok ? a + (size_t)gr * K + gc : a, ok);
+      kf::cp_async16(As + r * PLDA + c, ok ? a + (size_t)gr * K + gc : a, ok);
     }
   } else {
     const T zero = kf::from_float<T>(0.f);
@@ -258,7 +239,7 @@ __device__ __forceinline__ void pipe_load_stage(T* As, T* Bs, const T* __restric
       const int q = tid + n * PTHREADS, r = q >> 4, c = (q & 15) * 8;
       const int gr = k0 + r, gc = bn0 + c;
       const bool ok = gr < K && gc < N;  // N % 8 == 0
-      cp_async16(Bs + r * PLDB + c, ok ? b + (size_t)gr * N + gc : b, ok);
+      kf::cp_async16(Bs + r * PLDB + c, ok ? b + (size_t)gr * N + gc : b, ok);
     }
   } else {
     const T zero = kf::from_float<T>(0.f);
@@ -299,18 +280,18 @@ __global__ void __launch_bounds__(PTHREADS, (STAGES <= 2 ? 2 : 1))
     for (int s = 0; s < STAGES - 1; ++s) {
       if (s < KT) pipe_load_stage<T, VA, VB>(smem + s * (PA_ELEMS + PB_ELEMS), smem + s * (PA_ELEMS + PB_ELEMS) + PA_ELEMS,
                                              a, b, M, N, K, bm0, bn0, s * PBK);
-      cp_async_commit();  // empty groups keep the wait_group arithmetic uniform
+      kf::cp_async_commit();  // empty groups keep the wait_group arithmetic uniform
     }
 
     for (int kt = 0; kt < KT; ++kt) {
-      cp_async_wait<STAGES - 2>();
+      kf::cp_async_wait<STAGES - 2>();
       __syncthreads();
       const int nk = kt + STAGES - 1;
       if (nk < KT) {
         T* st = smem + (nk % STAGES) * (PA_ELEMS + PB_ELEMS);
         pipe_load_stage<T, VA, VB>(st, st + PA_ELEMS, a, b, M, N, K, bm0, bn0, nk * PBK);
       }
-      cp_async_commit();
+      kf::cp_async_commit();
 
       const T* As = smem + (kt % STAGES) * (PA_ELEMS + PB_ELEMS);
       const T* Bs = As + PA_ELEMS;
@@ -328,7 +309,7 @@ __global__ void __launch_bounds__(PTHREADS, (STAGES <= 2 ? 2 : 1))
           for (int j = 0; j < 2; ++j) wmma::mma_sync(acc[i][j], fa[i], fb[j], acc[i][j]);
       }
     }
-    cp_async_wait<0>();
+    kf::cp_async_wait<0>();
     __syncthreads();  // pipeline buffers are reused as epilogue staging
 
     float* stage = reinterpret_cast<float*>(pipe_smem) + warp * 16 * PLDS;  // 16 x 36 floats per warp, 32 B aligned
@@ -347,7 +328,7 @@ __global__ void __launch_bounds__(PTHREADS, (STAGES <= 2 ? 2 : 1))
             const float4 lo = *reinterpret_cast<const float4*>(stage + r * PLDS + cv);
             const float4 hi = *reinterpret_cast<const float4*>(stage + r * PLDS + cv + 4);
             const float o[8] = {lo.x, lo.y, lo.z, lo.w, hi.x, hi.y, hi.z, hi.w};
-            *reinterpret_cast<uint4*>(c + (size_t)(r0 + r) * N + c0 + cv) = kf::pack16<T>(o);
+            kf::st_global16(c + (size_t)(r0 + r) * N + c0 + cv, kf::pack16<T>(o));
           }
         }
       } else {

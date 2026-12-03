@@ -39,6 +39,7 @@ py::list occupancy_report() {
   kf::occupancy_matmul_tiled(all);
   kf::occupancy_matmul_regblock(all);
   kf::occupancy_matmul_wmma(all);
+  kf::occupancy_matmul_mma(all);
   kf::occupancy_softmax(all);
   kf::occupancy_layernorm(all);
   kf::occupancy_rmsnorm(all);

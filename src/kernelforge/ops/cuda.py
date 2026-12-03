@@ -79,7 +79,7 @@ def _wants_grad(*ts) -> bool:
 
 
 # ---------------------------------------------------------------- matmul
-MATMUL_VARIANTS = ("naive", "tiled", "tiled16", "regblock", "wmma", "wmma_pipe")
+MATMUL_VARIANTS = ("naive", "tiled", "tiled16", "regblock", "wmma", "wmma_pipe", "mma_pipe")
 
 
 def _matmul_call(a, b, variant: str):
@@ -121,11 +121,11 @@ def matmul(a, b, variant: str = "naive"):
           f"matmul expects 2D or 3D (batched) inputs, got {a.dim()}D/{b.dim()}D")
     check(a.shape[-1] == b.shape[-2], f"matmul inner dims differ: {tuple(a.shape)} @ {tuple(b.shape)}")
     check(a.dim() == 2 or a.shape[0] == b.shape[0], f"matmul batch dims differ: {a.shape[0]} vs {b.shape[0]}")
-    if variant in ("wmma", "wmma_pipe"):
+    if variant in ("wmma", "wmma_pipe", "mma_pipe"):
         check(a.dtype in (torch.float16, torch.bfloat16),
               f"cuda matmul variant '{variant}' supports fp16/bf16 only (Tensor Core path), got {a.dtype}")
-        if variant == "wmma_pipe":
-            check_capability(a, 8, 0, "wmma_pipe matmul (cp.async)")
+        if variant in ("wmma_pipe", "mma_pipe"):
+            check_capability(a, 8, 0, f"{variant} matmul (cp.async)")
         else:
             check_capability(a, 7, 0, "wmma matmul")
             if a.dtype == torch.bfloat16:
@@ -228,7 +228,8 @@ OPS_INFO = {
         "has_backward": True,
         "notes": "2D or batched 3D; fp32 accumulate in every variant. wmma: fp16/bf16 only (bf16 needs sm_80+, "
                  "fp32 rejected). wmma_pipe: same Tensor Core math with a 3-stage cp.async pipeline, fp16/bf16 only, "
-                 "sm_80+. Backward reuses the forward variant (dA = dC B^T, dB = A^T dC). tiled=32x32 tiles, "
+                 "sm_80+. mma_pipe: ldmatrix + mma.sync PTX, swizzled smem, 2 blocks/SM, fp16/bf16, sm_80+. "
+                 "Backward reuses the forward variant (dA = dC B^T, dB = A^T dC). tiled=32x32 tiles, "
                  "tiled16=16x16; regblock=128x128x8 block / 8x8 thread tile, float4 loads for aligned fp32.",
     },
     "softmax": {

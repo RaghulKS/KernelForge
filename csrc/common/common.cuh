@@ -257,4 +257,32 @@ inline bool vec_row_ok(int N, RowPlan& p, std::initializer_list<const void*> ptr
   return plan_row(N / kVec<T>, p);
 }
 
+// 16-byte global store as one st.global.v4.u32. A uint4 store through `reinterpret_cast<uint4*>(T* + offset)` was lowered to
+// four 32-bit STG.E in the GEMM epilogues (the compiler cannot prove the alignment of the computed address), so the
+// vector width is stated explicitly. `p` must be 16-byte aligned.
+__device__ __forceinline__ void st_global16(void* p, const uint4& v) {
+  asm volatile("st.global.v4.u32 [%0], {%1, %2, %3, %4};" ::"l"(p), "r"(v.x), "r"(v.y), "r"(v.z), "r"(v.w) : "memory");
+}
+
+// ---- cp.async (sm_80+): 16-byte global->shared copies that bypass the register file (LDGSTS in SASS) ------------
+// The bodies compile to nothing below sm_80; callers must not launch such kernels on older devices.
+__device__ __forceinline__ void cp_async16(void* smem_dst, const void* gsrc, bool pred) {
+#if defined(__CUDA_ARCH__) && (__CUDA_ARCH__ >= 800)
+  const unsigned dst = (unsigned)__cvta_generic_to_shared(smem_dst);
+  const int src_bytes = pred ? 16 : 0;  // 0 -> nothing is read, all 16 destination bytes are zero-filled
+  asm volatile("cp.async.cg.shared.global [%0], [%1], 16, %2;\n" ::"r"(dst), "l"(gsrc), "r"(src_bytes) : "memory");
+#endif
+}
+__device__ __forceinline__ void cp_async_commit() {
+#if defined(__CUDA_ARCH__) && (__CUDA_ARCH__ >= 800)
+  asm volatile("cp.async.commit_group;\n" ::: "memory");
+#endif
+}
+template <int N>
+__device__ __forceinline__ void cp_async_wait() {
+#if defined(__CUDA_ARCH__) && (__CUDA_ARCH__ >= 800)
+  asm volatile("cp.async.wait_group %0;\n" ::"n"(N) : "memory");
+#endif
+}
+
 }  // namespace kf

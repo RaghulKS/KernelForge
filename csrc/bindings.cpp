@@ -16,6 +16,10 @@ PYBIND11_MODULE(TORCH_EXTENSION_NAME, m) {
         "pipelined Tensor Core GEMM (cp.async multi-stage, sm_80+), fp16/bf16 in, fp32 accumulate", py::arg("a"),
         py::arg("b"), py::arg("stages") = 0);
 
+  m.def("matmul_mma_pipe", &matmul_mma_pipe,
+        "ldmatrix + mma.sync Tensor Core GEMM (swizzled smem, cp.async pipeline, 2 blocks/SM; sm_80+), fp16/bf16",
+        py::arg("a"), py::arg("b"), py::arg("stages") = 0);
+
   m.def("softmax", &softmax, "last-dim softmax (warp-per-row for N<=1024, block-per-row otherwise)");
   m.def("layer_norm", &layer_norm, "LayerNorm over the last dim", py::arg("x"), py::arg("weight") = py::none(),
         py::arg("bias") = py::none(), py::arg("eps") = 1e-5);

@@ -19,7 +19,7 @@ def test_occupancy_report_rows_are_consistent():
     rows = C.ext().occupancy_report()
     assert rows and all(FIELDS <= set(r) for r in rows)
     ops = {r["op"] for r in rows}
-    assert {"matmul:naive", "matmul:tiled", "matmul:regblock", "matmul:wmma", "matmul:wmma_pipe", "softmax",
+    assert {"matmul:naive", "matmul:tiled", "matmul:regblock", "matmul:wmma", "matmul:wmma_pipe", "matmul:mma_pipe", "softmax",
             "layer_norm", "rms_norm", "add_layer_norm", "add_rms_norm", "rms_norm_backward", "attention:tiled",
             "attention:wmma"} <= ops
     for r in rows:

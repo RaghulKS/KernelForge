@@ -23,6 +23,7 @@ void occupancy_matmul_naive(OccList& out);
 void occupancy_matmul_tiled(OccList& out);
 void occupancy_matmul_regblock(OccList& out);
 void occupancy_matmul_wmma(OccList& out);  // wmma and wmma_pipe
+void occupancy_matmul_mma(OccList& out);   // mma_pipe
 void occupancy_softmax(OccList& out);
 void occupancy_layernorm(OccList& out);
 void occupancy_rmsnorm(OccList& out);
