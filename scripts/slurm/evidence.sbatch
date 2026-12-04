@@ -13,6 +13,7 @@ if [ -n "${KF_ENVSETUP:-}" ]; then eval "$KF_ENVSETUP"; else source "${KF_REMOTE
 source scripts/slurm/common.sh
 GPU=$(python -c "import torch;print(torch.cuda.get_device_name().replace('NVIDIA ','').lower().replace(' ','-'))")
 mkdir -p benchmarks/traces/ptxas benchmarks/results/optimization benchmarks/results/integration benchmarks/results/experiments
+export TORCH_EXTENSIONS_DIR="$TORCH_EXTENSIONS_DIR-evidence"  # private cache: the rebuild below must not race other jobs
 echo "== ptxas"; rm -rf "$TORCH_EXTENSIONS_DIR/kernelforge_C"
 KF_PTXAS_VERBOSE=1 python -c "import kernelforge.ops.cuda as c; c.ext()" 2>&1 | grep -E "ptxas info|Compiling entry|spill" > "benchmarks/traces/ptxas/$GPU.txt"; wc -l "benchmarks/traces/ptxas/$GPU.txt"
 echo "== sass";        python scripts/profiling/sass_counts.py
