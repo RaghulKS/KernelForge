@@ -10,6 +10,10 @@ at::Tensor matmul_naive(const at::Tensor& a, const at::Tensor& b);
 at::Tensor matmul_tiled(const at::Tensor& a, const at::Tensor& b, int64_t tile);  // tile in {16, 32}
 at::Tensor matmul_regblock(const at::Tensor& a, const at::Tensor& b);
 at::Tensor matmul_wmma(const at::Tensor& a, const at::Tensor& b);  // fp16/bf16 only (bf16: sm_80+)
+// wmma + multi-stage cp.async pipeline (sm_80+, fp16/bf16). stages: 0 = default (3); 2/4 = tuning instances.
+at::Tensor matmul_wmma_pipe(const at::Tensor& a, const at::Tensor& b, int64_t stages);
+// ldmatrix + mma.sync PTX Tensor Core GEMM, swizzled padding-free smem, 3-stage cp.async, 2 blocks/SM (sm_80+, fp16/bf16)
+at::Tensor matmul_mma_pipe(const at::Tensor& a, const at::Tensor& b, int64_t stages);
 
 // normalization/  -- reduce over the last dim of a contiguous (..., N) tensor; fp32 statistics
 at::Tensor softmax(const at::Tensor& x);
@@ -33,3 +37,6 @@ std::tuple<at::Tensor, c10::optional<at::Tensor>> rms_norm_backward(const at::Te
 at::Tensor attention(const at::Tensor& q, const at::Tensor& k, const at::Tensor& v, bool causal, double scale);
 // same contract, Tensor Core (wmma) QK^T and PV; fp16/bf16 only (bf16: sm_80+)
 at::Tensor attention_wmma(const at::Tensor& q, const at::Tensor& k, const at::Tensor& v, bool causal, double scale);
+
+// occupancy.cu -- theoretical occupancy (CUDA occupancy API) of every kernel instance the ops can launch
+py::list occupancy_report();

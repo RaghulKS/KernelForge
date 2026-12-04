@@ -25,6 +25,7 @@
 //
 // Shared memory: 2 * BLOCK_N * D floats = 32 KB (D=128: BLOCK_N=32; D=32/64: BLOCK_N=64 -> 16/32 KB).
 #include "../common/common.cuh"
+#include "../occupancy.h"
 
 namespace {
 
@@ -169,3 +170,13 @@ at::Tensor attention(const at::Tensor& q, const at::Tensor& k, const at::Tensor&
   KF_LAUNCH_CHECK();
   return o;
 }
+
+namespace kf {
+void occupancy_attention(OccList& out) {
+#define KF_OCC_ATT(T, TN)                                                                                    out.push_back({"attention:tiled", TN " D=32", (const void*)attention_fwd_kernel<T, 32>, NTHREADS, 0});     out.push_back({"attention:tiled", TN " D=64", (const void*)attention_fwd_kernel<T, 64>, NTHREADS, 0});     out.push_back({"attention:tiled", TN " D=128", (const void*)attention_fwd_kernel<T, 128>, NTHREADS, 0});
+  KF_OCC_ATT(float, "fp32")
+  KF_OCC_ATT(__half, "fp16")
+  KF_OCC_ATT(__nv_bfloat16, "bf16")
+#undef KF_OCC_ATT
+}
+}  // namespace kf

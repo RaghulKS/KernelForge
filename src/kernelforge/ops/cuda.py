@@ -79,7 +79,7 @@ def _wants_grad(*ts) -> bool:
 
 
 # ---------------------------------------------------------------- matmul
-MATMUL_VARIANTS = ("naive", "tiled", "tiled16", "regblock", "wmma")
+MATMUL_VARIANTS = ("naive", "tiled", "tiled16", "regblock", "wmma", "wmma_pipe", "mma_pipe")
 
 
 def _matmul_call(a, b, variant: str):
@@ -121,12 +121,15 @@ def matmul(a, b, variant: str = "naive"):
           f"matmul expects 2D or 3D (batched) inputs, got {a.dim()}D/{b.dim()}D")
     check(a.shape[-1] == b.shape[-2], f"matmul inner dims differ: {tuple(a.shape)} @ {tuple(b.shape)}")
     check(a.dim() == 2 or a.shape[0] == b.shape[0], f"matmul batch dims differ: {a.shape[0]} vs {b.shape[0]}")
-    if variant == "wmma":
+    if variant in ("wmma", "wmma_pipe", "mma_pipe"):
         check(a.dtype in (torch.float16, torch.bfloat16),
-              f"cuda matmul variant 'wmma' supports fp16/bf16 only (Tensor Core path), got {a.dtype}")
-        check_capability(a, 7, 0, "wmma matmul")
-        if a.dtype == torch.bfloat16:
-            check_capability(a, 8, 0, "bf16 wmma matmul")
+              f"cuda matmul variant '{variant}' supports fp16/bf16 only (Tensor Core path), got {a.dtype}")
+        if variant in ("wmma_pipe", "mma_pipe"):
+            check_capability(a, 8, 0, f"{variant} matmul (cp.async)")
+        else:
+            check_capability(a, 7, 0, "wmma matmul")
+            if a.dtype == torch.bfloat16:
+                check_capability(a, 8, 0, "bf16 wmma matmul")
     if _wants_grad(a, b):
         return _MatmulFn.apply(a, b, variant)
     return _matmul_call(a, b, variant)
@@ -134,7 +137,7 @@ def matmul(a, b, variant: str = "naive"):
 
 # ---------------------------------------------------------------- softmax / normalization
 def softmax(x):
-    """Last-dim softmax; one warp per row for N <= 1024, one block per row above."""
+    """Last-dim softmax; one warp per row for N <= 1024, one block per row above (128-bit loads when aligned)."""
     _common("softmax", x)
     _check_rows("softmax", x)
     return ext().softmax(x)
@@ -224,7 +227,9 @@ OPS_INFO = {
         "min_cc": (7, 0),
         "has_backward": True,
         "notes": "2D or batched 3D; fp32 accumulate in every variant. wmma: fp16/bf16 only (bf16 needs sm_80+, "
-                 "fp32 rejected). Backward reuses the forward variant (dA = dC B^T, dB = A^T dC). tiled=32x32 tiles, "
+                 "fp32 rejected). wmma_pipe: same Tensor Core math with a 3-stage cp.async pipeline, fp16/bf16 only, "
+                 "sm_80+. mma_pipe: ldmatrix + mma.sync PTX, swizzled smem, 2 blocks/SM, fp16/bf16, sm_80+. "
+                 "Backward reuses the forward variant (dA = dC B^T, dB = A^T dC). tiled=32x32 tiles, "
                  "tiled16=16x16; regblock=128x128x8 block / 8x8 thread tile, float4 loads for aligned fp32.",
     },
     "softmax": {
@@ -232,15 +237,17 @@ OPS_INFO = {
         "dtypes": _FP,
         "min_cc": (7, 0),
         "has_backward": False,
-        "notes": "last dim; warp-per-row N<=1024 (auto), block-per-row above; all -inf row -> NaN, +inf -> NaN "
-                 "(identical to ops.reference.softmax).",
+        "notes": "last dim; warp-per-row N<=1024 (auto), block-per-row above; 128-bit loads with the row held in "
+                 "registers when N % (16/itemsize) == 0 and pointers are 16 B aligned, scalar kernels otherwise; "
+                 "all -inf row -> NaN, +inf -> NaN (identical to ops.reference.softmax).",
     },
     "layer_norm": {
         "variants": ("default",),
         "dtypes": _FP,
         "min_cc": (7, 0),
         "has_backward": False,
-        "notes": "corrected two-pass fp32 statistics; optional weight/bias of shape (N,).",
+        "notes": "corrected two-pass fp32 statistics; optional weight/bias of shape (N,). Vectorized (128-bit, row in "
+                 "registers) when N % (16/itemsize) == 0 and all pointers are 16 B aligned, scalar kernel otherwise.",
     },
     "add_layer_norm": {
         "variants": ("default",),

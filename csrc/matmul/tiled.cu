@@ -13,6 +13,7 @@
 // Boundary tiles: out-of-range loads are zero-filled (contribute 0 to the dot product); every thread
 // still reaches both __syncthreads() of each iteration, only the global load/store is predicated.
 #include "../common/common.cuh"
+#include "../occupancy.h"
 #include "matmul.h"
 
 namespace {
@@ -68,3 +69,14 @@ at::Tensor matmul_tiled(const at::Tensor& a, const at::Tensor& b, int64_t tile) 
   KF_LAUNCH_CHECK();
   return g.C.view(kf::matmul_out_shape(a, b));
 }
+
+namespace kf {
+void occupancy_matmul_tiled(OccList& out) {
+  out.push_back({"matmul:tiled16", "fp32", (const void*)matmul_tiled_kernel<float, 16>, 16 * 16, 0});
+  out.push_back({"matmul:tiled16", "fp16", (const void*)matmul_tiled_kernel<__half, 16>, 16 * 16, 0});
+  out.push_back({"matmul:tiled16", "bf16", (const void*)matmul_tiled_kernel<__nv_bfloat16, 16>, 16 * 16, 0});
+  out.push_back({"matmul:tiled", "fp32", (const void*)matmul_tiled_kernel<float, 32>, 32 * 32, 0});
+  out.push_back({"matmul:tiled", "fp16", (const void*)matmul_tiled_kernel<__half, 32>, 32 * 32, 0});
+  out.push_back({"matmul:tiled", "bf16", (const void*)matmul_tiled_kernel<__nv_bfloat16, 32>, 32 * 32, 0});
+}
+}  // namespace kf

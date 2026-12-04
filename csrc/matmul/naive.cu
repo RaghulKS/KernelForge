@@ -4,6 +4,7 @@
 // Mapping: threadIdx.x -> column n so that a warp's B loads (b[k*N + n]) and C stores are coalesced;
 // A loads (a[m*K + k]) are a broadcast within the warp (same address for all lanes of a row).
 #include "../common/common.cuh"
+#include "../occupancy.h"
 #include "matmul.h"
 
 namespace {
@@ -39,3 +40,11 @@ at::Tensor matmul_naive(const at::Tensor& a, const at::Tensor& b) {
   KF_LAUNCH_CHECK();
   return g.C.view(kf::matmul_out_shape(a, b));
 }
+
+namespace kf {
+void occupancy_matmul_naive(OccList& out) {
+  out.push_back({"matmul:naive", "fp32", (const void*)matmul_naive_kernel<float>, 256, 0});
+  out.push_back({"matmul:naive", "fp16", (const void*)matmul_naive_kernel<__half>, 256, 0});
+  out.push_back({"matmul:naive", "bf16", (const void*)matmul_naive_kernel<__nv_bfloat16>, 256, 0});
+}
+}  // namespace kf
