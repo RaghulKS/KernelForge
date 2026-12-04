@@ -25,9 +25,11 @@ def r(*shape, dtype=torch.float32):
 def matmuls():
     for variant in C.MATMUL_VARIANTS:
         for dtype in DTYPES:
-            if variant == "wmma" and dtype == torch.float32:
+            if "mma" in variant and dtype == torch.float32:  # Tensor Core variants are fp16/bf16 only
                 continue
-            for b, m, n, k in [(None, 1, 1, 1), (None, 17, 33, 9), (None, 130, 131, 70), (2, 40, 64, 64)]:
+            # odd shapes hit the masked/scalar paths; 256x256x128 hits the aligned cp.async / float4 fast paths
+            for b, m, n, k in [(None, 1, 1, 1), (None, 17, 33, 9), (None, 130, 131, 70), (2, 40, 64, 64),
+                               (None, 256, 256, 128)]:
                 lead = () if b is None else (b,)
                 kf.matmul(r(*lead, m, k, dtype=dtype), r(*lead, k, n, dtype=dtype), backend="cuda", variant=variant)
     # backward path (same kernels, transposed operands)
@@ -37,7 +39,7 @@ def matmuls():
 
 def softmaxes():
     for dtype in DTYPES:
-        for rows, n in [(1, 1), (5, 31), (3, 33), (4, 1000), (2, 1025), (2, 2049)]:
+        for rows, n in [(1, 1), (5, 31), (3, 33), (4, 1000), (2, 1025), (2, 2049), (8, 1024), (2, 4096)]:  # last two: 128-bit path
             kf.softmax(r(rows, n, dtype=dtype), backend="cuda")
     x = r(3, 40)
     x[1] = float("-inf")
@@ -46,7 +48,7 @@ def softmaxes():
 
 def norms():
     for dtype in DTYPES:
-        for rows, n in [(1, 1), (3, 33), (4, 1025), (2, 3000)]:
+        for rows, n in [(1, 1), (3, 33), (4, 1025), (2, 3000), (8, 1024), (2, 4096)]:  # last two: 128-bit path
             x, res = r(rows, n, dtype=dtype), r(rows, n, dtype=dtype)
             w, b = r(n, dtype=dtype), r(n, dtype=dtype)
             kf.layer_norm(x, w, b, 1e-5, backend="cuda")
