@@ -46,3 +46,7 @@ src = ["src", "tests"]
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "B", "UP"]
 ignore = ["E731", "E741"]
+
+[tool.ruff.lint.isort]
+known-third-party = ["triton", "torch"]
+known-first-party = ["kernelforge"]

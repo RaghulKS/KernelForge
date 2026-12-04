@@ -13,9 +13,8 @@ partial sums reduced afterwards (deterministic, no atomics).
 """
 
 import torch
-import triton.language as tl
-
 import triton
+import triton.language as tl
 
 from ..._validate import check
 from ._common import check_affine, validate

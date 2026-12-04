@@ -9,9 +9,8 @@ all -inf row gives 0/0 = NaN, and a +inf element gives NaN at that element and 0
 """
 
 import torch
-import triton.language as tl
-
 import triton
+import triton.language as tl
 
 from ..._validate import check
 from ._common import validate

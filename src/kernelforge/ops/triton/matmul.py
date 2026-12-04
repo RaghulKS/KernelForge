@@ -14,10 +14,9 @@ Two launch paths share one device-side tile function:
 """
 
 import torch
+import triton
 import triton.language as tl
 from triton.runtime.errors import OutOfResources
-
-import triton
 
 from ..._validate import UnsupportedError, check
 from ._common import validate
