@@ -3,7 +3,7 @@
 //
 
 .version 8.7
-.target sm_89
+.target sm_80
 .address_size 64
 
 	// .globl	_matmul_fixed           // -- Begin function _matmul_fixed
@@ -30,9 +30,9 @@
 	.reg .pred 	%p<35>;
 	.reg .b32 	%r<1652>;
 	.reg .b64 	%rd<104>;
-	.loc	1 96 0                          // matmul.py:96:0
+	.loc	1 95 0                          // matmul.py:95:0
 $L__func_begin0:
-	.loc	1 96 0                          // matmul.py:96:0
+	.loc	1 95 0                          // matmul.py:95:0
 
 // %bb.0:
 	ld.param.b32 	%r30, [_matmul_fixed_param_11];
@@ -45,54 +45,54 @@ $L__func_begin0:
 	ld.param.b64 	%rd20, [_matmul_fixed_param_1];
 	ld.param.b64 	%rd19, [_matmul_fixed_param_0];
 $L__tmp0:
-	.loc	1 51 24                         // matmul.py:51:24 @[ matmul.py:100:77 ]
+	.loc	1 50 24                         // matmul.py:50:24 @[ matmul.py:99:77 ]
 	mov.u32 	%r73, %ctaid.x;
-	.loc	1 52 26                         // matmul.py:52:26 @[ matmul.py:100:77 ]
+	.loc	1 51 26                         // matmul.py:51:26 @[ matmul.py:99:77 ]
 	mov.u32 	%r74, %ctaid.y;
-	.loc	1 52 32                         // matmul.py:52:32 @[ matmul.py:100:77 ]
+	.loc	1 51 32                         // matmul.py:51:32 @[ matmul.py:99:77 ]
 	cvt.u64.u32 	%rd1, %r74;
 $L__tmp1:
-	.loc	2 43 17                         // standard.py:43:17 @[ matmul.py:54:27 @[ matmul.py:100:77 ] ]
+	.loc	2 43 17                         // standard.py:43:17 @[ matmul.py:53:27 @[ matmul.py:99:77 ] ]
 	add.s32 	%r75, %r25, 63;
-	.loc	2 43 30                         // standard.py:43:30 @[ matmul.py:54:27 @[ matmul.py:100:77 ] ]
+	.loc	2 43 30                         // standard.py:43:30 @[ matmul.py:53:27 @[ matmul.py:99:77 ] ]
 	shr.s32 	%r76, %r75, 31;
 	shr.u32 	%r77, %r76, 26;
 	add.s32 	%r78, %r75, %r77;
 	shr.s32 	%r79, %r78, 6;
 $L__tmp2:
-	.loc	2 43 17                         // standard.py:43:17 @[ matmul.py:55:27 @[ matmul.py:100:77 ] ]
+	.loc	2 43 17                         // standard.py:43:17 @[ matmul.py:54:27 @[ matmul.py:99:77 ] ]
 	add.s32 	%r80, %r26, 63;
 	ld.param.s32 	%rd46, [_matmul_fixed_param_6];
-	.loc	2 43 30                         // standard.py:43:30 @[ matmul.py:55:27 @[ matmul.py:100:77 ] ]
+	.loc	2 43 30                         // standard.py:43:30 @[ matmul.py:54:27 @[ matmul.py:99:77 ] ]
 	shr.s32 	%r81, %r80, 31;
 	shr.u32 	%r82, %r81, 26;
 	add.s32 	%r83, %r80, %r82;
 	shr.s32 	%r84, %r83, 6;
 $L__tmp3:
-	.loc	1 56 33                         // matmul.py:56:33 @[ matmul.py:100:77 ]
+	.loc	1 55 33                         // matmul.py:55:33 @[ matmul.py:99:77 ]
 	shl.b32 	%r85, %r84, 3;
 	ld.param.s32 	%rd47, [_matmul_fixed_param_8];
 	ld.param.b32 	%r86, [_matmul_fixed_param_9];
-	.loc	1 57 22                         // matmul.py:57:22 @[ matmul.py:100:77 ]
+	.loc	1 56 22                         // matmul.py:56:22 @[ matmul.py:99:77 ]
 	div.s32 	%r1, %r73, %r85;
-	.loc	1 58 29                         // matmul.py:58:29 @[ matmul.py:100:77 ]
+	.loc	1 57 29                         // matmul.py:57:29 @[ matmul.py:99:77 ]
 	shl.b32 	%r87, %r1, 3;
-	.loc	1 59 35                         // matmul.py:59:35 @[ matmul.py:100:77 ]
+	.loc	1 58 35                         // matmul.py:58:35 @[ matmul.py:99:77 ]
 	sub.s32 	%r88, %r79, %r87;
-	.loc	1 59 48                         // matmul.py:59:48 @[ matmul.py:100:77 ]
+	.loc	1 58 48                         // matmul.py:58:48 @[ matmul.py:99:77 ]
 	min.s32 	%r89, %r88, 8;
-	.loc	1 60 33                         // matmul.py:60:33 @[ matmul.py:100:77 ]
+	.loc	1 59 33                         // matmul.py:59:33 @[ matmul.py:99:77 ]
 	rem.s32 	%r2, %r73, %r89;
-	.loc	1 60 27                         // matmul.py:60:27 @[ matmul.py:100:77 ]
+	.loc	1 59 27                         // matmul.py:59:27 @[ matmul.py:99:77 ]
 	add.s32 	%r90, %r87, %r2;
-	.loc	1 61 19                         // matmul.py:61:19 @[ matmul.py:100:77 ]
+	.loc	1 60 19                         // matmul.py:60:19 @[ matmul.py:99:77 ]
 	mul.lo.s32 	%r91, %r1, %r85;
 	sub.s32 	%r92, %r73, %r91;
-	.loc	1 61 40                         // matmul.py:61:40 @[ matmul.py:100:77 ]
+	.loc	1 60 40                         // matmul.py:60:40 @[ matmul.py:99:77 ]
 	div.s32 	%r93, %r92, %r89;
-	.loc	1 63 21                         // matmul.py:63:21 @[ matmul.py:100:77 ]
+	.loc	1 62 21                         // matmul.py:62:21 @[ matmul.py:99:77 ]
 	shl.b32 	%r3, %r90, 6;
-	.loc	1 63 44                         // matmul.py:63:44 @[ matmul.py:100:77 ]
+	.loc	1 62 44                         // matmul.py:62:44 @[ matmul.py:99:77 ]
 	mov.u32 	%r4, %tid.x;
 	bfe.u32 	%r5, %r4, 3, 4;
 	and.b32 	%r6, %r4, 112;
@@ -102,57 +102,57 @@ $L__tmp3:
 	or.b32 	%r10, %r7, 24;
 	and.b32 	%r11, %r4, 15;
 	shl.b32 	%r12, %r11, 2;
-	.loc	1 63 31                         // matmul.py:63:31 @[ matmul.py:100:77 ]
+	.loc	1 62 31                         // matmul.py:62:31 @[ matmul.py:99:77 ]
 	or.b32 	%r13, %r3, %r5;
 	or.b32 	%r14, %r13, 16;
 	or.b32 	%r15, %r13, 32;
 	or.b32 	%r16, %r13, 48;
-	.loc	1 64 21                         // matmul.py:64:21 @[ matmul.py:100:77 ]
+	.loc	1 63 21                         // matmul.py:63:21 @[ matmul.py:99:77 ]
 	shl.b32 	%r17, %r93, 6;
-	.loc	1 64 31                         // matmul.py:64:31 @[ matmul.py:100:77 ]
+	.loc	1 63 31                         // matmul.py:63:31 @[ matmul.py:99:77 ]
 	or.b32 	%r94, %r17, %r12;
-	.loc	1 66 29                         // matmul.py:66:29 @[ matmul.py:100:77 ]
+	.loc	1 65 29                         // matmul.py:65:29 @[ matmul.py:99:77 ]
 	mul.lo.s64 	%rd2, %rd46, %rd1;
-	.loc	1 66 21                         // matmul.py:66:21 @[ matmul.py:100:77 ]
+	.loc	1 65 21                         // matmul.py:65:21 @[ matmul.py:99:77 ]
 	shl.b64 	%rd48, %rd2, 2;
 	add.s64 	%rd49, %rd19, %rd48;
-	.loc	1 66 59                         // matmul.py:66:59 @[ matmul.py:100:77 ]
+	.loc	1 65 59                         // matmul.py:65:59 @[ matmul.py:99:77 ]
 	mul.lo.s32 	%r95, %r13, %r28;
 	shl.b32 	%r96, %r28, 4;
 	add.s32 	%r97, %r95, %r96;
 	add.s32 	%r98, %r97, %r96;
 	add.s32 	%r99, %r98, %r96;
-	.loc	1 66 41                         // matmul.py:66:41 @[ matmul.py:100:77 ]
+	.loc	1 65 41                         // matmul.py:65:41 @[ matmul.py:99:77 ]
 	mad.wide.s32 	%rd50, %r95, 4, %rd49;
 	mad.wide.s32 	%rd51, %r97, 4, %rd49;
 	mad.wide.s32 	%rd52, %r98, 4, %rd49;
 	mad.wide.s32 	%rd53, %r99, 4, %rd49;
-	.loc	1 66 78                         // matmul.py:66:78 @[ matmul.py:100:77 ]
+	.loc	1 65 78                         // matmul.py:65:78 @[ matmul.py:99:77 ]
 	and.b32 	%r18, %r4, 7;
 	shl.b32 	%r19, %r18, 2;
-	.loc	1 66 71                         // matmul.py:66:71 @[ matmul.py:100:77 ]
+	.loc	1 65 71                         // matmul.py:65:71 @[ matmul.py:99:77 ]
 	mul.wide.u32 	%rd54, %r19, 4;
 	add.s64 	%rd22, %rd50, %rd54;
 	add.s64 	%rd23, %rd51, %rd54;
 	add.s64 	%rd24, %rd52, %rd54;
 	add.s64 	%rd25, %rd53, %rd54;
-	.loc	1 67 29                         // matmul.py:67:29 @[ matmul.py:100:77 ]
+	.loc	1 66 29                         // matmul.py:66:29 @[ matmul.py:99:77 ]
 	mul.lo.s64 	%rd3, %rd47, %rd1;
-	.loc	1 67 21                         // matmul.py:67:21 @[ matmul.py:100:77 ]
+	.loc	1 66 21                         // matmul.py:66:21 @[ matmul.py:99:77 ]
 	shl.b64 	%rd55, %rd3, 2;
 	add.s64 	%rd56, %rd20, %rd55;
-	.loc	1 67 59                         // matmul.py:67:59 @[ matmul.py:100:77 ]
+	.loc	1 66 59                         // matmul.py:66:59 @[ matmul.py:99:77 ]
 	mul.lo.s32 	%r100, %r86, %r7;
 	shl.b32 	%r101, %r86, 3;
 	add.s32 	%r102, %r100, %r101;
 	add.s32 	%r103, %r102, %r101;
 	add.s32 	%r104, %r103, %r101;
-	.loc	1 67 41                         // matmul.py:67:41 @[ matmul.py:100:77 ]
+	.loc	1 66 41                         // matmul.py:66:41 @[ matmul.py:99:77 ]
 	mad.wide.s32 	%rd57, %r100, 4, %rd56;
 	mad.wide.s32 	%rd58, %r102, 4, %rd56;
 	mad.wide.s32 	%rd59, %r103, 4, %rd56;
 	mad.wide.s32 	%rd60, %r104, 4, %rd56;
-	.loc	1 67 71                         // matmul.py:67:71 @[ matmul.py:100:77 ]
+	.loc	1 66 71                         // matmul.py:66:71 @[ matmul.py:99:77 ]
 	cvt.s64.s32 	%rd8, %r94;
 	mul.wide.s32 	%rd61, %r94, 4;
 	add.s64 	%rd26, %rd57, %rd61;
@@ -160,23 +160,23 @@ $L__tmp3:
 	add.s64 	%rd28, %rd59, %rd61;
 	add.s64 	%rd29, %rd60, %rd61;
 $L__tmp4:
-	.loc	2 43 17                         // standard.py:43:17 @[ matmul.py:70:33 @[ matmul.py:100:77 ] ]
+	.loc	2 43 17                         // standard.py:43:17 @[ matmul.py:69:33 @[ matmul.py:99:77 ] ]
 	add.s32 	%r105, %r27, 31;
 $L__tmp5:
-	.loc	1 72 52                         // matmul.py:72:52 @[ matmul.py:100:77 ]
+	.loc	1 71 52                         // matmul.py:71:52 @[ matmul.py:99:77 ]
 	setp.lt.s32 	%p1, %r13, %r25;
 	setp.lt.s32 	%p2, %r14, %r25;
 	setp.lt.s32 	%p3, %r15, %r25;
 	setp.lt.s32 	%p4, %r16, %r25;
-	.loc	1 73 81                         // matmul.py:73:81 @[ matmul.py:100:77 ]
+	.loc	1 72 81                         // matmul.py:72:81 @[ matmul.py:99:77 ]
 	setp.lt.s32 	%p5, %r94, %r26;
-	.loc	1 76 28                         // matmul.py:76:28 @[ matmul.py:100:77 ]
+	.loc	1 75 28                         // matmul.py:75:28 @[ matmul.py:99:77 ]
 	shl.b32 	%r109, %r86, 5;
-	.loc	1 70 22                         // matmul.py:70:22 @[ matmul.py:100:77 ]
+	.loc	1 69 22                         // matmul.py:69:22 @[ matmul.py:99:77 ]
 	setp.gt.s32 	%p6, %r105, 31;
-	.loc	1 72 76                         // matmul.py:72:76 @[ matmul.py:100:77 ]
+	.loc	1 71 76                         // matmul.py:71:76 @[ matmul.py:99:77 ]
 	setp.lt.s32 	%p7, %r19, %r27;
-	.loc	1 72 20                         // matmul.py:72:20 @[ matmul.py:100:77 ]
+	.loc	1 71 20                         // matmul.py:71:20 @[ matmul.py:99:77 ]
 	shl.b32 	%r110, %r4, 4;
 	and.b32 	%r21, %r110, 2032;
 	mov.b32 	%r111, global_smem;
@@ -207,10 +207,10 @@ $L__tmp5:
 	cp.async.cg.shared.global [ %r37 + 0 ], [ %rd25 + 0 ], 0x10, %r38;
 	// end inline asm
 	cp.async.commit_group;
-	.loc	1 73 52                         // matmul.py:73:52 @[ matmul.py:100:77 ]
+	.loc	1 72 52                         // matmul.py:72:52 @[ matmul.py:99:77 ]
 	setp.lt.s32 	%p8, %r7, %r27;
 	setp.lt.s32 	%p9, %r9, %r27;
-	.loc	1 73 20                         // matmul.py:73:20 @[ matmul.py:100:77 ]
+	.loc	1 72 20                         // matmul.py:72:20 @[ matmul.py:99:77 ]
 	add.s32 	%r39, %r31, 24576;
 	selp.b32 	%r118, 16, 0, %p5;
 	selp.b32 	%r119, %r118, 0, %p8;
@@ -233,24 +233,24 @@ $L__tmp5:
 	cp.async.cg.shared.global [ %r43 + 0 ], [ %rd29 + 0 ], 0x10, %r44;
 	// end inline asm
 	cp.async.commit_group;
-	.loc	1 70 22                         // matmul.py:70:22 @[ matmul.py:100:77 ]
+	.loc	1 69 22                         // matmul.py:69:22 @[ matmul.py:99:77 ]
 	setp.gt.s32 	%p10, %r105, 63;
-	.loc	1 75 18                         // matmul.py:75:18 @[ matmul.py:100:77 ]
+	.loc	1 74 18                         // matmul.py:74:18 @[ matmul.py:99:77 ]
 	add.s64 	%rd30, %rd22, 128;
 	add.s64 	%rd31, %rd23, 128;
 	add.s64 	%rd32, %rd24, 128;
 	add.s64 	%rd33, %rd25, 128;
-	.loc	1 76 18                         // matmul.py:76:18 @[ matmul.py:100:77 ]
+	.loc	1 75 18                         // matmul.py:75:18 @[ matmul.py:99:77 ]
 	mul.wide.s32 	%rd62, %r109, 4;
 	add.s64 	%rd34, %rd26, %rd62;
 	add.s64 	%rd35, %rd27, %rd62;
 	add.s64 	%rd36, %rd28, %rd62;
 	add.s64 	%rd37, %rd29, %rd62;
-	.loc	1 71 21                         // matmul.py:71:21 @[ matmul.py:100:77 ]
+	.loc	1 70 21                         // matmul.py:70:21 @[ matmul.py:99:77 ]
 	add.s32 	%r121, %r27, -32;
-	.loc	1 72 76                         // matmul.py:72:76 @[ matmul.py:100:77 ]
+	.loc	1 71 76                         // matmul.py:71:76 @[ matmul.py:99:77 ]
 	setp.lt.s32 	%p11, %r19, %r121;
-	.loc	1 72 20                         // matmul.py:72:20 @[ matmul.py:100:77 ]
+	.loc	1 71 20                         // matmul.py:71:20 @[ matmul.py:99:77 ]
 	bar.sync 	0;
 	add.s32 	%r45, %r31, 8192;
 	selp.b32 	%r122, %r112, 0, %p11;
@@ -278,10 +278,10 @@ $L__tmp5:
 	cp.async.cg.shared.global [ %r51 + 0 ], [ %rd33 + 0 ], 0x10, %r52;
 	// end inline asm
 	cp.async.commit_group;
-	.loc	1 73 52                         // matmul.py:73:52 @[ matmul.py:100:77 ]
+	.loc	1 72 52                         // matmul.py:72:52 @[ matmul.py:99:77 ]
 	setp.lt.s32 	%p12, %r7, %r121;
 	setp.lt.s32 	%p13, %r9, %r121;
-	.loc	1 73 20                         // matmul.py:73:20 @[ matmul.py:100:77 ]
+	.loc	1 72 20                         // matmul.py:72:20 @[ matmul.py:99:77 ]
 	add.s32 	%r53, %r31, 32768;
 	selp.b32 	%r127, %r118, 0, %p12;
 	selp.b32 	%r55, %r127, 0, %p10;
@@ -303,23 +303,23 @@ $L__tmp5:
 	cp.async.cg.shared.global [ %r57 + 0 ], [ %rd37 + 0 ], 0x10, %r58;
 	// end inline asm
 	cp.async.commit_group;
-	.loc	1 70 22                         // matmul.py:70:22 @[ matmul.py:100:77 ]
+	.loc	1 69 22                         // matmul.py:69:22 @[ matmul.py:99:77 ]
 	setp.gt.s32 	%p14, %r105, 95;
-	.loc	1 75 18                         // matmul.py:75:18 @[ matmul.py:100:77 ]
+	.loc	1 74 18                         // matmul.py:74:18 @[ matmul.py:99:77 ]
 	add.s64 	%rd38, %rd22, 256;
 	add.s64 	%rd39, %rd23, 256;
 	add.s64 	%rd40, %rd24, 256;
 	add.s64 	%rd41, %rd25, 256;
-	.loc	1 76 18                         // matmul.py:76:18 @[ matmul.py:100:77 ]
+	.loc	1 75 18                         // matmul.py:75:18 @[ matmul.py:99:77 ]
 	add.s64 	%rd42, %rd34, %rd62;
 	add.s64 	%rd43, %rd35, %rd62;
 	add.s64 	%rd44, %rd36, %rd62;
 	add.s64 	%rd45, %rd37, %rd62;
-	.loc	1 71 21                         // matmul.py:71:21 @[ matmul.py:100:77 ]
+	.loc	1 70 21                         // matmul.py:70:21 @[ matmul.py:99:77 ]
 	add.s32 	%r129, %r27, -64;
-	.loc	1 72 76                         // matmul.py:72:76 @[ matmul.py:100:77 ]
+	.loc	1 71 76                         // matmul.py:71:76 @[ matmul.py:99:77 ]
 	setp.lt.s32 	%p15, %r19, %r129;
-	.loc	1 72 20                         // matmul.py:72:20 @[ matmul.py:100:77 ]
+	.loc	1 71 20                         // matmul.py:71:20 @[ matmul.py:99:77 ]
 	bar.sync 	0;
 	add.s32 	%r59, %r31, 16384;
 	selp.b32 	%r130, %r112, 0, %p15;
@@ -347,10 +347,10 @@ $L__tmp5:
 	cp.async.cg.shared.global [ %r65 + 0 ], [ %rd41 + 0 ], 0x10, %r66;
 	// end inline asm
 	cp.async.commit_group;
-	.loc	1 73 52                         // matmul.py:73:52 @[ matmul.py:100:77 ]
+	.loc	1 72 52                         // matmul.py:72:52 @[ matmul.py:99:77 ]
 	setp.lt.s32 	%p16, %r7, %r129;
 	setp.lt.s32 	%p17, %r9, %r129;
-	.loc	1 73 20                         // matmul.py:73:20 @[ matmul.py:100:77 ]
+	.loc	1 72 20                         // matmul.py:72:20 @[ matmul.py:99:77 ]
 	add.s32 	%r67, %r31, 40960;
 	selp.b32 	%r135, %r118, 0, %p16;
 	selp.b32 	%r69, %r135, 0, %p14;
@@ -373,7 +373,7 @@ $L__tmp5:
 	// end inline asm
 	cp.async.commit_group;
 	cvt.u32.u64 	%r1614, %rd8;
-	.loc	1 70 22                         // matmul.py:70:22 @[ matmul.py:100:77 ]
+	.loc	1 69 22                         // matmul.py:69:22 @[ matmul.py:99:77 ]
 	@%p6 bra 	$L__BB0_2;
 	bra.uni 	$L__BB0_1;
 $L__BB0_2:                              // %.lr.ph
@@ -389,7 +389,7 @@ $L__BB0_2:                              // %.lr.ph
 	cvt.s64.s32 	%rd9, %r109;
 	add.s32 	%r22, %r20, -3;
 	shl.b32 	%r1619, %r6, 5;
-	.loc	1 70 22                         // matmul.py:70:22 @[ matmul.py:100:77 ]
+	.loc	1 69 22                         // matmul.py:69:22 @[ matmul.py:99:77 ]
 	add.s32 	%r23, %r111, %r1619;
 	shl.b32 	%r137, %r11, 4;
 	add.s32 	%r24, %r111, %r137;
@@ -463,14 +463,14 @@ $L__BB0_2:                              // %.lr.ph
 	mov.b32 	%r1650, %r1620;
 	mov.b32 	%r1651, %r1620;
 $L__BB0_3:                              // =>This Inner Loop Header: Depth=1
-	.loc	1 73 81                         // matmul.py:73:81 @[ matmul.py:100:77 ]
+	.loc	1 72 81                         // matmul.py:72:81 @[ matmul.py:99:77 ]
 	setp.lt.s32 	%p18, %r1614, %r26;
-	.loc	1 70 22                         // matmul.py:70:22 @[ matmul.py:100:77 ]
+	.loc	1 69 22                         // matmul.py:69:22 @[ matmul.py:99:77 ]
 	setp.lt.s32 	%p19, %r1618, %r22;
 	add.s32 	%r164, %r1616, 1;
 	setp.gt.s32 	%p20, %r164, 2;
 	selp.b32 	%r1616, 0, %r164, %p20;
-	.loc	1 72 20                         // matmul.py:72:20 @[ matmul.py:100:77 ]
+	.loc	1 71 20                         // matmul.py:71:20 @[ matmul.py:99:77 ]
 	cp.async.wait_group 	4;
 	bar.sync 	0;
 	shl.b32 	%r165, %r1616, 13;
@@ -486,9 +486,9 @@ $L__BB0_3:                              // =>This Inner Loop Header: Depth=1
 	ld.shared.b32 	%r175, [%r166+4176];
 	ld.shared.b32 	%r176, [%r166+4220];
 	ld.shared.b32 	%r177, [%r166+4304];
-	.loc	1 73 20                         // matmul.py:73:20 @[ matmul.py:100:77 ]
+	.loc	1 72 20                         // matmul.py:72:20 @[ matmul.py:99:77 ]
 	add.s32 	%r178, %r24, %r165;
-	.loc	1 72 20                         // matmul.py:72:20 @[ matmul.py:100:77 ]
+	.loc	1 71 20                         // matmul.py:71:20 @[ matmul.py:99:77 ]
 	ld.shared.b32 	%r179, [%r166+112];
 	ld.shared.b32 	%r180, [%r166+108];
 	ld.shared.b32 	%r181, [%r166+104];
@@ -638,7 +638,7 @@ $L__BB0_3:                              // =>This Inner Loop Header: Depth=1
 	ld.shared.v4.b32 	{%r414, %r415, %r416, %r417}, [%r166+4496];
 	ld.shared.v4.b32 	{%r418, %r419, %r420, %r421}, [%r166+4480];
 	ld.shared.v2.b32 	{%r422, %r423}, [%r166+4512];
-	.loc	1 73 20                         // matmul.py:73:20 @[ matmul.py:100:77 ]
+	.loc	1 72 20                         // matmul.py:72:20 @[ matmul.py:99:77 ]
 	ld.shared.v4.b32 	{%r424, %r425, %r426, %r427}, [%r178+24576];
 	ld.shared.v4.b32 	{%r428, %r429, %r430, %r431}, [%r178+24832];
 	ld.shared.v4.b32 	{%r432, %r433, %r434, %r435}, [%r178+25088];
@@ -671,7 +671,7 @@ $L__BB0_3:                              // =>This Inner Loop Header: Depth=1
 	ld.shared.v4.b32 	{%r540, %r541, %r542, %r543}, [%r178+32000];
 	ld.shared.v4.b32 	{%r544, %r545, %r546, %r547}, [%r178+32256];
 	ld.shared.v4.b32 	{%r548, %r549, %r550, %r551}, [%r178+32512];
-	.loc	1 74 27                         // matmul.py:74:27 @[ matmul.py:100:77 ]
+	.loc	1 73 27                         // matmul.py:73:27 @[ matmul.py:99:77 ]
 	fma.rn.f32 	%r552, %r418, %r427, %r1651;
 	fma.rn.f32 	%r553, %r418, %r426, %r1650;
 	fma.rn.f32 	%r554, %r418, %r425, %r1649;
@@ -1696,23 +1696,23 @@ $L__BB0_3:                              // =>This Inner Loop Header: Depth=1
 	fma.rn.f32 	%r1649, %r343, %r549, %r1514;
 	fma.rn.f32 	%r1650, %r343, %r550, %r1513;
 	fma.rn.f32 	%r1651, %r343, %r551, %r1512;
-	.loc	1 75 18                         // matmul.py:75:18 @[ matmul.py:100:77 ]
+	.loc	1 74 18                         // matmul.py:74:18 @[ matmul.py:99:77 ]
 	add.s64 	%rd73, %rd102, %rd18;
 	add.s64 	%rd74, %rd102, %rd17;
 	add.s64 	%rd75, %rd102, %rd16;
-	.loc	1 76 18                         // matmul.py:76:18 @[ matmul.py:100:77 ]
+	.loc	1 75 18                         // matmul.py:75:18 @[ matmul.py:99:77 ]
 	add.s64 	%rd76, %rd102, %rd15;
 	add.s64 	%rd77, %rd103, %rd14;
 	add.s64 	%rd78, %rd103, %rd13;
 	add.s64 	%rd79, %rd103, %rd12;
-	.loc	1 70 22                         // matmul.py:70:22 @[ matmul.py:100:77 ]
+	.loc	1 69 22                         // matmul.py:69:22 @[ matmul.py:99:77 ]
 	add.s64 	%rd80, %rd103, %rd10;
 	add.s32 	%r1544, %r1617, 1;
 	setp.gt.s32 	%p21, %r1544, 2;
 	selp.b32 	%r1617, 0, %r1544, %p21;
-	.loc	1 72 76                         // matmul.py:72:76 @[ matmul.py:100:77 ]
+	.loc	1 71 76                         // matmul.py:71:76 @[ matmul.py:99:77 ]
 	setp.lt.s32 	%p22, %r19, %r1615;
-	.loc	1 72 20                         // matmul.py:72:20 @[ matmul.py:100:77 ]
+	.loc	1 71 20                         // matmul.py:71:20 @[ matmul.py:99:77 ]
 	shl.b32 	%r1545, %r1617, 13;
 	add.s32 	%r1546, %r111, %r1545;
 	bar.sync 	0;
@@ -1742,10 +1742,10 @@ $L__BB0_3:                              // =>This Inner Loop Header: Depth=1
 	cp.async.cg.shared.global [ %r156 + 0 ], [ %rd76 + 0 ], 0x10, %r157;
 	// end inline asm
 	cp.async.commit_group;
-	.loc	1 73 52                         // matmul.py:73:52 @[ matmul.py:100:77 ]
+	.loc	1 72 52                         // matmul.py:72:52 @[ matmul.py:99:77 ]
 	setp.lt.s32 	%p23, %r7, %r1615;
 	setp.lt.s32 	%p24, %r9, %r1615;
-	.loc	1 73 20                         // matmul.py:73:20 @[ matmul.py:100:77 ]
+	.loc	1 72 20                         // matmul.py:72:20 @[ matmul.py:99:77 ]
 	add.s32 	%r158, %r150, 24576;
 	selp.b32 	%r1552, 16, 0, %p23;
 	selp.b32 	%r1553, %r1552, 0, %p18;
@@ -1769,7 +1769,7 @@ $L__BB0_3:                              // =>This Inner Loop Header: Depth=1
 	cp.async.cg.shared.global [ %r162 + 0 ], [ %rd80 + 0 ], 0x10, %r163;
 	// end inline asm
 	cp.async.commit_group;
-	.loc	1 70 22                         // matmul.py:70:22 @[ matmul.py:100:77 ]
+	.loc	1 69 22                         // matmul.py:69:22 @[ matmul.py:99:77 ]
 	add.s32 	%r1618, %r1618, 1;
 	add.s64 	%rd103, %rd103, %rd11;
 	add.s64 	%rd102, %rd102, 128;
@@ -1778,7 +1778,7 @@ $L__BB0_3:                              // =>This Inner Loop Header: Depth=1
 	@%p25 bra 	$L__BB0_3;
 	bra.uni 	$L__BB0_4;
 $L__BB0_1:                              // %.._crit_edge_crit_edge
-	.loc	1 79 21                         // matmul.py:79:21 @[ matmul.py:100:77 ]
+	.loc	1 78 21                         // matmul.py:78:21 @[ matmul.py:99:77 ]
 	shl.b32 	%r1619, %r6, 5;
 	mov.b32 	%r1620, 0f00000000;
 	mov.b32 	%r1621, %r1620;
@@ -1813,11 +1813,11 @@ $L__BB0_1:                              // %.._crit_edge_crit_edge
 	mov.b32 	%r1650, %r1620;
 	mov.b32 	%r1651, %r1620;
 $L__BB0_4:                              // %._crit_edge
-	.loc	1 73 81                         // matmul.py:73:81 @[ matmul.py:100:77 ]
+	.loc	1 72 81                         // matmul.py:72:81 @[ matmul.py:99:77 ]
 	setp.lt.s32 	%p30, %r1614, %r26;
-	.loc	1 63 44                         // matmul.py:63:44 @[ matmul.py:100:77 ]
+	.loc	1 62 44                         // matmul.py:62:44 @[ matmul.py:99:77 ]
 	or.b32 	%r1588, %r3, %r7;
-	.loc	1 63 31                         // matmul.py:63:31 @[ matmul.py:100:77 ]
+	.loc	1 62 31                         // matmul.py:62:31 @[ matmul.py:99:77 ]
 	or.b32 	%r1589, %r1588, 56;
 	or.b32 	%r1590, %r1588, 48;
 	or.b32 	%r1591, %r1588, 40;
@@ -1825,16 +1825,16 @@ $L__BB0_4:                              // %._crit_edge
 	or.b32 	%r1593, %r3, %r10;
 	or.b32 	%r1594, %r3, %r9;
 	or.b32 	%r1595, %r3, %r8;
-	.loc	1 70 22                         // matmul.py:70:22 @[ matmul.py:100:77 ]
+	.loc	1 69 22                         // matmul.py:69:22 @[ matmul.py:99:77 ]
 	cp.async.wait_group 	0;
 	bar.sync 	0;
-	.loc	1 78 29                         // matmul.py:78:29 @[ matmul.py:100:77 ]
+	.loc	1 77 29                         // matmul.py:77:29 @[ matmul.py:99:77 ]
 	cvt.s64.s32 	%rd89, %r29;
 	mul.lo.s64 	%rd90, %rd89, %rd1;
-	.loc	1 78 21                         // matmul.py:78:21 @[ matmul.py:100:77 ]
+	.loc	1 77 21                         // matmul.py:77:21 @[ matmul.py:99:77 ]
 	shl.b64 	%rd91, %rd90, 2;
 	add.s64 	%rd92, %rd21, %rd91;
-	.loc	1 78 59                         // matmul.py:78:59 @[ matmul.py:100:77 ]
+	.loc	1 77 59                         // matmul.py:77:59 @[ matmul.py:99:77 ]
 	mul.lo.s32 	%r1596, %r1588, %r30;
 	mul.lo.s32 	%r1597, %r1595, %r30;
 	mul.lo.s32 	%r1598, %r1594, %r30;
@@ -1845,7 +1845,7 @@ $L__BB0_4:                              // %._crit_edge
 	shl.b32 	%r1603, %r30, 4;
 	add.s32 	%r1604, %r1601, %r1603;
 	mul.lo.s32 	%r1605, %r1589, %r30;
-	.loc	1 78 41                         // matmul.py:78:41 @[ matmul.py:100:77 ]
+	.loc	1 77 41                         // matmul.py:77:41 @[ matmul.py:99:77 ]
 	mad.wide.s32 	%rd93, %r1596, 4, %rd92;
 	mad.wide.s32 	%rd94, %r1597, 4, %rd92;
 	mad.wide.s32 	%rd95, %r1598, 4, %rd92;
@@ -1854,7 +1854,7 @@ $L__BB0_4:                              // %._crit_edge
 	mad.wide.s32 	%rd98, %r1602, 4, %rd92;
 	mad.wide.s32 	%rd99, %r1604, 4, %rd92;
 	mad.wide.s32 	%rd100, %r1605, 4, %rd92;
-	.loc	1 78 71                         // matmul.py:78:71 @[ matmul.py:100:77 ]
+	.loc	1 77 71                         // matmul.py:77:71 @[ matmul.py:99:77 ]
 	shl.b64 	%rd101, %rd8, 2;
 	add.s64 	%rd81, %rd93, %rd101;
 	add.s64 	%rd82, %rd94, %rd101;
@@ -1864,17 +1864,17 @@ $L__BB0_4:                              // %._crit_edge
 	add.s64 	%rd86, %rd98, %rd101;
 	add.s64 	%rd87, %rd99, %rd101;
 	add.s64 	%rd88, %rd100, %rd101;
-	.loc	1 79 77                         // matmul.py:79:77 @[ matmul.py:100:77 ]
+	.loc	1 78 77                         // matmul.py:78:77 @[ matmul.py:99:77 ]
 	setp.lt.s32 	%p31, %r1588, %r25;
 	setp.lt.s32 	%p32, %r1594, %r25;
 	setp.lt.s32 	%p33, %r1592, %r25;
 	setp.lt.s32 	%p34, %r1590, %r25;
-	.loc	1 79 83                         // matmul.py:79:83 @[ matmul.py:100:77 ]
+	.loc	1 78 83                         // matmul.py:78:83 @[ matmul.py:99:77 ]
 	and.pred 	%p26, %p31, %p30;
 	and.pred 	%p27, %p32, %p30;
 	and.pred 	%p28, %p33, %p30;
 	and.pred 	%p29, %p34, %p30;
-	.loc	1 79 21                         // matmul.py:79:21 @[ matmul.py:100:77 ]
+	.loc	1 78 21                         // matmul.py:78:21 @[ matmul.py:99:77 ]
 	shl.b32 	%r1606, %r18, 4;
 	shl.b32 	%r1607, %r4, 9;
 	and.b32 	%r1608, %r1607, 4096;
@@ -1927,13 +1927,13 @@ $L__BB0_4:                              // %._crit_edge
 	@%p29 st.global.v4.b32 [ %rd88 + 0 ], { %r1584, %r1585, %r1586, %r1587 };
 	// end inline asm
 $L__tmp6:
-	.loc	1 99 4                          // matmul.py:99:4
+	.loc	1 98 4                          // matmul.py:98:4
 	ret;
 $L__tmp7:
 $L__func_end0:
                                         // -- End function
 }
-	.file	1 "/scratch/rs2310/kf-b/src/kernelforge/ops/triton/matmul.py"
+	.file	1 "/scratch/rs2310/kernelforge/src/kernelforge/ops/triton/matmul.py"
 	.file	2 "/scratch/rs2310/kernelforge/.venv/lib/python3.11/site-packages/triton/language/standard.py"
 	.section	.debug_abbrev
 	{
@@ -2010,12 +2010,12 @@ $L__func_end0:
 	}
 	.section	.debug_info
 	{
-.b32 215                                // Length of Unit
+.b32 222                                // Length of Unit
 .b8 2                                   // DWARF version number
 .b8 0
 .b32 .debug_abbrev                      // Offset Into Abbrev. Section
 .b8 8                                   // Address Size (in bytes)
-.b8 1                                   // Abbrev [1] 0xb:0xd0 DW_TAG_compile_unit
+.b8 1                                   // Abbrev [1] 0xb:0xd7 DW_TAG_compile_unit
 .b8 116                                 // DW_AT_producer
 .b8 114
 .b8 105
@@ -2053,9 +2053,16 @@ $L__func_end0:
 .b8 48
 .b8 47
 .b8 107
+.b8 101
+.b8 114
+.b8 110
+.b8 101
+.b8 108
 .b8 102
-.b8 45
-.b8 98
+.b8 111
+.b8 114
+.b8 103
+.b8 101
 .b8 47
 .b8 115
 .b8 114
@@ -2084,7 +2091,7 @@ $L__func_end0:
 .b8 111
 .b8 110
 .b8 0
-.b8 2                                   // Abbrev [2] 0x53:0x10 DW_TAG_subprogram
+.b8 2                                   // Abbrev [2] 0x5a:0x10 DW_TAG_subprogram
 .b8 95                                  // DW_AT_name
 .b8 109
 .b8 97
@@ -2100,37 +2107,37 @@ $L__func_end0:
 .b8 100
 .b8 0
 .b8 1                                   // DW_AT_inline
-.b8 3                                   // Abbrev [3] 0x63:0x77 DW_TAG_subprogram
+.b8 3                                   // Abbrev [3] 0x6a:0x77 DW_TAG_subprogram
 .b64 $L__func_begin0                    // DW_AT_low_pc
 .b64 $L__func_end0                      // DW_AT_high_pc
-.b32 83                                 // DW_AT_abstract_origin
-.b8 4                                   // Abbrev [4] 0x78:0x61 DW_TAG_inlined_subroutine
-.b32 83                                 // DW_AT_abstract_origin
+.b32 90                                 // DW_AT_abstract_origin
+.b8 4                                   // Abbrev [4] 0x7f:0x61 DW_TAG_inlined_subroutine
+.b32 90                                 // DW_AT_abstract_origin
 .b64 $L__tmp0                           // DW_AT_low_pc
 .b64 $L__tmp6                           // DW_AT_high_pc
 .b8 1                                   // DW_AT_call_file
-.b8 100                                 // DW_AT_call_line
+.b8 99                                  // DW_AT_call_line
 .b8 77                                  // DW_AT_call_column
-.b8 5                                   // Abbrev [5] 0x90:0x18 DW_TAG_inlined_subroutine
-.b32 83                                 // DW_AT_abstract_origin
+.b8 5                                   // Abbrev [5] 0x97:0x18 DW_TAG_inlined_subroutine
+.b32 90                                 // DW_AT_abstract_origin
 .b64 $L__tmp1                           // DW_AT_low_pc
 .b64 $L__tmp2                           // DW_AT_high_pc
 .b8 1                                   // DW_AT_call_file
-.b8 54                                  // DW_AT_call_line
+.b8 53                                  // DW_AT_call_line
 .b8 27                                  // DW_AT_call_column
-.b8 5                                   // Abbrev [5] 0xa8:0x18 DW_TAG_inlined_subroutine
-.b32 83                                 // DW_AT_abstract_origin
+.b8 5                                   // Abbrev [5] 0xaf:0x18 DW_TAG_inlined_subroutine
+.b32 90                                 // DW_AT_abstract_origin
 .b64 $L__tmp2                           // DW_AT_low_pc
 .b64 $L__tmp3                           // DW_AT_high_pc
 .b8 1                                   // DW_AT_call_file
-.b8 55                                  // DW_AT_call_line
+.b8 54                                  // DW_AT_call_line
 .b8 27                                  // DW_AT_call_column
-.b8 5                                   // Abbrev [5] 0xc0:0x18 DW_TAG_inlined_subroutine
-.b32 83                                 // DW_AT_abstract_origin
+.b8 5                                   // Abbrev [5] 0xc7:0x18 DW_TAG_inlined_subroutine
+.b32 90                                 // DW_AT_abstract_origin
 .b64 $L__tmp4                           // DW_AT_low_pc
 .b64 $L__tmp5                           // DW_AT_high_pc
 .b8 1                                   // DW_AT_call_file
-.b8 70                                  // DW_AT_call_line
+.b8 69                                  // DW_AT_call_line
 .b8 33                                  // DW_AT_call_column
 .b8 0                                   // End Of Children Mark
 .b8 0                                   // End Of Children Mark

@@ -57,7 +57,9 @@ def tf32_flags() -> dict:
 
 
 def new_run_id() -> str:
-    return time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
+    # job id suffix: concurrent SLURM jobs starting in the same second must not share a result file
+    job = os.environ.get("SLURM_JOB_ID")
+    return time.strftime("%Y%m%dT%H%M%SZ", time.gmtime()) + (f"-j{job}" if job else "")
 
 
 def run_metadata(run_id: str | None = None) -> dict:

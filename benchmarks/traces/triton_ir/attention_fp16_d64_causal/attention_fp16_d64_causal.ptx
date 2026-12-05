@@ -3,7 +3,7 @@
 //
 
 .version 8.7
-.target sm_89
+.target sm_80
 .address_size 64
 
 	// .globl	_attn_fwd               // -- Begin function _attn_fwd
@@ -26,29 +26,29 @@
 	.reg .pred 	%p<64>;
 	.reg .b32 	%r<1165>;
 	.reg .b64 	%rd<126>;
-	.loc	1 68 0                          // attention.py:68:0
+	.loc	1 96 0                          // attention.py:96:0
 $L__func_begin0:
-	.loc	1 68 0                          // attention.py:68:0
+	.loc	1 96 0                          // attention.py:96:0
 
 // %bb.0:
 	ld.param.b32 	%r93, [_attn_fwd_param_6];
 	ld.param.b32 	%r92, [_attn_fwd_param_4];
 	ld.param.b64 	%rd34, [_attn_fwd_param_0];
 $L__tmp0:
-	.loc	1 70 26                         // attention.py:70:26
+	.loc	1 98 26                         // attention.py:98:26
 	mov.u32 	%r1, %ctaid.x;
 	ld.param.b64 	%rd35, [_attn_fwd_param_1];
 	ld.param.b64 	%rd36, [_attn_fwd_param_2];
-	.loc	1 71 25                         // attention.py:71:25
+	.loc	1 99 25                         // attention.py:99:25
 	mov.u32 	%r120, %ctaid.y;
-	.loc	1 71 43                         // attention.py:71:43
+	.loc	1 99 43                         // attention.py:99:43
 	cvt.s64.s32 	%rd1, %r92;
 	mul.wide.u32 	%rd37, %r120, 64;
-	.loc	1 71 47                         // attention.py:71:47
+	.loc	1 99 47                         // attention.py:99:47
 	mul.lo.s64 	%rd2, %rd37, %rd1;
-	.loc	1 72 21                         // attention.py:72:21
+	.loc	1 100 21                        // attention.py:100:21
 	shl.b32 	%r2, %r1, 6;
-	.loc	1 72 44                         // attention.py:72:44
+	.loc	1 100 44                        // attention.py:100:44
 	mov.u32 	%r3, %tid.x;
 	bfe.u32 	%r4, %r3, 3, 4;
 	or.b32 	%r121, %r4, 16;
@@ -56,25 +56,25 @@ $L__tmp0:
 	or.b32 	%r123, %r4, 48;
 	and.b32 	%r5, %r3, 96;
 	shl.b32 	%r6, %r3, 1;
-	.loc	1 72 31                         // attention.py:72:31
+	.loc	1 100 31                        // attention.py:100:31
 	or.b32 	%r8, %r4, %r2;
 	or.b32 	%r9, %r121, %r2;
 	or.b32 	%r10, %r122, %r2;
 	or.b32 	%r11, %r123, %r2;
-	.loc	1 74 93                         // attention.py:74:93
+	.loc	1 102 93                        // attention.py:102:93
 	setp.lt.s32 	%p1, %r8, %r92;
 	setp.lt.s32 	%p2, %r9, %r92;
 	setp.lt.s32 	%p3, %r10, %r92;
 	setp.lt.s32 	%p4, %r11, %r92;
-	.loc	1 74 24                         // attention.py:74:24
+	.loc	1 102 24                        // attention.py:102:24
 	shl.b64 	%rd38, %rd2, 1;
 	add.s64 	%rd39, %rd34, %rd38;
-	.loc	1 74 49                         // attention.py:74:49
+	.loc	1 102 49                        // attention.py:102:49
 	shl.b32 	%r127, %r8, 6;
 	shl.b32 	%r128, %r9, 6;
 	shl.b32 	%r129, %r10, 6;
 	shl.b32 	%r130, %r11, 6;
-	.loc	1 74 31                         // attention.py:74:31
+	.loc	1 102 31                        // attention.py:102:31
 	cvt.s64.s32 	%rd3, %r127;
 	mad.wide.s32 	%rd40, %r127, 2, %rd39;
 	cvt.s64.s32 	%rd4, %r128;
@@ -83,10 +83,10 @@ $L__tmp0:
 	mad.wide.s32 	%rd42, %r129, 2, %rd39;
 	cvt.s64.s32 	%rd6, %r130;
 	mad.wide.s32 	%rd43, %r130, 2, %rd39;
-	.loc	1 74 60                         // attention.py:74:60
+	.loc	1 102 60                        // attention.py:102:60
 	and.b32 	%r14, %r3, 7;
 	shl.b32 	%r131, %r14, 3;
-	.loc	1 74 53                         // attention.py:74:53
+	.loc	1 102 53                        // attention.py:102:53
 	cvt.u64.u32 	%rd7, %r131;
 	mul.wide.u32 	%rd44, %r131, 2;
 	add.s64 	%rd22, %rd40, %rd44;
@@ -94,7 +94,7 @@ $L__tmp0:
 	add.s64 	%rd24, %rd42, %rd44;
 	add.s64 	%rd25, %rd43, %rd44;
 	mov.b32 	%r98, 0;
-	.loc	1 74 16                         // attention.py:74:16
+	.loc	1 102 16                        // attention.py:102:16
 	// begin inline asm
 	mov.u32 %r94, %r98;
 	mov.u32 %r95, %r98;
@@ -133,32 +133,32 @@ $L__tmp0:
 	st.shared.v4.b32 	[%r137+2048], {%r99, %r100, %r101, %r102};
 	st.shared.v4.b32 	[%r137+4096], {%r103, %r104, %r105, %r106};
 	st.shared.v4.b32 	[%r137+6144], {%r107, %r108, %r109, %r110};
-	.loc	1 75 21                         // attention.py:75:21
+	.loc	1 103 21                        // attention.py:103:21
 	add.s64 	%rd8, %rd35, %rd38;
-	.loc	1 76 21                         // attention.py:76:21
+	.loc	1 104 21                        // attention.py:104:21
 	add.s64 	%rd9, %rd36, %rd38;
 $L__tmp1:
-	.loc	1 38 33                         // attention.py:38:33 @[ attention.py:83:52 ]
+	.loc	1 64 33                         // attention.py:64:33 @[ attention.py:111:52 ]
 	setp.lt.s32 	%p5, %r2, 1;
 	setp.gt.s32 	%p6, %r2, 0;
-	.loc	1 45 51                         // attention.py:45:51 @[ attention.py:83:52 ]
+	.loc	1 71 51                         // attention.py:71:51 @[ attention.py:111:52 ]
 	shl.b32 	%r15, %r4, 6;
 	shl.b32 	%r138, %r121, 6;
 	shl.b32 	%r139, %r122, 6;
 	shl.b32 	%r140, %r123, 6;
-	.loc	1 45 33                         // attention.py:45:33 @[ attention.py:83:52 ]
+	.loc	1 71 33                         // attention.py:71:33 @[ attention.py:111:52 ]
 	mul.wide.u32 	%rd45, %r15, 2;
 	mul.wide.u32 	%rd46, %r138, 2;
 	mul.wide.u32 	%rd47, %r139, 2;
 	mul.wide.u32 	%rd48, %r140, 2;
-	.loc	1 38 33                         // attention.py:38:33 @[ attention.py:83:52 ]
+	.loc	1 64 33                         // attention.py:64:33 @[ attention.py:111:52 ]
 	add.s64 	%rd10, %rd8, %rd44;
-	.loc	1 45 55                         // attention.py:45:55 @[ attention.py:83:52 ]
+	.loc	1 71 55                         // attention.py:71:55 @[ attention.py:111:52 ]
 	add.s64 	%rd26, %rd10, %rd45;
 	add.s64 	%rd27, %rd10, %rd46;
 	add.s64 	%rd28, %rd10, %rd47;
 	add.s64 	%rd29, %rd10, %rd48;
-	.loc	1 45 24                         // attention.py:45:24 @[ attention.py:83:52 ]
+	.loc	1 71 24                         // attention.py:71:24 @[ attention.py:111:52 ]
 	add.s32 	%r111, %r137, 8192;
 	selp.b32 	%r112, 16, 0, %p6;
 	// begin inline asm
@@ -177,14 +177,14 @@ $L__tmp1:
 	cp.async.cg.shared.global [ %r115 + 0 ], [ %rd29 + 0 ], 0x10, %r112;
 	// end inline asm
 	cp.async.commit_group;
-	.loc	1 38 33                         // attention.py:38:33 @[ attention.py:83:52 ]
+	.loc	1 64 33                         // attention.py:64:33 @[ attention.py:111:52 ]
 	add.s64 	%rd11, %rd9, %rd44;
-	.loc	1 46 55                         // attention.py:46:55 @[ attention.py:83:52 ]
+	.loc	1 72 55                         // attention.py:72:55 @[ attention.py:111:52 ]
 	add.s64 	%rd30, %rd11, %rd45;
 	add.s64 	%rd31, %rd11, %rd46;
 	add.s64 	%rd32, %rd11, %rd47;
 	add.s64 	%rd33, %rd11, %rd48;
-	.loc	1 46 24                         // attention.py:46:24 @[ attention.py:83:52 ]
+	.loc	1 72 24                         // attention.py:72:24 @[ attention.py:111:52 ]
 	add.s32 	%r116, %r137, 16384;
 	// begin inline asm
 	cp.async.cg.shared.global [ %r116 + 0 ], [ %rd30 + 0 ], 0x10, %r112;
@@ -243,7 +243,7 @@ $L__tmp1:
 	mov.b32 	%r1159, %r303;
 	mov.b32 	%r1160, %r303;
 	mov.b32 	%r1162, %r1161;
-	.loc	1 38 33                         // attention.py:38:33 @[ attention.py:83:52 ]
+	.loc	1 64 33                         // attention.py:64:33 @[ attention.py:111:52 ]
 	@%p5 bra 	$L__BB0_3;
 // %bb.1:                               // %.lr.ph
 	.loc	1 0 33                          // attention.py:0:33
@@ -271,7 +271,7 @@ $L__tmp1:
 	add.s32 	%r18, %r136, %r159;
 	xor.b32 	%r160, %r157, 96;
 	add.s32 	%r19, %r136, %r160;
-	.loc	1 38 33                         // attention.py:38:33 @[ attention.py:83:52 ]
+	.loc	1 64 33                         // attention.py:64:33 @[ attention.py:111:52 ]
 	cvt.s64.s32 	%rd12, %r141;
 	cvt.u64.u32 	%rd13, %r2;
 	add.s32 	%r161, %r136, %r142;
@@ -357,10 +357,10 @@ $L__tmp1:
 $L__BB0_2:                              // %__nv_exp2f.exit117
                                         // =>This Inner Loop Header: Depth=1
 	setp.lt.s64 	%p7, %rd124, %rd12;
-	.loc	1 45 24                         // attention.py:45:24 @[ attention.py:83:52 ]
+	.loc	1 71 24                         // attention.py:71:24 @[ attention.py:111:52 ]
 	cp.async.wait_group 	0;
 	bar.sync 	0;
-	.loc	1 47 22                         // attention.py:47:22 @[ attention.py:83:52 ]
+	.loc	1 73 22                         // attention.py:73:22 @[ attention.py:111:52 ]
 	ldmatrix.sync.aligned.m8n8.x4.shared.b16 {%r175, %r176, %r199, %r200}, [%r20];
 	ldmatrix.sync.aligned.m8n8.x4.shared.b16 {%r177, %r178, %r205, %r206}, [%r21];
 	ldmatrix.sync.aligned.m8n8.x4.shared.b16 {%r179, %r180, %r211, %r212}, [%r22];
@@ -377,7 +377,7 @@ $L__BB0_2:                              // %__nv_exp2f.exit117
 	ldmatrix.sync.aligned.m8n8.x4.shared.b16 {%r257, %r258, %r277, %r278}, [%r33];
 	ldmatrix.sync.aligned.m8n8.x4.shared.b16 {%r259, %r260, %r279, %r280}, [%r34];
 	ldmatrix.sync.aligned.m8n8.x4.shared.b16 {%r261, %r262, %r281, %r282}, [%r35];
-	.loc	1 46 24                         // attention.py:46:24 @[ attention.py:83:52 ]
+	.loc	1 72 24                         // attention.py:72:24 @[ attention.py:111:52 ]
 	ldmatrix.sync.aligned.m8n8.x4.trans.shared.b16 {%r283, %r284, %r307, %r308}, [%r36];
 	ldmatrix.sync.aligned.m8n8.x4.trans.shared.b16 {%r355, %r356, %r375, %r376}, [%r37];
 	ldmatrix.sync.aligned.m8n8.x4.trans.shared.b16 {%r289, %r290, %r317, %r318}, [%r38];
@@ -395,14 +395,14 @@ $L__BB0_2:                              // %__nv_exp2f.exit117
 	ldmatrix.sync.aligned.m8n8.x4.trans.shared.b16 {%r301, %r302, %r353, %r354}, [%r50];
 	ldmatrix.sync.aligned.m8n8.x4.trans.shared.b16 {%r373, %r374, %r393, %r394}, [%r51];
 $L__tmp2:
-	.loc	1 74 16                         // attention.py:74:16
+	.loc	1 102 16                        // attention.py:102:16
 	ldmatrix.sync.aligned.m8n8.x4.shared.b16 {%r171, %r172, %r173, %r174}, [%r16];
 	ldmatrix.sync.aligned.m8n8.x4.shared.b16 {%r195, %r196, %r197, %r198}, [%r17];
 	ldmatrix.sync.aligned.m8n8.x4.shared.b16 {%r243, %r244, %r245, %r246}, [%r18];
 	ldmatrix.sync.aligned.m8n8.x4.shared.b16 {%r263, %r264, %r265, %r266}, [%r19];
 	mov.b32 	%r237, 0;
 $L__tmp3:
-	.loc	1 47 22                         // attention.py:47:22 @[ attention.py:83:52 ]
+	.loc	1 73 22                         // attention.py:73:22 @[ attention.py:111:52 ]
 	mov.b32 	%r191, %r237;
 	mov.b32 	%r192, %r237;
 	mov.b32 	%r193, %r237;
@@ -530,7 +530,7 @@ $L__tmp3:
 	// begin inline asm
 	mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32 { %r237, %r238, %r239, %r240 }, { %r263, %r264, %r265, %r266 }, { %r281, %r282 }, { %r237, %r238, %r239, %r240 };
 	// end inline asm
-	.loc	1 47 61                         // attention.py:47:61 @[ attention.py:83:52 ]
+	.loc	1 73 61                         // attention.py:73:61 @[ attention.py:111:52 ]
 	mul.f32 	%r396, %r93, %r191;
 	mul.f32 	%r397, %r93, %r192;
 	mul.f32 	%r398, %r93, %r193;
@@ -564,7 +564,7 @@ $L__tmp3:
 	mul.f32 	%r426, %r93, %r239;
 	mul.f32 	%r427, %r93, %r240;
 $L__tmp4:
-	.loc	2 170 27                        // standard.py:170:27 @[ standard.py:191:40 @[ attention.py:53:39 @[ attention.py:83:52 ] ] ]
+	.loc	2 170 27                        // standard.py:170:27 @[ standard.py:191:40 @[ attention.py:79:39 @[ attention.py:111:52 ] ] ]
 	max.f32 	%r428, %r396, %r397;
 	max.f32 	%r429, %r398, %r399;
 	max.f32 	%r430, %r428, %r400;
@@ -596,40 +596,40 @@ $L__tmp4:
 	max.f32 	%r456, %r453, %r426;
 	max.f32 	%r457, %r456, %r427;
 $L__tmp5:
-	.loc	2 191 40                        // standard.py:191:40 @[ attention.py:53:39 @[ attention.py:83:52 ] ]
+	.loc	2 191 40                        // standard.py:191:40 @[ attention.py:79:39 @[ attention.py:111:52 ] ]
 	shfl.sync.bfly.b32 	%r458, %r455, 2, 31, -1;
 $L__tmp6:
-	.loc	2 170 27                        // standard.py:170:27 @[ standard.py:191:40 @[ attention.py:53:39 @[ attention.py:83:52 ] ] ]
+	.loc	2 170 27                        // standard.py:170:27 @[ standard.py:191:40 @[ attention.py:79:39 @[ attention.py:111:52 ] ] ]
 	max.f32 	%r459, %r455, %r458;
 $L__tmp7:
-	.loc	2 191 40                        // standard.py:191:40 @[ attention.py:53:39 @[ attention.py:83:52 ] ]
+	.loc	2 191 40                        // standard.py:191:40 @[ attention.py:79:39 @[ attention.py:111:52 ] ]
 	shfl.sync.bfly.b32 	%r460, %r459, 1, 31, -1;
 $L__tmp8:
-	.loc	2 170 27                        // standard.py:170:27 @[ standard.py:191:40 @[ attention.py:53:39 @[ attention.py:83:52 ] ] ]
+	.loc	2 170 27                        // standard.py:170:27 @[ standard.py:191:40 @[ attention.py:79:39 @[ attention.py:111:52 ] ] ]
 	max.f32 	%r461, %r459, %r460;
 $L__tmp9:
-	.loc	2 191 40                        // standard.py:191:40 @[ attention.py:53:39 @[ attention.py:83:52 ] ]
+	.loc	2 191 40                        // standard.py:191:40 @[ attention.py:79:39 @[ attention.py:111:52 ] ]
 	shfl.sync.bfly.b32 	%r462, %r457, 2, 31, -1;
 $L__tmp10:
-	.loc	2 170 27                        // standard.py:170:27 @[ standard.py:191:40 @[ attention.py:53:39 @[ attention.py:83:52 ] ] ]
+	.loc	2 170 27                        // standard.py:170:27 @[ standard.py:191:40 @[ attention.py:79:39 @[ attention.py:111:52 ] ] ]
 	max.f32 	%r463, %r457, %r462;
 $L__tmp11:
-	.loc	2 191 40                        // standard.py:191:40 @[ attention.py:53:39 @[ attention.py:83:52 ] ]
+	.loc	2 191 40                        // standard.py:191:40 @[ attention.py:79:39 @[ attention.py:111:52 ] ]
 	shfl.sync.bfly.b32 	%r464, %r463, 1, 31, -1;
 $L__tmp12:
-	.loc	2 170 27                        // standard.py:170:27 @[ standard.py:191:40 @[ attention.py:53:39 @[ attention.py:83:52 ] ] ]
+	.loc	2 170 27                        // standard.py:170:27 @[ standard.py:191:40 @[ attention.py:79:39 @[ attention.py:111:52 ] ] ]
 	max.f32 	%r465, %r463, %r464;
 $L__tmp13:
-	.loc	1 53 32                         // attention.py:53:32 @[ attention.py:83:52 ]
+	.loc	1 79 32                         // attention.py:79:32 @[ attention.py:111:52 ]
 	max.f32 	%r1161, %r1157, %r461;
 	max.f32 	%r1162, %r1158, %r465;
-	.loc	1 54 30                         // attention.py:54:30 @[ attention.py:83:52 ]
+	.loc	1 80 30                         // attention.py:80:30 @[ attention.py:111:52 ]
 	sub.f32 	%r466, %r1157, %r1161;
 	sub.f32 	%r467, %r1158, %r1162;
-	.loc	1 54 24                         // attention.py:54:24 @[ attention.py:83:52 ]
+	.loc	1 80 24                         // attention.py:80:24 @[ attention.py:111:52 ]
 	ex2.approx.ftz.f32 	%r468, %r466;
 	ex2.approx.ftz.f32 	%r469, %r467;
-	.loc	1 55 24                         // attention.py:55:24 @[ attention.py:83:52 ]
+	.loc	1 81 24                         // attention.py:81:24 @[ attention.py:111:52 ]
 	neg.f32 	%r470, %r1161;
 	fma.rn.f32 	%r471, %r93, %r191, %r470;
 	fma.rn.f32 	%r472, %r93, %r192, %r470;
@@ -664,7 +664,7 @@ $L__tmp13:
 	fma.rn.f32 	%r501, %r93, %r238, %r470;
 	fma.rn.f32 	%r502, %r93, %r239, %r473;
 	fma.rn.f32 	%r503, %r93, %r240, %r473;
-	.loc	1 55 20                         // attention.py:55:20 @[ attention.py:83:52 ]
+	.loc	1 81 20                         // attention.py:81:20 @[ attention.py:111:52 ]
 	ex2.approx.ftz.f32 	%r504, %r471;
 	ex2.approx.ftz.f32 	%r505, %r472;
 	ex2.approx.ftz.f32 	%r506, %r474;
@@ -698,7 +698,7 @@ $L__tmp13:
 	ex2.approx.ftz.f32 	%r534, %r502;
 	ex2.approx.ftz.f32 	%r535, %r503;
 $L__tmp14:
-	.loc	2 263 15                        // standard.py:263:15 @[ standard.py:293:36 @[ attention.py:56:35 @[ attention.py:83:52 ] ] ]
+	.loc	2 263 15                        // standard.py:263:15 @[ standard.py:293:36 @[ attention.py:82:35 @[ attention.py:111:52 ] ] ]
 	add.f32 	%r536, %r504, %r505;
 	add.f32 	%r537, %r506, %r507;
 	add.f32 	%r538, %r536, %r508;
@@ -730,34 +730,34 @@ $L__tmp14:
 	add.f32 	%r564, %r561, %r534;
 	add.f32 	%r565, %r564, %r535;
 $L__tmp15:
-	.loc	2 293 36                        // standard.py:293:36 @[ attention.py:56:35 @[ attention.py:83:52 ] ]
+	.loc	2 293 36                        // standard.py:293:36 @[ attention.py:82:35 @[ attention.py:111:52 ] ]
 	shfl.sync.bfly.b32 	%r566, %r563, 2, 31, -1;
 $L__tmp16:
-	.loc	2 263 15                        // standard.py:263:15 @[ standard.py:293:36 @[ attention.py:56:35 @[ attention.py:83:52 ] ] ]
+	.loc	2 263 15                        // standard.py:263:15 @[ standard.py:293:36 @[ attention.py:82:35 @[ attention.py:111:52 ] ] ]
 	add.f32 	%r567, %r563, %r566;
 $L__tmp17:
-	.loc	2 293 36                        // standard.py:293:36 @[ attention.py:56:35 @[ attention.py:83:52 ] ]
+	.loc	2 293 36                        // standard.py:293:36 @[ attention.py:82:35 @[ attention.py:111:52 ] ]
 	shfl.sync.bfly.b32 	%r568, %r567, 1, 31, -1;
 $L__tmp18:
-	.loc	2 263 15                        // standard.py:263:15 @[ standard.py:293:36 @[ attention.py:56:35 @[ attention.py:83:52 ] ] ]
+	.loc	2 263 15                        // standard.py:263:15 @[ standard.py:293:36 @[ attention.py:82:35 @[ attention.py:111:52 ] ] ]
 	add.f32 	%r569, %r567, %r568;
 $L__tmp19:
-	.loc	2 293 36                        // standard.py:293:36 @[ attention.py:56:35 @[ attention.py:83:52 ] ]
+	.loc	2 293 36                        // standard.py:293:36 @[ attention.py:82:35 @[ attention.py:111:52 ] ]
 	shfl.sync.bfly.b32 	%r570, %r565, 2, 31, -1;
 $L__tmp20:
-	.loc	2 263 15                        // standard.py:263:15 @[ standard.py:293:36 @[ attention.py:56:35 @[ attention.py:83:52 ] ] ]
+	.loc	2 263 15                        // standard.py:263:15 @[ standard.py:293:36 @[ attention.py:82:35 @[ attention.py:111:52 ] ] ]
 	add.f32 	%r571, %r565, %r570;
 $L__tmp21:
-	.loc	2 293 36                        // standard.py:293:36 @[ attention.py:56:35 @[ attention.py:83:52 ] ]
+	.loc	2 293 36                        // standard.py:293:36 @[ attention.py:82:35 @[ attention.py:111:52 ] ]
 	shfl.sync.bfly.b32 	%r572, %r571, 1, 31, -1;
 $L__tmp22:
-	.loc	2 263 15                        // standard.py:263:15 @[ standard.py:293:36 @[ attention.py:56:35 @[ attention.py:83:52 ] ] ]
+	.loc	2 263 15                        // standard.py:263:15 @[ standard.py:293:36 @[ attention.py:82:35 @[ attention.py:111:52 ] ] ]
 	add.f32 	%r573, %r571, %r572;
 $L__tmp23:
-	.loc	1 56 28                         // attention.py:56:28 @[ attention.py:83:52 ]
+	.loc	1 82 28                         // attention.py:82:28 @[ attention.py:111:52 ]
 	fma.rn.f32 	%r1159, %r1159, %r468, %r569;
 	fma.rn.f32 	%r1160, %r1160, %r469, %r573;
-	.loc	1 57 20                         // attention.py:57:20 @[ attention.py:83:52 ]
+	.loc	1 83 20                         // attention.py:83:20 @[ attention.py:111:52 ]
 	mul.f32 	%r303, %r303, %r468;
 	mul.f32 	%r304, %r304, %r468;
 	mul.f32 	%r305, %r305, %r469;
@@ -790,7 +790,7 @@ $L__tmp23:
 	mul.f32 	%r350, %r350, %r468;
 	mul.f32 	%r351, %r351, %r469;
 	mul.f32 	%r352, %r352, %r469;
-	.loc	1 58 26                         // attention.py:58:26 @[ attention.py:83:52 ]
+	.loc	1 84 26                         // attention.py:84:26 @[ attention.py:111:52 ]
 	cvt.rn.f16x2.f32 	%r285, %r505, %r504;
 	cvt.rn.f16x2.f32 	%r286, %r507, %r506;
 	cvt.rn.f16x2.f32 	%r287, %r509, %r508;
@@ -807,7 +807,7 @@ $L__tmp23:
 	cvt.rn.f16x2.f32 	%r378, %r531, %r530;
 	cvt.rn.f16x2.f32 	%r379, %r533, %r532;
 	cvt.rn.f16x2.f32 	%r380, %r535, %r534;
-	.loc	1 58 39                         // attention.py:58:39 @[ attention.py:83:52 ]
+	.loc	1 84 39                         // attention.py:84:39 @[ attention.py:111:52 ]
 	// begin inline asm
 	mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32 { %r303, %r304, %r305, %r306 }, { %r285, %r286, %r287, %r288 }, { %r283, %r284 }, { %r303, %r304, %r305, %r306 };
 	// end inline asm
@@ -904,13 +904,13 @@ $L__tmp23:
 	// begin inline asm
 	mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32 { %r349, %r350, %r351, %r352 }, { %r377, %r378, %r379, %r380 }, { %r393, %r394 }, { %r349, %r350, %r351, %r352 };
 	// end inline asm
-	.loc	1 38 33                         // attention.py:38:33 @[ attention.py:83:52 ]
+	.loc	1 64 33                         // attention.py:64:33 @[ attention.py:111:52 ]
 	add.s64 	%rd124, %rd124, 64;
-	.loc	1 45 51                         // attention.py:45:51 @[ attention.py:83:52 ]
+	.loc	1 71 51                         // attention.py:71:51 @[ attention.py:111:52 ]
 	add.s32 	%r574, %r1156, -3072;
 	add.s32 	%r575, %r1156, -2048;
 	add.s32 	%r576, %r1156, -1024;
-	.loc	1 45 55                         // attention.py:45:55 @[ attention.py:83:52 ]
+	.loc	1 71 55                         // attention.py:71:55 @[ attention.py:111:52 ]
 	mul.wide.s32 	%rd57, %r574, 2;
 	add.s64 	%rd49, %rd10, %rd57;
 	mul.wide.s32 	%rd58, %r575, 2;
@@ -919,7 +919,7 @@ $L__tmp23:
 	add.s64 	%rd51, %rd10, %rd59;
 	mul.wide.s32 	%rd60, %r1156, 2;
 	add.s64 	%rd52, %rd10, %rd60;
-	.loc	1 45 24                         // attention.py:45:24 @[ attention.py:83:52 ]
+	.loc	1 71 24                         // attention.py:71:24 @[ attention.py:111:52 ]
 	bar.sync 	0;
 	selp.b32 	%r395, 16, 0, %p7;
 	// begin inline asm
@@ -935,12 +935,12 @@ $L__tmp23:
 	cp.async.cg.shared.global [ %r115 + 0 ], [ %rd52 + 0 ], 0x10, %r395;
 	// end inline asm
 	cp.async.commit_group;
-	.loc	1 46 55                         // attention.py:46:55 @[ attention.py:83:52 ]
+	.loc	1 72 55                         // attention.py:72:55 @[ attention.py:111:52 ]
 	add.s64 	%rd53, %rd11, %rd57;
 	add.s64 	%rd54, %rd11, %rd58;
 	add.s64 	%rd55, %rd11, %rd59;
 	add.s64 	%rd56, %rd11, %rd60;
-	.loc	1 46 24                         // attention.py:46:24 @[ attention.py:83:52 ]
+	.loc	1 72 24                         // attention.py:72:24 @[ attention.py:111:52 ]
 	// begin inline asm
 	cp.async.cg.shared.global [ %r116 + 0 ], [ %rd53 + 0 ], 0x10, %r395;
 	// end inline asm
@@ -954,7 +954,7 @@ $L__tmp23:
 	cp.async.cg.shared.global [ %r119 + 0 ], [ %rd56 + 0 ], 0x10, %r395;
 	// end inline asm
 	cp.async.commit_group;
-	.loc	1 38 33                         // attention.py:38:33 @[ attention.py:83:52 ]
+	.loc	1 64 33                         // attention.py:64:33 @[ attention.py:111:52 ]
 	add.s32 	%r1156, %r1156, 4096;
 	setp.lt.u64 	%p8, %rd124, %rd13;
 	mov.b32 	%r1157, %r1161;
@@ -963,18 +963,18 @@ $L__tmp23:
 $L__BB0_3:                              // %._crit_edge
 	.loc	1 0 33                          // attention.py:0:33
 	ld.param.b64 	%rd21, [_attn_fwd_param_3];
-	.loc	1 38 33                         // attention.py:38:33 @[ attention.py:83:52 ]
+	.loc	1 64 33                         // attention.py:64:33 @[ attention.py:111:52 ]
 	cp.async.wait_group 	0;
 	bar.sync 	0;
 $L__tmp24:
-	.loc	1 84 31                         // attention.py:84:31
+	.loc	1 112 31                        // attention.py:112:31
 	add.s32 	%r581, %r2, 64;
-	.loc	1 84 40                         // attention.py:84:40
+	.loc	1 112 40                        // attention.py:112:40
 	min.s32 	%r52, %r581, %r92;
 $L__tmp25:
-	.loc	1 38 33                         // attention.py:38:33 @[ attention.py:86:51 ]
+	.loc	1 64 33                         // attention.py:64:33 @[ attention.py:114:51 ]
 	setp.lt.s32 	%p9, %r2, %r52;
-	.loc	1 42 33                         // attention.py:42:33 @[ attention.py:86:51 ]
+	.loc	1 68 33                         // attention.py:68:33 @[ attention.py:114:51 ]
 	shl.b64 	%rd69, %rd3, 1;
 	add.s64 	%rd70, %rd8, %rd69;
 	shl.b64 	%rd71, %rd4, 1;
@@ -983,13 +983,13 @@ $L__tmp25:
 	add.s64 	%rd74, %rd8, %rd73;
 	shl.b64 	%rd75, %rd6, 1;
 	add.s64 	%rd76, %rd8, %rd75;
-	.loc	1 42 55                         // attention.py:42:55 @[ attention.py:86:51 ]
+	.loc	1 68 55                         // attention.py:68:55 @[ attention.py:114:51 ]
 	shl.b64 	%rd77, %rd7, 1;
 	add.s64 	%rd61, %rd70, %rd77;
 	add.s64 	%rd62, %rd72, %rd77;
 	add.s64 	%rd63, %rd74, %rd77;
 	add.s64 	%rd64, %rd76, %rd77;
-	.loc	1 42 24                         // attention.py:42:24 @[ attention.py:86:51 ]
+	.loc	1 68 24                         // attention.py:68:24 @[ attention.py:114:51 ]
 	selp.b32 	%r582, 16, 0, %p9;
 	selp.b32 	%r577, %r582, 0, %p1;
 	// begin inline asm
@@ -1008,17 +1008,17 @@ $L__tmp25:
 	cp.async.cg.shared.global [ %r115 + 0 ], [ %rd64 + 0 ], 0x10, %r580;
 	// end inline asm
 	cp.async.commit_group;
-	.loc	1 43 33                         // attention.py:43:33 @[ attention.py:86:51 ]
+	.loc	1 69 33                         // attention.py:69:33 @[ attention.py:114:51 ]
 	add.s64 	%rd78, %rd9, %rd69;
 	add.s64 	%rd79, %rd9, %rd71;
 	add.s64 	%rd80, %rd9, %rd73;
 	add.s64 	%rd81, %rd9, %rd75;
-	.loc	1 43 55                         // attention.py:43:55 @[ attention.py:86:51 ]
+	.loc	1 69 55                         // attention.py:69:55 @[ attention.py:114:51 ]
 	add.s64 	%rd65, %rd78, %rd77;
 	add.s64 	%rd66, %rd79, %rd77;
 	add.s64 	%rd67, %rd80, %rd77;
 	add.s64 	%rd68, %rd81, %rd77;
-	.loc	1 43 24                         // attention.py:43:24 @[ attention.py:86:51 ]
+	.loc	1 69 24                         // attention.py:69:24 @[ attention.py:114:51 ]
 	// begin inline asm
 	cp.async.cg.shared.global [ %r116 + 0 ], [ %rd65 + 0 ], 0x10, %r577;
 	// end inline asm
@@ -1032,7 +1032,7 @@ $L__tmp25:
 	cp.async.cg.shared.global [ %r119 + 0 ], [ %rd68 + 0 ], 0x10, %r580;
 	// end inline asm
 	cp.async.commit_group;
-	.loc	1 38 33                         // attention.py:38:33 @[ attention.py:86:51 ]
+	.loc	1 64 33                         // attention.py:64:33 @[ attention.py:114:51 ]
 	@%p9 bra 	$L__BB0_5;
 	bra.uni 	$L__BB0_4;
 $L__BB0_5:                              // %.lr.ph254
@@ -1067,7 +1067,7 @@ $L__BB0_5:                              // %.lr.ph254
 	add.s32 	%r55, %r136, %r600;
 	xor.b32 	%r601, %r598, 96;
 	add.s32 	%r56, %r136, %r601;
-	.loc	1 38 33                         // attention.py:38:33 @[ attention.py:86:51 ]
+	.loc	1 64 33                         // attention.py:64:33 @[ attention.py:114:51 ]
 	cvt.s64.s32 	%rd125, %r2;
 	cvt.u64.u32 	%rd14, %r7;
 	cvt.s64.s32 	%rd15, %r13;
@@ -1122,7 +1122,7 @@ $L__BB0_5:                              // %.lr.ph254
 $L__BB0_6:                              // %__nv_exp2f.exit
                                         // =>This Inner Loop Header: Depth=1
 	setp.lt.s64 	%p10, %rd125, %rd17;
-	.loc	1 39 27                         // attention.py:39:27 @[ attention.py:86:51 ]
+	.loc	1 65 27                         // attention.py:65:27 @[ attention.py:114:51 ]
 	add.s64 	%rd90, %rd14, %rd125;
 	add.s64 	%rd91, %rd90, 1;
 	add.s64 	%rd92, %rd90, 8;
@@ -1138,7 +1138,7 @@ $L__BB0_6:                              // %__nv_exp2f.exit
 	add.s64 	%rd102, %rd90, 48;
 	add.s64 	%rd103, %rd90, 49;
 	add.s64 	%rd104, %rd90, 56;
-	.loc	1 41 30                         // attention.py:41:30 @[ attention.py:86:51 ]
+	.loc	1 67 30                         // attention.py:67:30 @[ attention.py:114:51 ]
 	add.s64 	%rd105, %rd90, 57;
 	setp.lt.s64 	%p11, %rd90, %rd1;
 	setp.lt.s64 	%p12, %rd91, %rd1;
@@ -1156,10 +1156,10 @@ $L__BB0_6:                              // %__nv_exp2f.exit
 	setp.lt.s64 	%p24, %rd103, %rd1;
 	setp.lt.s64 	%p25, %rd104, %rd1;
 	setp.lt.s64 	%p26, %rd105, %rd1;
-	.loc	1 42 24                         // attention.py:42:24 @[ attention.py:86:51 ]
+	.loc	1 68 24                         // attention.py:68:24 @[ attention.py:114:51 ]
 	cp.async.wait_group 	0;
 	bar.sync 	0;
-	.loc	1 47 22                         // attention.py:47:22 @[ attention.py:86:51 ]
+	.loc	1 73 22                         // attention.py:73:22 @[ attention.py:114:51 ]
 	ldmatrix.sync.aligned.m8n8.x4.shared.b16 {%r617, %r618, %r641, %r642}, [%r57];
 	ldmatrix.sync.aligned.m8n8.x4.shared.b16 {%r619, %r620, %r647, %r648}, [%r58];
 	ldmatrix.sync.aligned.m8n8.x4.shared.b16 {%r621, %r622, %r653, %r654}, [%r59];
@@ -1176,7 +1176,7 @@ $L__BB0_6:                              // %__nv_exp2f.exit
 	ldmatrix.sync.aligned.m8n8.x4.shared.b16 {%r699, %r700, %r719, %r720}, [%r70];
 	ldmatrix.sync.aligned.m8n8.x4.shared.b16 {%r701, %r702, %r721, %r722}, [%r71];
 	ldmatrix.sync.aligned.m8n8.x4.shared.b16 {%r703, %r704, %r723, %r724}, [%r72];
-	.loc	1 43 24                         // attention.py:43:24 @[ attention.py:86:51 ]
+	.loc	1 69 24                         // attention.py:69:24 @[ attention.py:114:51 ]
 	ldmatrix.sync.aligned.m8n8.x4.trans.shared.b16 {%r725, %r726, %r745, %r746}, [%r73];
 	ldmatrix.sync.aligned.m8n8.x4.trans.shared.b16 {%r765, %r766, %r785, %r786}, [%r74];
 	ldmatrix.sync.aligned.m8n8.x4.trans.shared.b16 {%r731, %r732, %r751, %r752}, [%r75];
@@ -1194,14 +1194,14 @@ $L__BB0_6:                              // %__nv_exp2f.exit
 	ldmatrix.sync.aligned.m8n8.x4.trans.shared.b16 {%r743, %r744, %r763, %r764}, [%r87];
 	ldmatrix.sync.aligned.m8n8.x4.trans.shared.b16 {%r783, %r784, %r803, %r804}, [%r88];
 $L__tmp26:
-	.loc	1 74 16                         // attention.py:74:16
+	.loc	1 102 16                        // attention.py:102:16
 	ldmatrix.sync.aligned.m8n8.x4.shared.b16 {%r613, %r614, %r615, %r616}, [%r53];
 	ldmatrix.sync.aligned.m8n8.x4.shared.b16 {%r637, %r638, %r639, %r640}, [%r54];
 	ldmatrix.sync.aligned.m8n8.x4.shared.b16 {%r685, %r686, %r687, %r688}, [%r55];
 	ldmatrix.sync.aligned.m8n8.x4.shared.b16 {%r705, %r706, %r707, %r708}, [%r56];
 	mov.b32 	%r679, 0;
 $L__tmp27:
-	.loc	1 47 22                         // attention.py:47:22 @[ attention.py:86:51 ]
+	.loc	1 73 22                         // attention.py:73:22 @[ attention.py:114:51 ]
 	mov.b32 	%r633, %r679;
 	mov.b32 	%r634, %r679;
 	mov.b32 	%r635, %r679;
@@ -1329,7 +1329,7 @@ $L__tmp27:
 	// begin inline asm
 	mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32 { %r679, %r680, %r681, %r682 }, { %r705, %r706, %r707, %r708 }, { %r723, %r724 }, { %r679, %r680, %r681, %r682 };
 	// end inline asm
-	.loc	1 47 61                         // attention.py:47:61 @[ attention.py:86:51 ]
+	.loc	1 73 61                         // attention.py:73:61 @[ attention.py:114:51 ]
 	mul.f32 	%r809, %r93, %r633;
 	mul.f32 	%r810, %r93, %r634;
 	mul.f32 	%r811, %r93, %r635;
@@ -1362,7 +1362,7 @@ $L__tmp27:
 	mul.f32 	%r838, %r93, %r680;
 	mul.f32 	%r839, %r93, %r681;
 	mul.f32 	%r840, %r93, %r682;
-	.loc	1 51 52                         // attention.py:51:52 @[ attention.py:86:51 ]
+	.loc	1 77 52                         // attention.py:77:52 @[ attention.py:114:51 ]
 	setp.le.s64 	%p27, %rd90, %rd16;
 	setp.lt.s64 	%p28, %rd90, %rd16;
 	setp.le.s64 	%p29, %rd90, %rd15;
@@ -1394,7 +1394,7 @@ $L__tmp27:
 	setp.le.s64 	%p55, %rd105, %rd16;
 	setp.le.s64 	%p56, %rd104, %rd15;
 	setp.le.s64 	%p57, %rd105, %rd15;
-	.loc	1 52 35                         // attention.py:52:35 @[ attention.py:86:51 ]
+	.loc	1 78 35                         // attention.py:78:35 @[ attention.py:114:51 ]
 	selp.f32 	%r841, %r809, 0fFF800000, %p27;
 	selp.f32 	%r842, %r841, 0fFF800000, %p11;
 	selp.f32 	%r843, %r810, 0fFF800000, %p28;
@@ -1460,7 +1460,7 @@ $L__tmp27:
 	selp.f32 	%r903, %r840, 0fFF800000, %p57;
 	selp.f32 	%r904, %r903, 0fFF800000, %p26;
 $L__tmp28:
-	.loc	2 170 27                        // standard.py:170:27 @[ standard.py:191:40 @[ attention.py:53:39 @[ attention.py:86:51 ] ] ]
+	.loc	2 170 27                        // standard.py:170:27 @[ standard.py:191:40 @[ attention.py:79:39 @[ attention.py:114:51 ] ] ]
 	max.f32 	%r905, %r842, %r844;
 	max.f32 	%r906, %r846, %r848;
 	max.f32 	%r907, %r905, %r850;
@@ -1492,40 +1492,40 @@ $L__tmp28:
 	max.f32 	%r933, %r930, %r902;
 	max.f32 	%r934, %r933, %r904;
 $L__tmp29:
-	.loc	2 191 40                        // standard.py:191:40 @[ attention.py:53:39 @[ attention.py:86:51 ] ]
+	.loc	2 191 40                        // standard.py:191:40 @[ attention.py:79:39 @[ attention.py:114:51 ] ]
 	shfl.sync.bfly.b32 	%r935, %r932, 2, 31, -1;
 $L__tmp30:
-	.loc	2 170 27                        // standard.py:170:27 @[ standard.py:191:40 @[ attention.py:53:39 @[ attention.py:86:51 ] ] ]
+	.loc	2 170 27                        // standard.py:170:27 @[ standard.py:191:40 @[ attention.py:79:39 @[ attention.py:114:51 ] ] ]
 	max.f32 	%r936, %r932, %r935;
 $L__tmp31:
-	.loc	2 191 40                        // standard.py:191:40 @[ attention.py:53:39 @[ attention.py:86:51 ] ]
+	.loc	2 191 40                        // standard.py:191:40 @[ attention.py:79:39 @[ attention.py:114:51 ] ]
 	shfl.sync.bfly.b32 	%r937, %r936, 1, 31, -1;
 $L__tmp32:
-	.loc	2 170 27                        // standard.py:170:27 @[ standard.py:191:40 @[ attention.py:53:39 @[ attention.py:86:51 ] ] ]
+	.loc	2 170 27                        // standard.py:170:27 @[ standard.py:191:40 @[ attention.py:79:39 @[ attention.py:114:51 ] ] ]
 	max.f32 	%r938, %r936, %r937;
 $L__tmp33:
-	.loc	2 191 40                        // standard.py:191:40 @[ attention.py:53:39 @[ attention.py:86:51 ] ]
+	.loc	2 191 40                        // standard.py:191:40 @[ attention.py:79:39 @[ attention.py:114:51 ] ]
 	shfl.sync.bfly.b32 	%r939, %r934, 2, 31, -1;
 $L__tmp34:
-	.loc	2 170 27                        // standard.py:170:27 @[ standard.py:191:40 @[ attention.py:53:39 @[ attention.py:86:51 ] ] ]
+	.loc	2 170 27                        // standard.py:170:27 @[ standard.py:191:40 @[ attention.py:79:39 @[ attention.py:114:51 ] ] ]
 	max.f32 	%r940, %r934, %r939;
 $L__tmp35:
-	.loc	2 191 40                        // standard.py:191:40 @[ attention.py:53:39 @[ attention.py:86:51 ] ]
+	.loc	2 191 40                        // standard.py:191:40 @[ attention.py:79:39 @[ attention.py:114:51 ] ]
 	shfl.sync.bfly.b32 	%r941, %r940, 1, 31, -1;
 $L__tmp36:
-	.loc	2 170 27                        // standard.py:170:27 @[ standard.py:191:40 @[ attention.py:53:39 @[ attention.py:86:51 ] ] ]
+	.loc	2 170 27                        // standard.py:170:27 @[ standard.py:191:40 @[ attention.py:79:39 @[ attention.py:114:51 ] ] ]
 	max.f32 	%r942, %r940, %r941;
 $L__tmp37:
-	.loc	1 53 32                         // attention.py:53:32 @[ attention.py:86:51 ]
+	.loc	1 79 32                         // attention.py:79:32 @[ attention.py:114:51 ]
 	max.f32 	%r89, %r1161, %r938;
 	max.f32 	%r90, %r1162, %r942;
-	.loc	1 54 30                         // attention.py:54:30 @[ attention.py:86:51 ]
+	.loc	1 80 30                         // attention.py:80:30 @[ attention.py:114:51 ]
 	sub.f32 	%r943, %r1161, %r89;
 	sub.f32 	%r944, %r1162, %r90;
-	.loc	1 54 24                         // attention.py:54:24 @[ attention.py:86:51 ]
+	.loc	1 80 24                         // attention.py:80:24 @[ attention.py:114:51 ]
 	ex2.approx.ftz.f32 	%r945, %r943;
 	ex2.approx.ftz.f32 	%r946, %r944;
-	.loc	1 55 24                         // attention.py:55:24 @[ attention.py:86:51 ]
+	.loc	1 81 24                         // attention.py:81:24 @[ attention.py:114:51 ]
 	sub.f32 	%r947, %r842, %r89;
 	sub.f32 	%r948, %r844, %r89;
 	sub.f32 	%r949, %r846, %r90;
@@ -1558,7 +1558,7 @@ $L__tmp37:
 	sub.f32 	%r976, %r900, %r89;
 	sub.f32 	%r977, %r902, %r90;
 	sub.f32 	%r978, %r904, %r90;
-	.loc	1 55 20                         // attention.py:55:20 @[ attention.py:86:51 ]
+	.loc	1 81 20                         // attention.py:81:20 @[ attention.py:114:51 ]
 	ex2.approx.ftz.f32 	%r979, %r947;
 	ex2.approx.ftz.f32 	%r980, %r948;
 	ex2.approx.ftz.f32 	%r981, %r949;
@@ -1592,7 +1592,7 @@ $L__tmp37:
 	ex2.approx.ftz.f32 	%r1009, %r977;
 	ex2.approx.ftz.f32 	%r1010, %r978;
 $L__tmp38:
-	.loc	2 263 15                        // standard.py:263:15 @[ standard.py:293:36 @[ attention.py:56:35 @[ attention.py:86:51 ] ] ]
+	.loc	2 263 15                        // standard.py:263:15 @[ standard.py:293:36 @[ attention.py:82:35 @[ attention.py:114:51 ] ] ]
 	add.f32 	%r1011, %r979, %r980;
 	add.f32 	%r1012, %r981, %r982;
 	add.f32 	%r1013, %r1011, %r983;
@@ -1624,34 +1624,34 @@ $L__tmp38:
 	add.f32 	%r1039, %r1036, %r1009;
 	add.f32 	%r1040, %r1039, %r1010;
 $L__tmp39:
-	.loc	2 293 36                        // standard.py:293:36 @[ attention.py:56:35 @[ attention.py:86:51 ] ]
+	.loc	2 293 36                        // standard.py:293:36 @[ attention.py:82:35 @[ attention.py:114:51 ] ]
 	shfl.sync.bfly.b32 	%r1041, %r1038, 2, 31, -1;
 $L__tmp40:
-	.loc	2 263 15                        // standard.py:263:15 @[ standard.py:293:36 @[ attention.py:56:35 @[ attention.py:86:51 ] ] ]
+	.loc	2 263 15                        // standard.py:263:15 @[ standard.py:293:36 @[ attention.py:82:35 @[ attention.py:114:51 ] ] ]
 	add.f32 	%r1042, %r1038, %r1041;
 $L__tmp41:
-	.loc	2 293 36                        // standard.py:293:36 @[ attention.py:56:35 @[ attention.py:86:51 ] ]
+	.loc	2 293 36                        // standard.py:293:36 @[ attention.py:82:35 @[ attention.py:114:51 ] ]
 	shfl.sync.bfly.b32 	%r1043, %r1042, 1, 31, -1;
 $L__tmp42:
-	.loc	2 263 15                        // standard.py:263:15 @[ standard.py:293:36 @[ attention.py:56:35 @[ attention.py:86:51 ] ] ]
+	.loc	2 263 15                        // standard.py:263:15 @[ standard.py:293:36 @[ attention.py:82:35 @[ attention.py:114:51 ] ] ]
 	add.f32 	%r1044, %r1042, %r1043;
 $L__tmp43:
-	.loc	2 293 36                        // standard.py:293:36 @[ attention.py:56:35 @[ attention.py:86:51 ] ]
+	.loc	2 293 36                        // standard.py:293:36 @[ attention.py:82:35 @[ attention.py:114:51 ] ]
 	shfl.sync.bfly.b32 	%r1045, %r1040, 2, 31, -1;
 $L__tmp44:
-	.loc	2 263 15                        // standard.py:263:15 @[ standard.py:293:36 @[ attention.py:56:35 @[ attention.py:86:51 ] ] ]
+	.loc	2 263 15                        // standard.py:263:15 @[ standard.py:293:36 @[ attention.py:82:35 @[ attention.py:114:51 ] ] ]
 	add.f32 	%r1046, %r1040, %r1045;
 $L__tmp45:
-	.loc	2 293 36                        // standard.py:293:36 @[ attention.py:56:35 @[ attention.py:86:51 ] ]
+	.loc	2 293 36                        // standard.py:293:36 @[ attention.py:82:35 @[ attention.py:114:51 ] ]
 	shfl.sync.bfly.b32 	%r1047, %r1046, 1, 31, -1;
 $L__tmp46:
-	.loc	2 263 15                        // standard.py:263:15 @[ standard.py:293:36 @[ attention.py:56:35 @[ attention.py:86:51 ] ] ]
+	.loc	2 263 15                        // standard.py:263:15 @[ standard.py:293:36 @[ attention.py:82:35 @[ attention.py:114:51 ] ] ]
 	add.f32 	%r1048, %r1046, %r1047;
 $L__tmp47:
-	.loc	1 56 28                         // attention.py:56:28 @[ attention.py:86:51 ]
+	.loc	1 82 28                         // attention.py:82:28 @[ attention.py:114:51 ]
 	fma.rn.f32 	%r1159, %r1159, %r945, %r1044;
 	fma.rn.f32 	%r1160, %r1160, %r946, %r1048;
-	.loc	1 57 20                         // attention.py:57:20 @[ attention.py:86:51 ]
+	.loc	1 83 20                         // attention.py:83:20 @[ attention.py:114:51 ]
 	mul.f32 	%r303, %r303, %r945;
 	mul.f32 	%r304, %r304, %r945;
 	mul.f32 	%r305, %r305, %r946;
@@ -1684,7 +1684,7 @@ $L__tmp47:
 	mul.f32 	%r350, %r350, %r945;
 	mul.f32 	%r351, %r351, %r946;
 	mul.f32 	%r352, %r352, %r946;
-	.loc	1 58 26                         // attention.py:58:26 @[ attention.py:86:51 ]
+	.loc	1 84 26                         // attention.py:84:26 @[ attention.py:114:51 ]
 	cvt.rn.f16x2.f32 	%r727, %r980, %r979;
 	cvt.rn.f16x2.f32 	%r728, %r982, %r981;
 	cvt.rn.f16x2.f32 	%r729, %r984, %r983;
@@ -1701,7 +1701,7 @@ $L__tmp47:
 	cvt.rn.f16x2.f32 	%r788, %r1006, %r1005;
 	cvt.rn.f16x2.f32 	%r789, %r1008, %r1007;
 	cvt.rn.f16x2.f32 	%r790, %r1010, %r1009;
-	.loc	1 58 39                         // attention.py:58:39 @[ attention.py:86:51 ]
+	.loc	1 84 39                         // attention.py:84:39 @[ attention.py:114:51 ]
 	// begin inline asm
 	mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32 { %r303, %r304, %r305, %r306 }, { %r727, %r728, %r729, %r730 }, { %r725, %r726 }, { %r303, %r304, %r305, %r306 };
 	// end inline asm
@@ -1798,26 +1798,26 @@ $L__tmp47:
 	// begin inline asm
 	mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32 { %r349, %r350, %r351, %r352 }, { %r787, %r788, %r789, %r790 }, { %r803, %r804 }, { %r349, %r350, %r351, %r352 };
 	// end inline asm
-	.loc	1 38 33                         // attention.py:38:33 @[ attention.py:86:51 ]
+	.loc	1 64 33                         // attention.py:64:33 @[ attention.py:114:51 ]
 	add.s64 	%rd20, %rd125, 64;
-	.loc	1 39 27                         // attention.py:39:27 @[ attention.py:86:51 ]
+	.loc	1 65 27                         // attention.py:65:27 @[ attention.py:114:51 ]
 	add.s64 	%rd106, %rd18, %rd125;
 	add.s64 	%rd107, %rd106, 64;
 	add.s64 	%rd108, %rd106, 80;
 	add.s64 	%rd109, %rd106, 96;
-	.loc	1 41 30                         // attention.py:41:30 @[ attention.py:86:51 ]
+	.loc	1 67 30                         // attention.py:67:30 @[ attention.py:114:51 ]
 	add.s64 	%rd110, %rd106, 112;
 	setp.lt.s64 	%p58, %rd107, %rd1;
 	setp.lt.s64 	%p59, %rd108, %rd1;
 	setp.lt.s64 	%p60, %rd109, %rd1;
 	setp.lt.s64 	%p61, %rd110, %rd1;
-	.loc	1 42 51                         // attention.py:42:51 @[ attention.py:86:51 ]
+	.loc	1 68 51                         // attention.py:68:51 @[ attention.py:114:51 ]
 	add.s32 	%r91, %r1163, 4096;
 	add.s32 	%r1049, %r1163, 5120;
 	add.s32 	%r1050, %r1163, 6144;
-	.loc	1 42 33                         // attention.py:42:33 @[ attention.py:86:51 ]
+	.loc	1 68 33                         // attention.py:68:33 @[ attention.py:114:51 ]
 	add.s32 	%r1051, %r1163, 7168;
-	.loc	1 42 55                         // attention.py:42:55 @[ attention.py:86:51 ]
+	.loc	1 68 55                         // attention.py:68:55 @[ attention.py:114:51 ]
 	mul.wide.s32 	%rd111, %r91, 2;
 	add.s64 	%rd82, %rd10, %rd111;
 	mul.wide.s32 	%rd112, %r1049, 2;
@@ -1826,7 +1826,7 @@ $L__tmp47:
 	add.s64 	%rd84, %rd10, %rd113;
 	mul.wide.s32 	%rd114, %r1051, 2;
 	add.s64 	%rd85, %rd10, %rd114;
-	.loc	1 42 24                         // attention.py:42:24 @[ attention.py:86:51 ]
+	.loc	1 68 24                         // attention.py:68:24 @[ attention.py:114:51 ]
 	bar.sync 	0;
 	selp.b32 	%r1052, 16, 0, %p58;
 	selp.b32 	%r805, %r1052, 0, %p10;
@@ -1849,12 +1849,12 @@ $L__tmp47:
 	cp.async.cg.shared.global [ %r115 + 0 ], [ %rd85 + 0 ], 0x10, %r808;
 	// end inline asm
 	cp.async.commit_group;
-	.loc	1 43 55                         // attention.py:43:55 @[ attention.py:86:51 ]
+	.loc	1 69 55                         // attention.py:69:55 @[ attention.py:114:51 ]
 	add.s64 	%rd86, %rd11, %rd111;
 	add.s64 	%rd87, %rd11, %rd112;
 	add.s64 	%rd88, %rd11, %rd113;
 	add.s64 	%rd89, %rd11, %rd114;
-	.loc	1 43 24                         // attention.py:43:24 @[ attention.py:86:51 ]
+	.loc	1 69 24                         // attention.py:69:24 @[ attention.py:114:51 ]
 	// begin inline asm
 	cp.async.cg.shared.global [ %r116 + 0 ], [ %rd86 + 0 ], 0x10, %r805;
 	// end inline asm
@@ -1868,7 +1868,7 @@ $L__tmp47:
 	cp.async.cg.shared.global [ %r119 + 0 ], [ %rd89 + 0 ], 0x10, %r808;
 	// end inline asm
 	cp.async.commit_group;
-	.loc	1 38 33                         // attention.py:38:33 @[ attention.py:86:51 ]
+	.loc	1 64 33                         // attention.py:64:33 @[ attention.py:114:51 ]
 	setp.lt.s64 	%p62, %rd20, %rd19;
 	mov.b32 	%r1163, %r91;
 	mov.b64 	%rd125, %rd20;
@@ -1880,11 +1880,11 @@ $L__BB0_4:                              // %._crit_edge.._crit_edge255_crit_edge
 	.loc	1 0 33                          // attention.py:0:33
 	and.b32 	%r1164, %r3, 16;
 $L__BB0_7:                              // %._crit_edge255
-	.loc	1 38 33                         // attention.py:38:33 @[ attention.py:86:51 ]
+	.loc	1 64 33                         // attention.py:64:33 @[ attention.py:114:51 ]
 	cp.async.wait_group 	0;
 	bar.sync 	0;
 $L__tmp48:
-	.loc	1 90 16                         // attention.py:90:16
+	.loc	1 118 16                        // attention.py:118:16
 	div.full.f32 	%r1072, %r303, %r1159;
 	div.full.f32 	%r1073, %r304, %r1159;
 	div.full.f32 	%r1074, %r305, %r1160;
@@ -1917,19 +1917,19 @@ $L__tmp48:
 	div.full.f32 	%r1101, %r350, %r1159;
 	div.full.f32 	%r1102, %r351, %r1160;
 	div.full.f32 	%r1103, %r352, %r1160;
-	.loc	1 91 21                         // attention.py:91:21
+	.loc	1 119 21                        // attention.py:119:21
 	add.s64 	%rd119, %rd21, %rd38;
-	.loc	1 91 28                         // attention.py:91:28
+	.loc	1 119 28                        // attention.py:119:28
 	add.s64 	%rd120, %rd119, %rd69;
 	add.s64 	%rd121, %rd119, %rd71;
 	add.s64 	%rd122, %rd119, %rd73;
 	add.s64 	%rd123, %rd119, %rd75;
-	.loc	1 91 50                         // attention.py:91:50
+	.loc	1 119 50                        // attention.py:119:50
 	add.s64 	%rd115, %rd120, %rd77;
 	add.s64 	%rd116, %rd121, %rd77;
 	add.s64 	%rd117, %rd122, %rd77;
 	add.s64 	%rd118, %rd123, %rd77;
-	.loc	1 91 74                         // attention.py:91:74
+	.loc	1 119 74                        // attention.py:119:74
 	cvt.rn.f16x2.f32 	%r1104, %r1073, %r1072;
 	cvt.rn.f16x2.f32 	%r1105, %r1075, %r1074;
 	cvt.rn.f16x2.f32 	%r1106, %r1077, %r1076;
@@ -1946,7 +1946,7 @@ $L__tmp48:
 	cvt.rn.f16x2.f32 	%r1117, %r1099, %r1098;
 	cvt.rn.f16x2.f32 	%r1118, %r1101, %r1100;
 	cvt.rn.f16x2.f32 	%r1119, %r1103, %r1102;
-	.loc	1 91 67                         // attention.py:91:67
+	.loc	1 119 67                        // attention.py:119:67
 	shl.b32 	%r1120, %r5, 4;
 	and.b32 	%r1121, %r3, 1;
 	shl.b32 	%r1122, %r1121, 5;
@@ -2000,13 +2000,13 @@ $L__tmp48:
 	// begin inline asm
 	@%p4 st.global.v4.b32 [ %rd118 + 0 ], { %r1068, %r1069, %r1070, %r1071 };
 	// end inline asm
-	.loc	1 91 4                          // attention.py:91:4
+	.loc	1 119 4                         // attention.py:119:4
 	ret;
 $L__tmp49:
 $L__func_end0:
                                         // -- End function
 }
-	.file	1 "/scratch/rs2310/kf-b/src/kernelforge/ops/triton/attention.py"
+	.file	1 "/scratch/rs2310/kernelforge/src/kernelforge/ops/triton/attention.py"
 	.file	2 "/scratch/rs2310/kernelforge/.venv/lib/python3.11/site-packages/triton/language/standard.py"
 	.section	.debug_abbrev
 	{
@@ -2100,12 +2100,12 @@ $L__func_end0:
 	}
 	.section	.debug_info
 	{
-.b32 365                                // Length of Unit
+.b32 372                                // Length of Unit
 .b8 2                                   // DWARF version number
 .b8 0
 .b32 .debug_abbrev                      // Offset Into Abbrev. Section
 .b8 8                                   // Address Size (in bytes)
-.b8 1                                   // Abbrev [1] 0xb:0x166 DW_TAG_compile_unit
+.b8 1                                   // Abbrev [1] 0xb:0x16d DW_TAG_compile_unit
 .b8 116                                 // DW_AT_producer
 .b8 114
 .b8 105
@@ -2146,9 +2146,16 @@ $L__func_end0:
 .b8 48
 .b8 47
 .b8 107
+.b8 101
+.b8 114
+.b8 110
+.b8 101
+.b8 108
 .b8 102
-.b8 45
-.b8 98
+.b8 111
+.b8 114
+.b8 103
+.b8 101
 .b8 47
 .b8 115
 .b8 114
@@ -2177,7 +2184,7 @@ $L__func_end0:
 .b8 111
 .b8 110
 .b8 0
-.b8 2                                   // Abbrev [2] 0x56:0xc DW_TAG_subprogram
+.b8 2                                   // Abbrev [2] 0x5d:0xc DW_TAG_subprogram
 .b8 95                                  // DW_AT_name
 .b8 97
 .b8 116
@@ -2189,41 +2196,41 @@ $L__func_end0:
 .b8 100
 .b8 0
 .b8 1                                   // DW_AT_inline
-.b8 3                                   // Abbrev [3] 0x62:0x10e DW_TAG_subprogram
+.b8 3                                   // Abbrev [3] 0x69:0x10e DW_TAG_subprogram
 .b64 $L__func_begin0                    // DW_AT_low_pc
 .b64 $L__func_end0                      // DW_AT_high_pc
-.b32 86                                 // DW_AT_abstract_origin
-.b8 4                                   // Abbrev [4] 0x77:0x7c DW_TAG_inlined_subroutine
-.b32 86                                 // DW_AT_abstract_origin
+.b32 93                                 // DW_AT_abstract_origin
+.b8 4                                   // Abbrev [4] 0x7e:0x7c DW_TAG_inlined_subroutine
+.b32 93                                 // DW_AT_abstract_origin
 .b64 $L__tmp1                           // DW_AT_low_pc
 .b64 $L__tmp24                          // DW_AT_high_pc
 .b8 1                                   // DW_AT_call_file
-.b8 83                                  // DW_AT_call_line
+.b8 111                                 // DW_AT_call_line
 .b8 52                                  // DW_AT_call_column
-.b8 4                                   // Abbrev [4] 0x8f:0x31 DW_TAG_inlined_subroutine
-.b32 86                                 // DW_AT_abstract_origin
+.b8 4                                   // Abbrev [4] 0x96:0x31 DW_TAG_inlined_subroutine
+.b32 93                                 // DW_AT_abstract_origin
 .b64 $L__tmp4                           // DW_AT_low_pc
 .b64 $L__tmp13                          // DW_AT_high_pc
 .b8 1                                   // DW_AT_call_file
-.b8 53                                  // DW_AT_call_line
+.b8 79                                  // DW_AT_call_line
 .b8 39                                  // DW_AT_call_column
-.b8 5                                   // Abbrev [5] 0xa7:0x18 DW_TAG_inlined_subroutine
-.b32 86                                 // DW_AT_abstract_origin
+.b8 5                                   // Abbrev [5] 0xae:0x18 DW_TAG_inlined_subroutine
+.b32 93                                 // DW_AT_abstract_origin
 .b64 $L__tmp4                           // DW_AT_low_pc
 .b64 $L__tmp13                          // DW_AT_high_pc
 .b8 2                                   // DW_AT_call_file
 .b8 191                                 // DW_AT_call_line
 .b8 40                                  // DW_AT_call_column
 .b8 0                                   // End Of Children Mark
-.b8 4                                   // Abbrev [4] 0xc0:0x32 DW_TAG_inlined_subroutine
-.b32 86                                 // DW_AT_abstract_origin
+.b8 4                                   // Abbrev [4] 0xc7:0x32 DW_TAG_inlined_subroutine
+.b32 93                                 // DW_AT_abstract_origin
 .b64 $L__tmp14                          // DW_AT_low_pc
 .b64 $L__tmp23                          // DW_AT_high_pc
 .b8 1                                   // DW_AT_call_file
-.b8 56                                  // DW_AT_call_line
+.b8 82                                  // DW_AT_call_line
 .b8 35                                  // DW_AT_call_column
-.b8 6                                   // Abbrev [6] 0xd8:0x19 DW_TAG_inlined_subroutine
-.b32 86                                 // DW_AT_abstract_origin
+.b8 6                                   // Abbrev [6] 0xdf:0x19 DW_TAG_inlined_subroutine
+.b32 93                                 // DW_AT_abstract_origin
 .b64 $L__tmp14                          // DW_AT_low_pc
 .b64 $L__tmp23                          // DW_AT_high_pc
 .b8 2                                   // DW_AT_call_file
@@ -2232,37 +2239,37 @@ $L__func_end0:
 .b8 36                                  // DW_AT_call_column
 .b8 0                                   // End Of Children Mark
 .b8 0                                   // End Of Children Mark
-.b8 4                                   // Abbrev [4] 0xf3:0x7c DW_TAG_inlined_subroutine
-.b32 86                                 // DW_AT_abstract_origin
+.b8 4                                   // Abbrev [4] 0xfa:0x7c DW_TAG_inlined_subroutine
+.b32 93                                 // DW_AT_abstract_origin
 .b64 $L__tmp25                          // DW_AT_low_pc
 .b64 $L__tmp48                          // DW_AT_high_pc
 .b8 1                                   // DW_AT_call_file
-.b8 86                                  // DW_AT_call_line
+.b8 114                                 // DW_AT_call_line
 .b8 51                                  // DW_AT_call_column
-.b8 4                                   // Abbrev [4] 0x10b:0x31 DW_TAG_inlined_subroutine
-.b32 86                                 // DW_AT_abstract_origin
+.b8 4                                   // Abbrev [4] 0x112:0x31 DW_TAG_inlined_subroutine
+.b32 93                                 // DW_AT_abstract_origin
 .b64 $L__tmp28                          // DW_AT_low_pc
 .b64 $L__tmp37                          // DW_AT_high_pc
 .b8 1                                   // DW_AT_call_file
-.b8 53                                  // DW_AT_call_line
+.b8 79                                  // DW_AT_call_line
 .b8 39                                  // DW_AT_call_column
-.b8 5                                   // Abbrev [5] 0x123:0x18 DW_TAG_inlined_subroutine
-.b32 86                                 // DW_AT_abstract_origin
+.b8 5                                   // Abbrev [5] 0x12a:0x18 DW_TAG_inlined_subroutine
+.b32 93                                 // DW_AT_abstract_origin
 .b64 $L__tmp28                          // DW_AT_low_pc
 .b64 $L__tmp37                          // DW_AT_high_pc
 .b8 2                                   // DW_AT_call_file
 .b8 191                                 // DW_AT_call_line
 .b8 40                                  // DW_AT_call_column
 .b8 0                                   // End Of Children Mark
-.b8 4                                   // Abbrev [4] 0x13c:0x32 DW_TAG_inlined_subroutine
-.b32 86                                 // DW_AT_abstract_origin
+.b8 4                                   // Abbrev [4] 0x143:0x32 DW_TAG_inlined_subroutine
+.b32 93                                 // DW_AT_abstract_origin
 .b64 $L__tmp38                          // DW_AT_low_pc
 .b64 $L__tmp47                          // DW_AT_high_pc
 .b8 1                                   // DW_AT_call_file
-.b8 56                                  // DW_AT_call_line
+.b8 82                                  // DW_AT_call_line
 .b8 35                                  // DW_AT_call_column
-.b8 6                                   // Abbrev [6] 0x154:0x19 DW_TAG_inlined_subroutine
-.b32 86                                 // DW_AT_abstract_origin
+.b8 6                                   // Abbrev [6] 0x15b:0x19 DW_TAG_inlined_subroutine
+.b32 93                                 // DW_AT_abstract_origin
 .b64 $L__tmp38                          // DW_AT_low_pc
 .b64 $L__tmp47                          // DW_AT_high_pc
 .b8 2                                   // DW_AT_call_file

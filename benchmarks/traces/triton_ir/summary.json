@@ -1,10 +1,10 @@
 {
   "triton": "3.6.0",
   "torch": "2.11.0+cu128",
-  "device": "NVIDIA L40S",
+  "device": "NVIDIA A100-PCIE-40GB",
   "capability": [
     8,
-    9
+    0
   ],
   "kernels": {
     "matmul_fp16": {
@@ -62,8 +62,8 @@
         "fma_f32": 1024,
         "ex2_approx": 0
       },
-      "n_regs": 96,
-      "n_spills": 2,
+      "n_regs": 128,
+      "n_spills": 0,
       "shared_bytes": 49152,
       "num_warps": 4,
       "num_stages": 4,
@@ -173,7 +173,7 @@
         "fma_f32": 1024,
         "ex2_approx": 0
       },
-      "n_regs": 188,
+      "n_regs": 198,
       "n_spills": 0,
       "shared_bytes": 16384,
       "num_warps": 4,

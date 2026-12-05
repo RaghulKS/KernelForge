@@ -37,12 +37,12 @@ def block_torch(x, p, heads):
     return h + F.gelu(F.rms_norm(h, (d,), p["n2"]) @ p["w1"]) @ p["w2"]
 
 
-def block_kf(x, p, heads, backend, mm_kw=None):
+def block_kf(x, p, heads, backend, mm_kw=None, attn_kw=None):
     mm = lambda a, w: kf.matmul(a.reshape(-1, a.shape[-1]).contiguous(), w, backend=backend, **(mm_kw or {}))
     b, n, d = x.shape
     qkv = mm(kf.rms_norm(x, p["n1"], backend=backend), p["wqkv"]).view(b, n, 3, heads, d // heads)
     q, k, v = (t.contiguous() for t in qkv.permute(2, 0, 3, 1, 4))
-    a = kf.attention(q, k, v, causal=True, backend=backend).transpose(1, 2).reshape(b, n, d)
+    a = kf.attention(q, k, v, causal=True, backend=backend, **(attn_kw or {})).transpose(1, 2).reshape(b, n, d)
     # fused: h = x + attn_out ; y = RMSNorm(h)  (one kernel instead of add + norm)
     y, h = kf.add_rms_norm(mm(a, p["wo"]).view(b, n, d), x, p["n2"], backend=backend)
     return h + mm(F.gelu(mm(y, p["w1"])), p["w2"]).view(b, n, d)
@@ -85,13 +85,16 @@ def main():
     torch.backends.cuda.matmul.allow_tf32 = False
     p = make_params(args.d, 4 * args.d, dtype, "cuda")
     x = torch.randn(1, args.tokens, args.d, device="cuda", dtype=dtype)
-    mm_kw = {"variant": "wmma"} if args.backend == "cuda" and dtype != torch.float32 else (
-        {"variant": "regblock"} if args.backend == "cuda" else {})
+    # cuda backend: best measured variant per dtype -- mma_pipe (cp.async + mma.sync, sm_80+) for fp16/bf16,
+    # regblock (register-blocked FFMA) for fp32
+    tc = "mma_pipe" if torch.cuda.get_device_capability() >= (8, 0) else "wmma"
+    mm_kw = ({"variant": tc if dtype != torch.float32 else "regblock"} if args.backend == "cuda" else {})
+    attn_kw = {"variant": "wmma"} if args.backend == "cuda" and dtype != torch.float32 else {}
     with torch.no_grad():
-        ref, out = block_torch(x, p, args.heads), block_kf(x, p, args.heads, args.backend, mm_kw)
+        ref, out = block_torch(x, p, args.heads), block_kf(x, p, args.heads, args.backend, mm_kw, attn_kw)
         err = ((out.float() - ref.float()).norm() / ref.float().norm()).item()
         t_ref = bench(lambda: block_torch(x, p, args.heads))
-        t_kf = bench(lambda: block_kf(x, p, args.heads, args.backend, mm_kw))
+        t_kf = bench(lambda: block_kf(x, p, args.heads, args.backend, mm_kw, attn_kw))
     g_ref, g_kf = mlp_train_step(x, p, "torch"), mlp_train_step(x, p, args.backend)
     gerr = max(((a.float() - b.float()).norm() / b.float().norm()).item() for a, b in zip(g_kf, g_ref, strict=True))
     print(f"inference block  torch {t_ref:.3f} ms | kernelforge[{args.backend}] {t_kf:.3f} ms | rel-L2 err {err:.2e}")
