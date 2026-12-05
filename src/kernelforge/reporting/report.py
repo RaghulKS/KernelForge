@@ -167,6 +167,12 @@ def t_numerics(D: Data) -> Table | None:
 
 def t_ncu(D: Data) -> Table | None:
     if not D.ncu:
+        ks = plots.occ_rows(D)
+        if ks:
+            cols = ["name", "block_threads", "regs_per_thread", "total_smem_bytes", "local_bytes_per_thread",
+                    "active_blocks_per_sm", "theoretical_occupancy"]
+            return cols, [[k["name"] if c == "name" else (round(k[c], 3) if c == "theoretical_occupancy" else k[c])
+                           for c in cols] for k in ks]
         return None
     cols = ["profile", "kernel", "duration_us", "achieved_occupancy_pct", "theoretical_occupancy_pct",
             "registers_per_thread", "smem_static_bytes", "smem_dynamic_bytes", "dram_throughput_pct",
@@ -226,7 +232,8 @@ SECTIONS = [
     ("microbench", "Microbenchmarks: logical bandwidth", "Buffers larger than 4x L2 only (smaller sizes are "
      "L2-resident and not DRAM bandwidth). Real hardware traffic may differ from logical bytes.",
      plots.microbench_bandwidth, t_microbench),
-    ("ncu", "Occupancy and registers (Nsight Compute)", "Hardware-counter values from ncu; not a latency benchmark.",
+    ("ncu", "Occupancy and registers", "Nsight Compute values when counters are permitted; otherwise THEORETICAL occupancy "
+     "from the CUDA occupancy API + ptxas registers (ncu counters are blocked on Amarel: ERR_NVGPUCTRPERM).",
      plots.ncu_occupancy, t_ncu),
     ("roofline", "Roofline", "Attainable = min(peak, AI x DRAM bandwidth) with the precision-appropriate ceiling "
      "(FP32 CUDA-core vs tensor-core). AI is a logical estimate unless marked hardware-counter.", plots.roofline,

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 from collections import defaultdict
 from pathlib import Path
@@ -12,6 +13,8 @@ from ..hardware import PeakSpec, lookup_peaks
 
 KEY_FIELDS = ("suite", "op", "impl", "dtype", "shape_str", "causal", "kind", "direction", "memory", "non_blocking",
               "bench", "variant", "mode", "streams", "stride", "offset", "n", "bytes", "chunks", "k", "tf32")
+
+SIDE_DIRS = {"optimization", "experiments", "integration"}
 
 FAMILY_COLORS = {"torch": "#257de0", "cuda": "#f47230", "triton": "#00b894", "reference": "#666666",
                  "other": "#6a4ce2"}  # validated categorical slots 1,2,3 + neutral gray (references/palette.md)
@@ -49,6 +52,7 @@ class Data:
         for r in self.rows:
             self.by_suite[r.get("suite") or "unknown"].append(r)
         self.ncu = ncu or []
+        self.occ: list[dict] = []
         impls = sorted({r["impl"] for r in self.rows if r.get("impl")})
         seen: dict[str, int] = defaultdict(int)
         self._style = {}
@@ -75,7 +79,8 @@ class Data:
         c: dict[str, int] = defaultdict(int)
         for r in self.ok(suite):
             c[self.gpu(r)] += 1
-        return max(c, key=c.get) if c else None
+        pref = os.environ.get("KF_PRIMARY_GPU", "l40s")  # the GPU with the full benchmark campaign
+        return pref if pref in c else (max(c, key=c.get) if c else None)
 
     def gpu_name(self, slug: str | None) -> str:
         for r in self.rows:
@@ -97,6 +102,8 @@ def _file_ids(path: Path) -> tuple[str, str]:
 def load_results(results_dir: Path) -> list[dict]:
     rows: list[dict] = []
     for p in sorted(Path(results_dir).rglob("*.jsonl")):
+        if p.parent.name in SIDE_DIRS:  # ad-hoc experiment formats, documented in docs/optimization-log*.md
+            continue
         slug, run = _file_ids(p)
         suite = p.parent.name
         for r in read_jsonl(p):
@@ -124,6 +131,17 @@ def load_ncu(traces_dir: Path) -> list[dict]:
     return out
 
 
+def load_occupancy(traces_dir: Path) -> list[dict]:
+    """Theoretical occupancy per launched CUDA kernel instance (CUDA occupancy API; scripts/profiling/occupancy_report.py)."""
+    out = []
+    for p in sorted((Path(traces_dir) / "occupancy").glob("*.json")):
+        d = json.loads(p.read_text())
+        out += [{**k, "gpu_slug": d.get("gpu_slug", p.stem)} for k in d.get("kernels", [])]
+    return out
+
+
 def load(results_dir: Path, traces_dir: Path | None = None) -> Data:
     traces = traces_dir or Path(results_dir).parent / "traces"
-    return Data(load_results(results_dir), load_ncu(traces))
+    D = Data(load_results(results_dir), load_ncu(traces))
+    D.occ = load_occupancy(traces)
+    return D

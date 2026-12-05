@@ -6,6 +6,7 @@ plots, markers/linestyles disambiguate variants within a family so identity is n
 from __future__ import annotations
 
 import math
+import re
 from collections import defaultdict
 
 import matplotlib
@@ -408,7 +409,7 @@ def microbench_bandwidth(D: Data):
 def ncu_occupancy(D: Data):
     ks = [k for k in D.ncu if k.get("achieved_occupancy_pct") is not None or k.get("registers_per_thread") is not None]
     if not ks:
-        return None
+        return occupancy_api(D)
     labs = [f"{k['profile']}\n{str(k.get('kernel'))[:28]}" for k in ks]
     fig, (a1, a2) = plt.subplots(1, 2, figsize=(11, 4.2), dpi=110)
     x = range(len(ks))
@@ -422,6 +423,37 @@ def ncu_occupancy(D: Data):
     a2.bar(list(x), [k.get("registers_per_thread") or 0 for k in ks], 0.5, color=FAMILY_COLORS["triton"])
     a2.set_xticks(list(x), labs, rotation=30, ha="right", fontsize=6)
     _ax(a2, "registers per thread", "", "registers")
+    fig.tight_layout()
+    return fig
+
+
+def occ_rows(D: Data) -> list[dict]:
+    """One representative instance per kernel (max block size) on the primary GPU, from the occupancy API."""
+    if not D.occ:
+        return []
+    gpu = "l40s" if any(k["gpu_slug"] == "l40s" for k in D.occ) else D.occ[0]["gpu_slug"]
+    best: dict[str, dict] = {}
+    for k in D.occ:
+        if k["gpu_slug"] != gpu:
+            continue
+        m = re.search(r"(\w+_kernel)<([^,>]+)", k["kernel"])
+        name = f"{m.group(1)}<{m.group(2).replace('__nv_bfloat16', 'bf16').replace('__half', 'fp16')}>" if m else k["kernel"][:40]
+        if name not in best or k["regs_per_thread"] > best[name]["regs_per_thread"]:
+            best[name] = {**k, "name": name}
+    return sorted(best.values(), key=lambda k: k["theoretical_occupancy"])
+
+
+def occupancy_api(D: Data):
+    ks = occ_rows(D)
+    if not ks:
+        return None
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(12, 0.22 * len(ks) + 1.6), dpi=110, sharey=True)
+    y = range(len(ks))
+    a1.barh(list(y), [100 * k["theoretical_occupancy"] for k in ks], color=FAMILY_COLORS["cuda"])
+    a1.set_yticks(list(y), [k["name"] for k in ks], fontsize=6)
+    _ax(a1, f"theoretical occupancy ({ks[0]['gpu_slug']}, CUDA occupancy API; not achieved)", "% of max warps/SM", "")
+    a2.barh(list(y), [k["regs_per_thread"] for k in ks], color=FAMILY_COLORS["reference"])
+    _ax(a2, "registers per thread (ptxas)", "registers", "")
     fig.tight_layout()
     return fig
 
