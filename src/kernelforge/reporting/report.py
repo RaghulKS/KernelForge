@@ -7,6 +7,7 @@ placeholder "PENDING — no measured data"; nothing is simulated, interpolated o
 from __future__ import annotations
 
 import html
+import statistics
 from collections import Counter, defaultdict
 from pathlib import Path
 
@@ -252,23 +253,33 @@ def _table_html(tid: str, tbl: Table) -> str:
 
 
 def _headlines(D: Data) -> list[str]:
+    """Per-GPU headlines; repeated runs of the same impl/shape collapse to their median."""
     out = []
-    mm = [r for r in D.ok("matmul") if str(r.get("shape_class")).startswith("square") and r.get("tflops")]
-    if mm:
-        m = max(r["shape"]["M"] for r in mm)
-        for dt in ("fp32", "fp16", "bf16"):
-            best = sorted((r for r in mm if r["shape"]["M"] == m and r["dtype"] == dt), key=lambda r: -r["tflops"])
-            if best:
-                out.append(f"- matmul {m}^3 {dt}: " + ", ".join(f"{r['impl']} {r['tflops']:.2f}" for r in best[:5])
-                           + " TFLOPS")
-    bw = [r for r in D.ok("transfers") if r.get("kind") == "bandwidth" and r["direction"] == "h2d"]
-    for mem in ("pinned", "pageable"):
-        v = [r["gbps"] for r in bw if r["memory"] == mem]
-        if v:
-            out.append(f"- PyTorch H2D {mem}: peak {max(v):.1f} GB/s")
-    for r in D.ok("transfers"):
-        if r.get("kind") == "pipeline":
-            out.append(f"- PyTorch pipeline {r['impl']}: wall {r['wall_ms']:.2f} ms, overlap "
+    for g in D.gpus():
+        name = D.gpu_name(g)
+        mm = [r for r in D.ok("matmul", g) if str(r.get("shape_class")).startswith("square") and r.get("tflops")]
+        if mm:
+            m = max(r["shape"]["M"] for r in mm)
+            for dt in ("fp32", "fp16", "bf16"):
+                by: dict[str, list[float]] = {}
+                for r in mm:
+                    if r["shape"]["M"] == m and r["dtype"] == dt:
+                        by.setdefault(r["impl"], []).append(r["tflops"])
+                best = sorted(((statistics.median(v), k, len(v)) for k, v in by.items()), reverse=True)[:5]
+                if best:
+                    out.append(f"- {name} matmul {m}^3 {dt}: " + ", ".join(
+                        f"{k} {t:.1f}" + (f" (median of {n})" if n > 1 else "") for t, k, n in best) + " TFLOPS")
+        bw = [r for r in D.ok("transfers", g) if r.get("kind") == "bandwidth" and r["direction"] == "h2d"]
+        for mem in ("pinned", "pageable"):
+            v = [r["gbps"] for r in bw if r["memory"] == mem]
+            if v:
+                out.append(f"- {name} PyTorch H2D {mem}: peak {max(v):.1f} GB/s")
+        pipe = {}
+        for r in D.ok("transfers", g):
+            if r.get("kind") == "pipeline" and r.get("chunks") == 16:
+                pipe[r["impl"]] = r  # files load in name (time) order -> latest run per mode wins
+        for r in pipe.values():
+            out.append(f"- {name} PyTorch pipeline {r['impl']} (16 chunks): wall {r['wall_ms']:.2f} ms, overlap "
                        f"{r['overlap']:.2f}, {r['throughput_gbps']:.1f} GB/s")
     return out
 

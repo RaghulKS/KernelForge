@@ -1,26 +1,32 @@
 # KernelForge benchmark summary
 
-Generated from 6767 measured result rows (GPUs: a100-pcie-40gb, l40s, v100-pcie-32gb).
+Generated from 6827 measured result rows (GPUs: a100-pcie-40gb, l40s, v100-pcie-32gb).
 All numbers come from `benchmarks/results`; sections without data are marked PENDING.
 
 ## Headlines
 
-- matmul 8192^3 fp32: torch:cublas-tf32 100.44, torch:cublas-tf32 92.19, torch:cublas 39.98, triton:auto 37.27, cuda:regblock 30.82 TFLOPS
-- matmul 8192^3 fp16: torch:cublas 204.74, triton:auto 188.73, torch:cublas 171.50, triton:auto 144.84, cuda:mma_pipe 135.86 TFLOPS
-- matmul 8192^3 bf16: torch:cublas 212.46, triton:auto 202.28, torch:cublas 184.10, triton:auto 152.37, cuda:mma_pipe 145.90 TFLOPS
-- PyTorch H2D pinned: peak 25.2 GB/s
-- PyTorch H2D pageable: peak 17.1 GB/s
-- PyTorch pipeline sync_pageable: wall 15.27 ms, overlap -0.00, 4.4 GB/s
-- PyTorch pipeline sync_pinned: wall 6.32 ms, overlap -0.00, 10.6 GB/s
-- PyTorch pipeline async_single_stream: wall 6.10 ms, overlap -0.01, 11.0 GB/s
-- PyTorch pipeline multi_stream-2: wall 3.68 ms, overlap 0.43, 18.2 GB/s
-- PyTorch pipeline multi_stream-3: wall 3.45 ms, overlap 0.47, 19.5 GB/s
-- PyTorch pipeline sync_pageable: wall 56.03 ms, overlap -0.00, 4.8 GB/s
-- PyTorch pipeline sync_pinned: wall 23.59 ms, overlap -0.00, 11.4 GB/s
-- PyTorch pipeline async_single_stream: wall 23.37 ms, overlap -0.00, 11.5 GB/s
-- PyTorch pipeline multi_stream-2: wall 13.55 ms, overlap 0.47, 19.8 GB/s
-- PyTorch pipeline multi_stream-3: wall 12.75 ms, overlap 0.50, 21.1 GB/s
-- PyTorch pipeline multi_stream-4: wall 14.24 ms, overlap 0.44, 18.9 GB/s
+- NVIDIA A100-PCIE-40GB matmul 8192^3 fp32: torch:cublas-tf32 100.4, torch:cublas 17.4, triton:auto 16.8, cuda:regblock 15.5, cuda:tiled 3.8 TFLOPS
+- NVIDIA A100-PCIE-40GB matmul 8192^3 fp16: torch:cublas 204.7, triton:auto 144.8, cuda:mma_pipe 126.9, cuda:wmma_pipe 97.5, cuda:wmma 40.6 TFLOPS
+- NVIDIA A100-PCIE-40GB matmul 8192^3 bf16: torch:cublas 212.5, triton:auto 152.4, cuda:mma_pipe 133.9, cuda:wmma_pipe 87.1, cuda:wmma 37.2 TFLOPS
+- NVIDIA A100-PCIE-40GB PyTorch H2D pinned: peak 25.2 GB/s
+- NVIDIA A100-PCIE-40GB PyTorch H2D pageable: peak 15.9 GB/s
+- NVIDIA A100-PCIE-40GB PyTorch pipeline sync_pageable (16 chunks): wall 57.57 ms, overlap -0.00, 4.7 GB/s
+- NVIDIA A100-PCIE-40GB PyTorch pipeline sync_pinned (16 chunks): wall 24.38 ms, overlap -0.00, 11.0 GB/s
+- NVIDIA A100-PCIE-40GB PyTorch pipeline async_single_stream (16 chunks): wall 24.26 ms, overlap -0.01, 11.1 GB/s
+- NVIDIA A100-PCIE-40GB PyTorch pipeline multi_stream-2 (16 chunks): wall 14.02 ms, overlap 0.46, 19.1 GB/s
+- NVIDIA A100-PCIE-40GB PyTorch pipeline multi_stream-3 (16 chunks): wall 12.95 ms, overlap 0.51, 20.7 GB/s
+- NVIDIA A100-PCIE-40GB PyTorch pipeline multi_stream-4 (16 chunks): wall 14.48 ms, overlap 0.45, 18.5 GB/s
+- NVIDIA L40S matmul 8192^3 fp32: torch:cublas-tf32 92.6, torch:cublas 39.8, triton:auto 36.9, cuda:regblock 30.6, cuda:tiled 4.3 TFLOPS
+- NVIDIA L40S matmul 8192^3 fp16: triton:auto 186.9, torch:cublas 169.4, cuda:mma_pipe 134.1, cuda:wmma_pipe 118.5, cuda:wmma 74.0 TFLOPS
+- NVIDIA L40S matmul 8192^3 bf16: triton:auto 199.3, torch:cublas 181.4, cuda:mma_pipe 144.2, cuda:wmma_pipe 115.1, cuda:wmma 65.1 TFLOPS
+- NVIDIA L40S PyTorch H2D pinned: peak 25.2 GB/s
+- NVIDIA L40S PyTorch H2D pageable: peak 16.8 GB/s
+- NVIDIA L40S PyTorch pipeline sync_pageable (16 chunks): wall 59.70 ms, overlap -0.00, 4.5 GB/s
+- NVIDIA L40S PyTorch pipeline sync_pinned (16 chunks): wall 27.08 ms, overlap -0.00, 9.9 GB/s
+- NVIDIA L40S PyTorch pipeline async_single_stream (16 chunks): wall 26.89 ms, overlap -0.00, 10.0 GB/s
+- NVIDIA L40S PyTorch pipeline multi_stream-2 (16 chunks): wall 15.09 ms, overlap 0.47, 17.8 GB/s
+- NVIDIA L40S PyTorch pipeline multi_stream-3 (16 chunks): wall 12.93 ms, overlap 0.55, 20.8 GB/s
+- NVIDIA L40S PyTorch pipeline multi_stream-4 (16 chunks): wall 14.24 ms, overlap 0.50, 18.8 GB/s
 
 ## Sections
 

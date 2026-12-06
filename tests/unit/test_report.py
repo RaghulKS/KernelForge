@@ -49,7 +49,7 @@ def test_report_from_synthetic_fixture(results, tmp_path):
     assert "skipped: too slow" in html and "backend unavailable: test" in html  # non-ok cases are shown
     assert report.PENDING in html  # sections without data (attention, ncu, ...) say so explicitly
     md = (tmp_path / "reports" / "summary.md").read_text(encoding="utf-8")
-    assert "matmul 1024^3 fp16" in md and "cuda:wmma 90.00" in md
+    assert "matmul 1024^3 fp16" in md and "cuda:wmma 90.0" in md
 
 
 def test_report_with_no_data_is_all_pending(tmp_path):
