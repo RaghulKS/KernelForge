@@ -21,3 +21,10 @@ memcheck   ops: ERROR SUMMARY: 0 errors        pipeline: 0 errors
 racecheck  ops: 0 hazards (0 errors, 0 warnings) pipeline: 0 hazards
 synccheck  ops: ERROR SUMMARY: 0 errors        pipeline: 0 errors
 initcheck  ops: ERROR SUMMARY: 0 errors        pipeline: 0 errors
+
+# SLURM job 64926797 (L40S sm_89, sha 18336ef) -- final run, workload now also covers wmma_pipe / mma_pipe
+# (fp16/bf16, aligned cp.async path and element-wise path) and the 128-bit vectorized norm / softmax kernels:
+memcheck   ops: ERROR SUMMARY: 0 errors
+racecheck  ops: 0 hazards (0 errors, 0 warnings)
+synccheck  ops: ERROR SUMMARY: 0 errors
+initcheck  ops: ERROR SUMMARY: 0 errors

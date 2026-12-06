@@ -1,20 +1,30 @@
 # Matrix multiplication: optimization progression
 
-All numbers: NVIDIA L40S, median of CUDA-event timings with L2 flush, TF32 off unless stated, suite job **64917369**
-(`benchmarks/results/matmul/l40s-20261207T072210Z.jsonl`). FLOPs = 2·M·N·K. Datasheet ceilings: FP32 91.6 TFLOPS,
-FP16/BF16 dense Tensor Core 362 TFLOPS (sparsity excluded). Pipelined Tensor Core variants: see
-`docs/optimization-log.md`.
+All numbers are from an NVIDIA L40S. Each is the median of CUDA-event timings with the L2 flushed and TF32 off unless
+stated. The final campaign ran the matmul suite three times (jobs 64926800, 64928299 and 64928300;
+`benchmarks/results/matmul/l40s-*.jsonl`), and each table cell is the median of those three runs. FLOPs = 2·M·N·K.
+Datasheet ceilings: FP32 91.6 TFLOPS and FP16/BF16 dense Tensor Core 362 TFLOPS, with sparsity excluded. Per-step
+evidence is in `docs/optimization-log.md`.
 
 ## Progression at 4096³ (TFLOPS)
 | variant | fp32 | fp16 | bf16 | what changed |
 |---|---|---|---|---|
-| naive | 5.3 | 5.3 | 5.4 | 1 thread / output, global loads |
-| tiled16 / tiled (32) | 5.0 / 4.6 | 5.0 / 4.8 | 5.0 / 4.8 | shared-memory tiles |
-| regblock | **35.1** | 38.9 | 38.3 | 128×128×8 block, 8×8 outputs / thread in registers, float4 loads |
-| wmma | — | 90.4 | 76.9 | Tensor Cores via `nvcuda::wmma` 16×16×16, fp32 accumulate |
-| Triton (autotuned) | 38.8 | 211.0 | 222.3 | grouped ordering, `tl.dot`, multi-stage pipelining |
-| cuBLAS (`torch.matmul`) | 41.2 | 219.0 | 231.5 | vendor library |
-| cuBLAS TF32 | 99.6 (fails fp32 tolerance) | | | 10-bit mantissa inputs |
+| naive | 5.1 | 5.1 | 5.1 | 1 thread / output, global loads |
+| tiled (32) | 4.6 | 4.8 | 4.8 | shared-memory tiles |
+| regblock | **35.2** | 37.6 | 37.2 | 128×128×8 block, 8×8 outputs / thread in registers, float4 loads |
+| wmma | — | 90.2 | 76.7 | Tensor Cores via `nvcuda::wmma` 16×16×16, fp32 accumulate, single stage |
+| wmma_pipe | — | 147.4 | 123.7 | + `cp.async` 3-stage global→shared pipeline |
+| mma_pipe | — | **172.6** | **181.7** | PTX `ldmatrix` + `mma.sync.m16n8k16`, swizzled smem, 2 blocks/SM |
+| Triton (autotuned) | 39.1 | 210.3 | 221.3 | grouped ordering, `tl.dot`, multi-stage pipelining |
+| cuBLAS (`torch.matmul`) | 41.6 | 219.9 | 234.8 | vendor library |
+| cuBLAS TF32 | 100.5 (fails fp32 tolerance) | | | 10-bit mantissa inputs |
+
+`mma_pipe` reaches 78-79% of cuBLAS at 4096³. At 8192³ it reaches 136-146 TFLOPS, against 172-184 for cuBLAS and
+189-201 for Triton.
+
+A100-PCIE-40GB, 4096³, single run (job 64926802): regblock 15.0 (fp32), wmma 37.1, wmma_pipe 98.3, mma_pipe 128.8,
+Triton 148.5, cuBLAS 199.2 TFLOPS (fp16). On A100 the custom kernels reach 65% of cuBLAS (fp16), against 78% on L40S.
+The progression has the same shape on both GPUs.
 
 ## Why each step does (or does not) help
 - **naive → tiled: no gain (negative result).** Both are bound by load-instruction issue, not DRAM: per FMA the
@@ -23,7 +33,7 @@ FP16/BF16 dense Tensor Core 362 TFLOPS (sparsity excluded). Pipelined Tensor Cor
   the bottleneck. Arithmetic per loaded element stays 1 FMA / 2 loads in both.
 - **tiled → regblock: 7×.** Each thread keeps an 8×8 accumulator tile; per k-step it loads 8 A + 8 B values from shared
   memory and performs 64 FMAs (4 FMAs per load instead of 0.5). This is the step that converts a load-bound kernel into
-  an FMA-bound one; fp32 reaches 85% of cuBLAS (35.1 vs 41.2) and 38% of the FP32 datasheet peak.
+  an FMA-bound one; fp32 reaches 85% of cuBLAS (35.2 vs 41.6) and 38% of the FP32 datasheet peak.
   ptxas: no spills (docs/ptxas-report.txt). ptxas: 127-128 registers, 16 KB smem → 2 blocks (16 warps) per SM, 33% theoretical occupancy — higher ILP per
   thread beats more resident warps here.
 - **regblock (fp16/bf16) ≈ regblock (fp32):** CUDA-core FMAs in fp32 regardless of storage type; low precision only
@@ -34,9 +44,10 @@ FP16/BF16 dense Tensor Core 362 TFLOPS (sparsity excluded). Pipelined Tensor Cor
   bf16 < fp16. The cp.async pipelined variants (`wmma_pipe`, `mma_pipe`) attack exactly this.
 - **Triton ≈ cuBLAS:** Triton's compiler emits `mma.sync.m16n8k16` (64 per loop body, PTX/SASS in
   `benchmarks/traces/triton_ir/`), `ldmatrix`, and software-pipelines loads with `cp.async` (num_stages) — the same
-  ingredients cuBLAS uses; on some large bf16 shapes Triton measured above `torch.matmul` in this run (e.g.
-  4096×11008×4096: 213.7 vs 178.6 TFLOPS), which we attribute to cuBLAS heuristics picking a slower kernel for that
-  shape on this GPU/library version — a single-run observation, not a general claim.
+  ingredients cuBLAS uses. On large shapes Triton measured above `torch.matmul` in all three L40S runs: bf16
+  4096×11008×4096 gave 213.1 vs 180.1 TFLOPS and bf16 8192³ gave 201.1 vs 183.5. cuBLAS is faster at 4096³ (234.8 vs
+  221.3). On A100, cuBLAS is ahead at every large shape (204.7 vs 144.8 at fp16 8192³). We have not identified the cause of
+  the L40S inversion. Without hardware counters we cannot see which cuBLAS kernel was selected or why it is slower.
 - **TF32** gives 2.4× over fp32 cuBLAS but fails the fp32 tolerance at K=4096 (expected: 10-bit mantissa products).
 - **cuBLAS fp16/bf16 at 1023×1025×1027 fails the tolerance** because PyTorch enables cuBLAS reduced-precision
   reductions by default; with `allow_{fp16,bf16}_reduced_precision_reduction=False` it passes

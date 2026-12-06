@@ -62,6 +62,7 @@ class Block:
 
     def forward(self, x, backend: str):
         """Returns the block output; raises on the first op the backend cannot run (message names the op)."""
+        import torch
         import torch.nn.functional as Fn
 
         import kernelforge as kf
@@ -71,9 +72,17 @@ class Block:
         native = backend == "torch"
         be = "reference" if backend == "reference" else backend
 
+        # cuda: profile the fastest measured variants (as in examples/transformer_block.py), not the naive defaults
+        mm_kw, at_kw = {}, {}
+        if be == "cuda":
+            low = x.dtype != torch.float32
+            tc = "mma_pipe" if torch.cuda.get_device_capability(x.device) >= (8, 0) else "wmma"
+            mm_kw = {"variant": tc if low else "regblock"}
+            at_kw = {"variant": "wmma"} if low else {}
+
         def mm(a, w, tag):
             with region(f"kf:matmul[{tag}]"):
-                return a @ w if native else kf.matmul(a, w, backend=be)
+                return a @ w if native else kf.matmul(a, w, backend=be, **mm_kw)
 
         x2 = x.reshape(b * n, d)
         with region("kf:rms_norm"):
@@ -82,7 +91,7 @@ class Block:
         q, k, v = (t.reshape(b, n, h, dh).transpose(1, 2).contiguous() for t in qkv.chunk(3, dim=-1))
         with region("kf:attention"):
             o = (Fn.scaled_dot_product_attention(q, k, v, is_causal=True) if native
-                 else kf.attention(q, k, v, True, None, backend=be))
+                 else kf.attention(q, k, v, True, None, backend=be, **at_kw))
         o = o.transpose(1, 2).reshape(b * n, d)
         attn = mm(o, self.wo, "out_proj")
         with region("kf:add_rms_norm"):
