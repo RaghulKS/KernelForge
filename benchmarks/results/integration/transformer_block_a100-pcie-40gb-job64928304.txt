@@ -1,0 +1,12 @@
+cuda bf16 | inference block  torch 0.726 ms | kernelforge[cuda] 1.429 ms | rel-L2 err 2.62e-03
+cuda bf16 | MLP train grads  max rel-L2 err vs torch autograd: 3.09e-03
+cuda fp16 | inference block  torch 0.708 ms | kernelforge[cuda] 1.301 ms | rel-L2 err 3.14e-04
+cuda fp16 | MLP train grads  max rel-L2 err vs torch autograd: 1.34e-02
+cuda fp32 | inference block  torch 6.451 ms | kernelforge[cuda] 6.230 ms | rel-L2 err 7.95e-07
+cuda fp32 | MLP train grads  max rel-L2 err vs torch autograd: 1.58e-06
+triton bf16 | inference block  torch 0.424 ms | kernelforge[triton] 0.760 ms | rel-L2 err 2.61e-03
+triton bf16 | MLP train grads  max rel-L2 err vs torch autograd: 3.08e-03
+triton fp16 | inference block  torch 0.444 ms | kernelforge[triton] 0.766 ms | rel-L2 err 3.12e-04
+triton fp16 | MLP train grads  max rel-L2 err vs torch autograd: 1.32e-02
+triton fp32 | inference block  torch 3.841 ms | kernelforge[triton] 5.065 ms | rel-L2 err 7.93e-07
+triton fp32 | MLP train grads  max rel-L2 err vs torch autograd: 1.58e-06
