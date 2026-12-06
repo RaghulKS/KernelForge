@@ -417,7 +417,7 @@ $L__tmp1:
 $L__func_end0:
                                         // -- End function
 }
-	.file	1 "/scache/scratch/rs2310/kernelforge/scripts/profiling/dump_triton_ir.py"
+	.file	1 "/scache/scratch/<netid>/kernelforge/scripts/profiling/dump_triton_ir.py"
 	.section	.debug_abbrev
 	{
 .b8 1                                   // Abbreviation Code

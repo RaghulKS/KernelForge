@@ -6035,8 +6035,8 @@ $L__tmp109:
 $L__func_end0:
                                         // -- End function
 }
-	.file	1 "/scratch/rs2310/kernelforge/src/kernelforge/ops/triton/attention.py"
-	.file	2 "/scratch/rs2310/kernelforge/.venv/lib/python3.11/site-packages/triton/language/standard.py"
+	.file	1 "/scratch/<netid>/kernelforge/src/kernelforge/ops/triton/attention.py"
+	.file	2 "/scratch/<netid>/kernelforge/.venv/lib/python3.11/site-packages/triton/language/standard.py"
 	.section	.debug_abbrev
 	{
 .b8 1                                   // Abbreviation Code
