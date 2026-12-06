@@ -1,11 +1,31 @@
 # Progress log
 
 ## 2026-12-07
-- Environment: Windows 11 + WSL2 Ubuntu; Amarel reachable through WSL SSH ControlMaster. No local GPU.
-- Amarel: CUDA 12.8.1 module provides nvcc/nsys/ncu/compute-sanitizer; uv venv with torch 2.11.0+cu128, triton 3.6.0.
-  (First attempt pulled torch 2.15.0+cu132 from PyPI — mismatched with the 12.8 toolkit for extension builds; reinstalled from the cu128 index.)
-- Discovery jobs 64916373-5 all ran on an L40S node (sm_89, driver 580.126.09).
-- Scaffold + naive CUDA matmul: job 64916438, 31 tests passed on L40S (unit + cuda naive matmul, fp32/fp16/bf16, batched).
-- Merged Triton backend (agent-b; 581 passed job 64916923) and CUDA backend (agent-a; 1645 passed job 64916965; memcheck/racecheck/synccheck clean).
-- Merged main full suite on L40S: 2238 passed, 151 skipped (fp32-on-wmma rejections, 2-GPU test) — job 64917083.
-- Transformer block demo (job 64917177): both backends numerically match torch (bf16 rel-L2 2.3e-3, fp32 8e-7) but are slower than torch (cuBLAS + flash SDPA): bf16 0.33 ms torch vs 0.77 triton / 1.48 cuda.
+- **Environment.**
+  - Development host: Windows 11 + WSL2 Ubuntu, with no local GPU.
+  - GPU work runs on Rutgers Amarel through SLURM (`scripts/amarel/remote.sh`).
+  - Toolchain: CUDA 12.8.1 module (nvcc, nsys, ncu, compute-sanitizer), torch 2.11.0+cu128, triton 3.6.0.
+  - A first install pulled torch+cu132, which did not match the 12.8 toolkit for extension builds, so torch was
+    reinstalled from the cu128 index.
+- **Scaffold and naive CUDA matmul.** 31 tests passed on L40S (job 64916438).
+- **Triton backend.** 581 passed (job 64916923).
+- **CUDA backend** (matmul naive/tiled/regblock/wmma, norms, attention). 1645 passed and sanitizer-clean (job 64916965).
+  Merged full suite on L40S: 2238 passed (job 64917083).
+- **First benchmark campaign** (L40S full; A100 and V100 quick):
+  - Nsight Compute counters are blocked (`ERR_NVGPUCTRPERM`), so the evidence comes from ptxas, SASS and the
+    occupancy API.
+  - V100 ran only the C++ microbenchmarks: the torch cu128 wheel has no sm_70 kernels.
+- **Optimizations** (`docs/optimization-log.md`, `docs/optimization-log-triton.md`):
+  - regblock matmul: 7.6× over tiled.
+  - wmma_pipe and mma_pipe (cp.async + ldmatrix/mma.sync): up to 2.3× over wmma.
+  - 128-bit register-resident norms: up to 1.46×.
+  - Triton fp32 D=128 attention config space rebuilt: 16×.
+- **Final campaign** (L40S + A100):
+  - L40S tests: 2858 passed (job 64926793).
+  - `kernelforge validate`: CUDA 267/267 and Triton 147/147 on both GPUs.
+  - compute-sanitizer, 4 tools: 0 errors (job 64926797).
+  - L40S matmul suite repeated 3× (jobs 64926800, 64928299, 64928300); run-to-run spread has a median of 1.3%.
+  - Transfers, attention and normalization suites ran on both GPUs.
+  - Transformer-block demo on L40S (job 64928898).
+- **Docs and report.** Every section of `benchmarks/reports` is measured (no PENDING sections), and the engineering
+  report is written.

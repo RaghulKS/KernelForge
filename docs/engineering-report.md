@@ -76,7 +76,8 @@ actually ran. Unsupported inputs raise `UnsupportedError`; nothing falls back si
     bit-identical to scalar) and stay within the same tolerance.
 
 ## 7. Benchmark methodology
-- Timing uses CUDA events. Each case gets warmup runs, then 50-200 repetitions, and the median is reported.
+- Timing uses CUDA events. Each case gets 5 warmup runs, then an adaptive 5-200 repetitions (about 300 ms of
+  measurement), and the median is reported.
 - A 192 MB buffer is written between repetitions to flush L2.
 - `first_call_ms` is recorded separately (JIT, autotune).
 - Peak memory is measured on a warm call.

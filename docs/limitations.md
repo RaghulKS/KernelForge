@@ -4,7 +4,8 @@
 | item | version |
 |---|---|
 | GPUs (full suites) | NVIDIA L40S (Ada, sm_89, 48 GB, driver 580.126.09) |
-| GPUs (cross-arch subset) | NVIDIA A100-PCIE-40GB (sm_80): matmul / normalization / attention quick sweeps + microbenchmarks; V100-PCIE-32GB (sm_70): microbenchmarks only |
+| GPUs (full suites) | NVIDIA A100-PCIE-40GB (Ampere, sm_80, 40 GB): tests, validation, all benchmark suites |
+| GPUs (microbenchmarks only) | NVIDIA V100-PCIE-32GB (sm_70) |
 | CUDA toolkit | 12.8.1 (nvcc, nsys, ncu, compute-sanitizer) |
 | PyTorch / Triton | 2.11.0+cu128 / 3.6.0 |
 | Python / host compiler | 3.11 / GCC 11.5 |
@@ -25,5 +26,5 @@
 - Norms reduce over the last dim only; rows wider than the vectorized plan fall back to scalar-load CUDA kernels.
 - Matmul inputs must be contiguous row-major; transposed views are rejected (no implicit copies).
 - Single-GPU only; no multi-GPU / NCCL work.
-- Benchmarks ran on a shared cluster without exclusive-node guarantees or locked clocks; each row stores an nvidia-smi clock/temperature/power snapshot, and medians across ≥ 50-200 reps with L2 flush are reported.
+- Benchmarks ran on a shared cluster without exclusive-node guarantees or locked clocks; each row stores an nvidia-smi clock/temperature/power snapshot, and medians over adaptive 5-200 reps (~300 ms of measurement) with L2 flush are reported.
 - The CUDA extension is JIT-built from source (requires nvcc matching torch's CUDA major version); there is no prebuilt wheel.

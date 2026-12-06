@@ -20,7 +20,7 @@ SSH=(ssh -S "$KF_SSH_SOCK" -o BatchMode=yes "$KF_SSH_HOST")
 sync() {
   rsync -az --delete -e "ssh -S $KF_SSH_SOCK -o BatchMode=yes" \
     --exclude .git --exclude .venv --exclude '__pycache__' --exclude 'benchmarks/results' \
-    --exclude 'benchmarks/traces' --exclude 'logs' --exclude '.kf' --exclude private --exclude masterprompt.md \
+    --exclude 'benchmarks/traces' --exclude 'logs' --exclude '.kf' --exclude private --exclude-from "$ROOT/.git/info/exclude" \
     --exclude '.env' "$ROOT/" "$KF_SSH_HOST:$KF_REMOTE_DIR/"
 }
 

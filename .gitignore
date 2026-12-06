@@ -17,7 +17,5 @@ benchmarks/traces/raw/
 /logs/
 .kf/
 private/
-masterprompt.md
 scripts/amarel/.env
-.claude/
 .kf_localvenv.log
