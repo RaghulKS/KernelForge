@@ -127,9 +127,18 @@ actually ran. Unsupported inputs raise `UnsupportedError`; nothing falls back si
 | bf16 inference | 0.330 ms | 0.534 ms | 0.550 ms | 2.3e-3 |
 | fp32 inference | 1.78 ms | 2.52 ms | 2.29 ms | 8e-7 |
 
-- Both backends are numerically correct but 1.2-1.7× slower than stock PyTorch. Possible causes are the extra
-  `.contiguous()` copies of q/k/v, GEMMs below cuBLAS at these smaller shapes, and our attention. The breakdown per op
-  is in the torch-profiler traces (`benchmarks/traces/torch/`).
+- Both backends are numerically correct but 1.2-1.7× slower than stock PyTorch.
+- PyTorch-profiler kernel shares (L40S job 64929019, fp16, 2×1024 tokens; `benchmarks/traces/torch/`; profiler
+  overhead included, so these are shares, not latencies):
+
+  | backend | GEMM share of CUDA time | attention share |
+  |---|---|---|
+  | torch | 72% (cuBLAS) | 10% (flash) |
+  | CUDA | 65% (`mma_pipe`) | 26% (`wmma`) |
+  | Triton | — | 7% |
+
+  The CUDA backend's extra time is mostly the single-stage `wmma` attention. The rest of the gap is in the GEMMs at
+  these shapes and in launch and copy overhead (`.contiguous()` q/k/v copies take about 4% of CUDA time).
 - MLP training gradients through the custom matmul and rms_norm backward kernels match torch autograd: 1.6e-6 in fp32,
   ≤ 1.3e-2 in fp16.
 - A100 demo (job 64928304): torch timings for the same code varied 0.42-0.73 ms within the job, so that node was
