@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "kernelforge"
-version = "0.1.0"
+version = "1.0.0"
 description = "CUDA and Triton GPU kernel engineering with numerical validation, hardware profiling, and reproducible ML performance benchmarks."
 readme = "README.md"
 license = { text = "MIT" }

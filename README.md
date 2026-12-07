@@ -193,6 +193,8 @@ Details: [`docs/numerical-correctness.md`](docs/numerical-correctness.md).
 - **Memory.** Peak memory is measured on a warm call.
 - **Metadata.** Each JSONL row carries GPU, compute capability, driver, clocks/power/temperature, git SHA and SLURM
   job id.
+
+See [Retrospective Git dates and benchmark provenance](docs/history-rewrite.md) for the original dates and the mapping from recorded source SHAs to published commits.
 - **Non-ok cases.** Unsupported, OOM and failed cases are recorded with a reason.
 - **Variability.** Run-to-run spread across 3 L40S repeats has a median of 1.3% and a 90th percentile of 4.1%.
 

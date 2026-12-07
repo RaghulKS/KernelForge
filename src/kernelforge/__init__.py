@@ -12,7 +12,7 @@ import threading
 
 from ._validate import UnsupportedError, check
 
-__version__ = "0.1.0"
+__version__ = "1.0.0"
 BACKENDS = ("reference", "cuda", "triton")
 _tls = threading.local()
 
