@@ -1,6 +1,6 @@
 # KernelForge benchmark summary
 
-Generated from 6827 measured result rows (GPUs: a100-pcie-40gb, l40s, v100-pcie-32gb).
+Generated from 6923 measured result rows (GPUs: a100-pcie-40gb, l40s, v100-pcie-32gb).
 All numbers come from `benchmarks/results`; sections without data are marked PENDING.
 
 ## Headlines

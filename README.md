@@ -58,17 +58,16 @@ converge to ~650 GB/s, which is about 93% of the board's measured copy bandwidth
 | layer_norm | 414 | 412 | 413 | **208** | 227 | 236 |
 | add_rms_norm (fused) | **834** | 839 | 1024 | **394** | 424 | 521 |
 
-**Attention (causal, B=1 H=8 N=16384 D=128, fp16, A100).**
+**Attention (causal, B=1 H=8 N=16384 D=128, fp16, ms).**
 
-| impl | time | peak memory |
-|---|---|---|
-| CUDA-core tiled | 76.3 ms | 32 MiB |
-| CUDA `wmma` | 12.1 ms | 32 MiB |
-| Triton | 4.22 ms | 32 MiB |
-| SDPA flash | **3.83 ms** | 33 MiB |
-| explicit reference | 69.1 ms | 12.3 GiB |
-
-The L40S numbers are in [`docs/attention.md`](docs/attention.md).
+| impl | L40S | A100 | peak memory |
+|---|---|---|---|
+| CUDA-core tiled | 36.1 | 76.3 | 32 MiB |
+| CUDA `wmma` | 7.77 | 12.1 | 32 MiB |
+| Triton | **2.98** | 4.22 | 32 MiB |
+| SDPA flash | 3.43 | **3.83** | 33 MiB |
+| SDPA cuDNN | **2.98** | 4.00 | 32 MiB |
+| explicit reference | 107.8 | 69.1 | 12.3 GiB |
 
 **Host↔device.**
 - Pinned H2D reaches 25.2 GB/s, against 10.3 GB/s for pageable memory.

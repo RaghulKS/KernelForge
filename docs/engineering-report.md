@@ -105,9 +105,8 @@ actually ran. Unsupported inputs raise `UnsupportedError`; nothing falls back si
 ### Attention (causal, D=128, B=1, H=8, N=16384, fp16)
 | | cuda tiled | cuda wmma | Triton | SDPA flash | SDPA cuDNN | explicit reference |
 |---|---|---|---|---|---|---|
+| L40S ms | 36.1 | 7.77 | 2.98 | 3.43 | 2.98 | 107.8 (12.3 GiB) |
 | A100 ms | 76.3 | 12.1 | 4.22 | 3.83 | 4.00 | 69.1 (12.3 GiB) |
-
-L40S: see `docs/attention.md`.
 
 ### Data movement (L40S)
 - Pinned vs pageable H2D at 256 MiB: 25.2 vs 10.3-10.5 GB/s (same on A100: 25.2 vs 10.3).
@@ -182,7 +181,7 @@ driver setting). The evidence comes from:
 - Shared-memory tiling alone gives no speedup on L40S (H1), and the 32×32 tile is slower than 16×16 (1 block/SM).
 - The single-stage `wmma` GEMM and `wmma` attention leave Tensor Cores idle. Tensor Cores without a memory pipeline
   reach about 40% of the library.
-- CUDA-core attention is about 20× slower than flash. The algorithm (online softmax) is not the bottleneck; the math
+- CUDA-core attention is 10-20× slower than flash. The algorithm (online softmax) is not the bottleneck; the math
   units are.
 - The end-to-end block is slower than PyTorch even though individual norm kernels win, because GEMM and attention
   dominate the time and launch count adds up.

@@ -80,17 +80,29 @@ A100-PCIE-40GB (job 64926806):
 | SDPA flash | **3.83** | **143.6** | **3.75** | 2.2e-3 | 33 MiB |
 | SDPA cuDNN | 4.00 | 137.5 | 3.89 | 2.2e-3 | 32 MiB |
 
-L40S: see the table under "L40S" below (job 64928949).
+L40S (job 64928949):
+
+| impl | fp16 ms | fp16 TFLOPS | bf16 ms | bf16 rel-L2 | peak mem |
+|---|---|---|---|---|---|
+| reference (explicit N×N) | 107.8 | 5.1 | 108.0 | 5.9e-3 | 12.3 GiB |
+| SDPA math | 166.5 | 3.3 | 166.5 | 5.0e-5 | 19.3 GiB |
+| cuda `tiled` | 36.1 | 15.2 | 36.2 | 6.8e-5 | 32 MiB |
+| cuda `wmma` | 7.77 | 70.8 | 9.53 | 2.1e-3 | 32 MiB |
+| triton | **2.98** | **184.7** | 2.88 | 2.2e-3 | 32 MiB |
+| SDPA mem-efficient | 4.74 | 116.0 | 4.64 | 2.2e-3 | 32 MiB |
+| SDPA flash | 3.43 | 160.1 | 3.21 | 2.2e-3 | 33 MiB |
+| SDPA cuDNN | **2.98** | **184.8** | **2.82** | 2.2e-3 | 32 MiB |
 
 ## Reading the numbers
 - **Memory.** The explicit reference and SDPA-math materialize N×N scores, which take 12-19 GiB at N = 16384. Every tiled
   implementation needs 32 MiB, which is just q, k, v and o. That is the main point of the algorithm.
-- **Triton is within 10% of flash and cuDNN.** On L40S at N = 16384, Triton is level with or ahead of SDPA flash. The
+- **Triton is within 10% of flash and cuDNN.** On L40S at N = 16384, Triton is level with cuDNN and 13% ahead of SDPA flash. The
   Triton kernel file is 141 lines, and its tile loop, Tensor Core lowering, `cp.async` pipelining and autotuning come
   from the compiler.
 - **The CUDA kernels are well behind.**
-  - `tiled` uses CUDA cores and is roughly 20× slower than flash. Tensor Cores are the whole difference.
-  - `wmma` recovers 6× over `tiled`, but it is still about 3× slower than Triton and flash.
+  - `tiled` uses CUDA cores and is 10× (L40S) to 20× (A100) slower than flash. Tensor Cores are the whole
+    difference.
+  - `wmma` recovers 4.6-6.3× over `tiled`, but it is still 2.6-2.9× slower than Triton.
   - The measured reasons are a single-stage memory pipeline (the K/V load is not overlapped with MMA), a softmax
     round-trip through shared memory, and 16-row warp tiles.
   - The fixes would be the same ones applied to matmul (cp.async multi-stage K/V, ldmatrix/mma.sync fragments,
