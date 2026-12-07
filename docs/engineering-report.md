@@ -135,7 +135,7 @@ actually ran. Unsupported inputs raise `UnsupportedError`; nothing falls back si
   |---|---|---|
   | torch | 72% (cuBLAS) | 10% (flash) |
   | CUDA | 65% (`mma_pipe`) | 26% (`wmma`) |
-  | Triton | — | 7% |
+  | Triton | 80% (`_matmul_autotuned`) | 7% |
 
   The CUDA backend's extra time is mostly the single-stage `wmma` attention. The rest of the gap is in the GEMMs at
   these shapes and in launch and copy overhead (`.contiguous()` q/k/v copies take about 4% of CUDA time).
